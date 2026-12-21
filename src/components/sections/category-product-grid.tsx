@@ -69,7 +69,7 @@ export function CategoryProductGrid({
             return (
               <article
                 key={p.id}
-                className="group flex flex-col border border-t-[3px] border-line border-t-transparent bg-white p-5 transition-all hover:border-t-brand-primary hover:shadow-card"
+                className="group flex flex-col border border-t-[3px] border-line border-t-transparent bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
               >
                 <Link
                   href={href}
@@ -81,7 +81,7 @@ export function CategoryProductGrid({
                       alt={name}
                       fill
                       unoptimized
-                      className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="object-contain transition-transform duration-300 group-hover:scale-[1.04]"
                     />
                   )}
                 </Link>

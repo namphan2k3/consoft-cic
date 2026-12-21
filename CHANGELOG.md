@@ -5,6 +5,17 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị nạp dữ liệu vào DB sống (`DATABASE_URL` / `SUPABASE_URL`) và triển khai Phase 4 (CMS `/admin` Zero-Trust).
 
+## [0.3.1] - 2026-12-21
+### Added
+- Triển khai trọn bộ hệ thống hiệu ứng CSS GPU thuần theo từng trang (tài liệu tại `docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md`):
+  - **Global Shell:** icon điện thoại rung chuông nhẹ (`cic-phone-ring`), dropdown 3 cấp trượt mượt, drawer `HOTLINE <<` trượt phải (`cic-slide-in-right`), marquee mờ 2 mép (`.marquee-mask`).
+  - **Trang chủ:** Hero Slider Ken Burns (`cic-ken-burns` `5.5s`) + tiêu đề/CTA fade-up (`cic-hero-fade-up`) + hỗ trợ vuốt cảm ứng mobile (`>= 45px`).
+  - **Chi tiết SP 7 Tab:** gạch chân cam active, chuyển tab/sub-tab fade mượt, **Lightbox phóng to ảnh kỹ thuật** qua `createPortal(..., document.body)` (`z-[100]`, đóng bằng `Escape`).
+  - **Hub / Danh mục / Tin tức / Tìm kiếm:** card hover nhấc nhẹ `-translate-y-1` + ảnh zoom `1.04`, mũi tên CTA trượt theo hướng đọc.
+
+### Fixed
+- Sửa lỗi stacking context của Lightbox bị che dưới sticky NavBar bằng `createPortal` và bỏ `animation-fill-mode: both` ở `.animate-fade-in` (phát hiện & kiểm chứng lại qua Chrome DevTools MCP).
+
 ## [0.3.0] - 2026-12-21
 ### Added
 - **Phase 3 – Isolated PostgreSQL `consoft_web`, DB Repositories & ETL Tooling:**

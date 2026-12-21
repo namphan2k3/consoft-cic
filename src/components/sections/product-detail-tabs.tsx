@@ -95,10 +95,10 @@ export function ProductDetailTabs({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleSelect(key)}
-                    className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1 text-[13.5px] font-bold transition-colors ${
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap border-b-2 px-3.5 py-1.5 text-[13.5px] font-bold transition-colors ${
                       isActive
-                        ? "text-brand-primary"
-                        : "text-brand-navy hover:text-brand-primary"
+                        ? "border-brand-primary text-brand-primary"
+                        : "border-transparent text-brand-navy hover:text-brand-primary"
                     }`}
                   >
                     <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
@@ -111,7 +111,7 @@ export function ProductDetailTabs({
         </div>
       </div>
 
-      <div className="wrap py-10">
+      <div key={activeTab} className="animate-fade-in wrap py-10">
         {activeTab === "details" && (
           <article id="details">
             <h2 className="mb-6 border-l-4 border-brand-primary pl-3 text-[24px] font-bold uppercase text-brand-navy">

@@ -63,7 +63,7 @@ export async function ProductDetailView({
                   <Link
                     key={item.id}
                     href={href}
-                    className="group border border-t-[3px] border-line border-t-transparent bg-white p-4 transition-all hover:border-t-brand-primary hover:shadow-card"
+                    className="group border border-t-[3px] border-line border-t-transparent bg-white p-4 transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
                   >
                     <div className="relative flex h-[150px] items-center justify-center bg-white">
                       {item.imageUrl && (
@@ -72,7 +72,7 @@ export async function ProductDetailView({
                           alt={itemName}
                           fill
                           unoptimized
-                          className="object-contain"
+                          className="object-contain transition-transform duration-300 group-hover:scale-[1.04]"
                         />
                       )}
                     </div>

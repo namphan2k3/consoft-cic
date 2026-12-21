@@ -15,6 +15,19 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 15:45] – Triển Khai Trọn Bộ Hiệu Ứng UI Hiện Đại Theo Từng Trang & Lightbox
+- **Phạm vi thay đổi:**
+  - Tạo module doc `docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md` đối chiếu 7 hiệu ứng từ `consoft.vn` cũ; đồng bộ `docs/00`, `docs/features/02..05,07`, `CHANGELOG.md`.
+  - `src/app/globals.css`: thêm keyframes GPU thuần (`cic-ken-burns`, `cic-hero-fade-up`, `cic-phone-ring`, `cic-slide-in-right`, `cic-fade-in`) & `.marquee-mask` (tự tắt khi `prefers-reduced-motion: reduce`).
+  - Global Shell: `site-top-bar.tsx` (rung chuông nhẹ `PhoneCall`), `site-nav-bar.tsx` (dropdown 3 cấp trượt mượt, mobile drawer fade), `hotline-drawer.tsx` (trượt phải `240ms`), `partner-marquee.tsx` (fade mờ 2 mép + logo hover scale).
+  - Trang chủ & Danh mục/Tin tức/Tìm kiếm: `hero-slider.tsx` (Ken Burns `5.5s` + text fade-up + vuốt cảm ứng mobile `>= 45px`), card hover lift `-translate-y-1` + zoom ảnh `1.04` (bỏ hẳn `WOW.js zoomIn 3s`).
+  - Chi tiết SP 7 Tab: `product-detail-tabs.tsx` (gạch chân cam + fade khi đổi tab), `product-features-panel.tsx` (sub-tab fade + **Lightbox phóng to ảnh kỹ thuật** qua `createPortal(..., document.body)`, `z-[100]`, đóng bằng `Escape`/click nền tối).
+- **Lỗi phát hiện & đã sửa qua MCP:** Lightbox lần đầu bị kẹt stacking context dưới NavBar do `animation-fill-mode: both` có `transform` trên wrapper tab → sửa bằng `createPortal` + bỏ `both` ở `.animate-fade-in`.
+- **Kết quả kiểm thử:**
+  - `npm run ci:gate` (22/22 tests), `npm run typecheck`, `npm run lint` (`0` cảnh báo), `npm run build` (23 routes, `/` `2.15 kB / 110 kB FLJS`): PASSED.
+  - Chrome DevTools MCP (`http://localhost:3030`): xác nhận đủ `cic-ken-burns`, `cic-hero-fade-up`, `cic-phone-ring`, `cic-slide-in-right`, `.marquee-mask`, Lightbox `parentTag=BODY` `zIndex=100` phủ trọn màn hình & đóng sạch bằng `Escape`.
+  - Server local `http://localhost:3030` đang chạy sẵn cho người dùng kiểm tra.
+
 ## [2026-12-21 15:27] – Phase 3: PostgreSQL Cô Lập `consoft_web`, 10/10 `db.repo.ts`, ETL Scripts & Parity Tests
 - **Phạm vi thay đổi:**
   - Cài đặt `pg` & `@types/pg`; viết trọn bộ **6 SQL Migrations** `supabase/migrations/0001..0006*.sql` cô lập 100% trong `consoft_web` (16 bảng, FK, index, trigger `set_updated_at`, RLS tương thích cả PostgreSQL 18 thuần lẫn Supabase Cloud).

@@ -38,5 +38,10 @@
   - `/san-pham/csi/sap2000` (`overflowX=false`): đủ 7 tab kèm icon thẳng hàng trên 1 dòng (`top=92`, `height=30`).
   - `/lien-he` (`overflowX=false`): nút `Gửi yêu cầu` có icon `Send`, 2 card văn phòng HN & HCM có `Building2`, `MapPin`, `Phone`, `Printer`, `Mail`.
 
-## 5. Ghi Chú Tinh Chỉnh Sau Audit
+## 5. Kiểm Duyệt Hệ Thống Hiệu Ứng & Lightbox (2026-12-21)
+- Kiểm tra trực tiếp trên `http://localhost:3030` (Chrome DevTools MCP):
+  - `/` (`overflowX=false`): xác nhận `animationName` thực tế của `cic-ken-burns` (Hero), `cic-hero-fade-up` (CTA/tiêu đề), `cic-phone-ring` (icon Hotline TopBar), `cic-slide-in-right` (panel `HOTLINE <<`), `.marquee-mask` (fade 2 mép marquee).
+  - `/san-pham/csi/sap2000` (`overflowX=false`): phát hiện và sửa lỗi stacking context của Lightbox bị kẹt dưới sticky NavBar do `animation-fill-mode: both` có `transform` trên tab panel → đã chuyển Lightbox sang `createPortal(..., document.body)` (`z-[100]`) và bỏ `both` ở `.animate-fade-in`. Kiểm tra lại: `parentTag=BODY`, `zIndex=100`, `rect=1427×732`, hiển thị sắc nét giữa viewport, nhấn `Escape` đóng sạch (`dialogPresent=false`).
+
+## 6. Ghi Chú Tinh Chỉnh Sau Audit
 - Có thể đổi `loading="eager"` cho logo đầu tiên của `PartnerMarquee` và iframe Google Maps trên `/lien-he` nếu muốn chụp fullPage hiện ngay tức thì (hiện đang tối ưu hiệu năng bằng `loading="lazy"` mặc định).

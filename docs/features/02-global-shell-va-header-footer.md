@@ -13,4 +13,5 @@
   - Link cột `Danh mục` ở Footer để rỗng (`href=""`) và link `hinh-anh.html` trả trang trắng.
   - Bỏ icon Skype/Yahoo cũ, thay bằng icon SĐT `tel:` / **icon `ZaloIcon`** / icon `Mail` (thay nút chữ `"Zalo"`).
   - Đồng bộ toàn bộ vị trí dùng icon bên `consoft.vn` cũ (cờ `vn.png`/`en.png`, `hotline_03.gif`, `social_03.png`/`social_09.png`, `lien he zalo.jpeg`, `fa-angle-double-right`) sang SVG / `lucide-react` sắc nét, không dùng chữ thay icon.
+  - **Hiệu ứng (2026-12-21):** `PhoneCall` rung chuông nhẹ cách quãng `4s` (`.animate-phone-ring`), dropdown 3 cấp trượt mượt (`translate`), `HOTLINE <<` drawer trượt phải `.animate-slide-in-right`, Marquee mờ dần 2 mép `.marquee-mask` + logo hover scale (`docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md`).
   - Bỏ `<script>` copy-block lỗi dấu ngoặc cong & PureChat script.

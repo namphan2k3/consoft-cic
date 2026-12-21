@@ -40,8 +40,8 @@ export async function NewsDetailView({
       <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={t.news} />
       <article className="wrap py-12">
         <div className="mx-auto max-w-[780px]">
-          <Link href={newsBase} className="text-link-cic inline-flex items-center gap-1.5">
-            <ArrowLeft className="h-4 w-4" />
+          <Link href={newsBase} className="text-link-cic group inline-flex items-center gap-1.5">
+            <ArrowLeft className="h-4 w-4 transition-transform duration-150 group-hover:-translate-x-1" />
             <span>{t.news}</span>
           </Link>
           <h1 className="mt-4 text-[26px] font-bold leading-snug text-brand-navy sm:text-[34px]">
@@ -78,7 +78,7 @@ export async function NewsDetailView({
                   <Link
                     key={item.id}
                     href={`${newsBase}/${item.slug}`}
-                    className="border border-t-[3px] border-line border-t-transparent bg-white transition-all hover:border-t-brand-primary hover:shadow-card"
+                    className="group border border-t-[3px] border-line border-t-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
                   >
                     <div className="relative h-[160px] bg-surface-soft">
                       {item.imageUrl && (

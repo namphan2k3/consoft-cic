@@ -34,7 +34,7 @@ export async function ProductsHubView({ locale }: { locale: Locale }) {
               <Link
                 key={cat.id}
                 href={`${productsBase}/${cat.slug}`}
-                className="group border border-t-[3px] border-line border-t-brand-primary bg-white p-7 transition-shadow hover:shadow-card"
+                className="group border border-t-[3px] border-line border-t-brand-primary bg-white p-7 transition-all duration-200 hover:-translate-y-1 hover:shadow-card"
               >
                 <h3 className="text-heading-card text-brand-navy group-hover:text-brand-primary">
                   {name}
@@ -46,7 +46,7 @@ export async function ProductsHubView({ locale }: { locale: Locale }) {
                 )}
                 <span className="mt-4 inline-flex items-center gap-1.5 text-link-cic">
                   <span>{t.viewDetail}</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                 </span>
               </Link>
             );

@@ -72,14 +72,14 @@ export function HotlineDrawer({ locale, north, south }: HotlineDrawerProps) {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex flex-col items-center gap-1 bg-brand-primary px-2.5 py-3 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-card transition-colors hover:bg-brand-primary-hover"
+          className="flex flex-col items-center gap-1 bg-brand-primary px-2.5 py-3 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-card transition-all duration-150 hover:-translate-x-0.5 hover:bg-brand-primary-hover"
           aria-expanded={open}
         >
           <span>{t.hotlineTitle}</span>
           <ChevronsLeft className="h-4 w-4" />
         </button>
       ) : (
-        <div className="w-[290px] max-w-[90vw] border border-t-[3px] border-line border-t-brand-primary bg-white shadow-card">
+        <div className="animate-slide-in-right w-[290px] max-w-[90vw] border border-t-[3px] border-line border-t-brand-primary bg-white shadow-card">
           <div className="flex items-center justify-between bg-brand-navy px-3.5 py-2.5 text-white">
             <span className="inline-flex items-center gap-2 text-[13px] font-bold uppercase">
               <PhoneCall className="h-4 w-4 text-brand-primary-border" />

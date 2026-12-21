@@ -48,7 +48,10 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
 
         <div className="hidden items-center gap-4 lg:flex">
           <div className="flex items-center gap-2.5 text-[13px] leading-tight">
-            <PhoneCall className="h-6 w-6 shrink-0 text-brand-primary" strokeWidth={1.75} />
+            <PhoneCall
+              className="animate-phone-ring h-6 w-6 shrink-0 text-brand-primary"
+              strokeWidth={1.75}
+            />
             <div className="flex flex-col font-bold text-brand-primary">
               <a
                 href={siteConfig.contact.hotlineHref}

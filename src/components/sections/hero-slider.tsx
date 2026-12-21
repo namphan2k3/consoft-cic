@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
@@ -24,6 +24,7 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
   const t = getUiText(locale);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     if (paused || slides.length <= 1) return;
@@ -59,28 +60,49 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
         if (e.key === "ArrowLeft") goPrev();
         if (e.key === "ArrowRight") goNext();
       }}
+      onTouchStart={(e) => {
+        touchStartX.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (touchStartX.current === null) return;
+        const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
+        const delta = endX - touchStartX.current;
+        touchStartX.current = null;
+        if (Math.abs(delta) >= 45) {
+          if (delta < 0) goNext();
+          else goPrev();
+        }
+      }}
     >
-      {slides.map((slide, i) => (
-        <div
-          key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-500 ${
-            i === index ? "opacity-100" : "pointer-events-none opacity-0"
-          }`}
-        >
-          <Image
-            src={slide.imageUrl}
-            alt={slide.title || "CIC Consoft banner"}
-            fill
-            unoptimized
-            priority={i === 0}
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/85 via-brand-navy/45 to-transparent" />
-        </div>
-      ))}
+      {slides.map((slide, i) => {
+        const isActive = i === index;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 overflow-hidden transition-opacity duration-500 ${
+              isActive ? "opacity-100" : "pointer-events-none opacity-0"
+            }`}
+          >
+            <div
+              key={`${slide.id}-${isActive ? "active" : "idle"}`}
+              className={`relative h-full w-full ${isActive ? "animate-ken-burns" : ""}`}
+            >
+              <Image
+                src={slide.imageUrl}
+                alt={slide.title || "CIC Consoft banner"}
+                fill
+                unoptimized
+                priority={i === 0}
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/85 via-brand-navy/45 to-transparent" />
+          </div>
+        );
+      })}
 
       <div className="wrap relative z-10 flex h-full items-center">
-        <div className="max-w-xl text-white">
+        <div key={current.id} className="animate-hero-fade-up max-w-xl text-white">
           {title && (
             <h2 className="mb-3 text-[24px] font-bold leading-tight sm:text-[32px]">
               {title}
@@ -91,9 +113,9 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
               {cleanDesc}
             </p>
           )}
-          <Link href={href} className="btn-cic inline-flex items-center gap-2">
+          <Link href={href} className="btn-cic group/cta inline-flex items-center gap-2">
             <span>{t.viewDetail}</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover/cta:translate-x-1" />
           </Link>
         </div>
       </div>

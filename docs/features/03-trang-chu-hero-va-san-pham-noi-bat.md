@@ -8,3 +8,4 @@
   - Hàng 2 Sản phẩm nổi bật (`PLAXIS 3D`, `OpenRail Designer`, `OpenBridge Designer`) bị ẩn trắng trên màn đầu do WOW.js `zoomIn` → nay hiện ngay tức thì.
   - Độ tương phản chữ trên slide được cải thiện bằng lớp scrim tối gradient phía trái.
   - Đổi toàn bộ màu xanh cyan/đỏ cũ sang chuẩn CIC (`#0B1B36` / `#EA580C`).
+  - **Hiệu ứng (2026-12-21):** Hero Slider **Ken Burns zoom-out `5.5s`** (`.animate-ken-burns`), tiêu đề/mô tả/CTA `.animate-hero-fade-up`, vuốt cảm ứng mobile (`>= 45px`), card SP nổi bật hover nhấc nhẹ `-translate-y-1` & ảnh zoom `1.04` (xem `docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md`).

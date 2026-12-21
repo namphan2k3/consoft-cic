@@ -126,7 +126,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                   </Link>
 
                   {hasMenu && (
-                    <div className="invisible absolute left-0 top-full z-50 min-w-[250px] border border-t-2 border-line border-t-brand-primary bg-white py-1.5 text-ink-primary opacity-0 shadow-card transition-opacity duration-150 group-hover/l1:visible group-hover/l1:opacity-100">
+                    <div className="invisible absolute left-0 top-full z-50 min-w-[250px] translate-y-1.5 border border-t-2 border-line border-t-brand-primary bg-white py-1.5 text-ink-primary opacity-0 shadow-card transition-all duration-150 group-hover/l1:visible group-hover/l1:translate-y-0 group-hover/l1:opacity-100">
                       <ul>
                         {cat.children.map((sub) => {
                           const subLabel = locale === "en" ? sub.nameEn : sub.name;
@@ -141,7 +141,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                                 {hasSubProds && <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />}
                               </Link>
                               {hasSubProds && (
-                                <div className="invisible absolute left-full top-0 z-50 min-w-[230px] border border-l-2 border-line border-l-brand-primary bg-white py-1.5 opacity-0 shadow-card transition-opacity duration-150 group-hover/l2:visible group-hover/l2:opacity-100">
+                                <div className="invisible absolute left-full top-0 z-50 min-w-[230px] -translate-x-1 border border-l-2 border-line border-l-brand-primary bg-white py-1.5 opacity-0 shadow-card transition-all duration-150 group-hover/l2:visible group-hover/l2:translate-x-0 group-hover/l2:opacity-100">
                                   <ul>
                                     {sub.children.map((sub3) => (
                                       <li key={sub3.id}>
@@ -241,7 +241,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             onClick={() => setMobileOpen(false)}
             className="fixed inset-0 bg-surface-dark/60"
           />
-          <div className="relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-brand-navy text-white shadow-xl">
+          <div className="animate-fade-in relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-brand-navy text-white shadow-xl">
             <div className="flex items-center justify-between border-b border-brand-navy-light px-4 py-3">
               <span className="text-[14px] font-bold uppercase tracking-[0.05em]">
                 Menu

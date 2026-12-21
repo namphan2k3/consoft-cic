@@ -35,6 +35,7 @@ Giao diện (Server/Client)  →  service.ts  →  repository.ts  →  mock.repo
 | Tài liệu module DB Cô Lập `consoft_web` & SQL Migrations `0001..0006` | `features/08-co-so-du-lieu-consoft-web-va-migrations.md` |
 | Tài liệu module Lớp `db.repo.ts`, Dual DB Adapter (`ADR-009`) & Redirects 3 lớp | `features/09-lop-truy-van-db-repo-va-chuyen-doi-du-lieu.md` |
 | Tài liệu module Đồng Bộ Media (`consoft-media`) & Bảo Vệ API Leads | `features/10-dong-bo-media-va-bao-ve-api-leads.md` |
+| Tài liệu Hệ Thống Hiệu Ứng & Chuyển Động UI (theo từng trang) | `features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md` |
 | **Nhật ký phiên làm việc bắt buộc** | `07-nhat-ky-lam-viec.md` |
 | Lộ trình Bảo mật Zero-Trust & SEO 3 cấp | `08-security-and-seo-roadmap.md` |
 | **Nhật ký Update Production (`consoft_web`)** | `11-nhat-ky-update-production.md` |

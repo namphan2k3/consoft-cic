@@ -21,7 +21,7 @@ export function PartnerMarquee({ locale, partners }: PartnerMarqueeProps) {
           {t.ourCustomers}
         </h2>
       </div>
-      <div className="marquee-wrapper w-full overflow-hidden">
+      <div className="marquee-wrapper marquee-mask w-full overflow-hidden">
         <div className="marquee-track items-center gap-12 px-6">
           {track.map((p, idx) => {
             const img = (
@@ -31,7 +31,7 @@ export function PartnerMarquee({ locale, partners }: PartnerMarqueeProps) {
                 width={180}
                 height={68}
                 unoptimized
-                className="h-14 w-auto max-w-[170px] object-contain opacity-90 transition-opacity hover:opacity-100"
+                className="h-14 w-auto max-w-[170px] object-contain opacity-90 transition-all duration-200 hover:scale-105 hover:opacity-100"
               />
             );
             return (

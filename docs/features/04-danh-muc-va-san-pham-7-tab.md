@@ -12,3 +12,4 @@
   - Sửa dấu backtick thừa ở SEO title SAP2000.
   - Form Dùng thử (`#try`) & Báo giá (`#pricing`) dùng chung `<LeadForm />` → `POST /api/leads` (sửa lỗi ghi trùng 2 lần và typo `type="sublit"`).
   - PDF/ảnh ở `#compare` và iframe YouTube ở `#watch` được sanitize an toàn.
+  - **Hiệu ứng (2026-12-21):** Card Hub/Danh mục/SP liên quan hover nhấc nhẹ `-translate-y-1`; thanh 7 tab gạch chân cam active + đổi tab/sub-tab ảnh fade mượt `.animate-fade-in`; tích hợp **Lightbox phóng to ảnh kỹ thuật** trong tab Tính năng (click ảnh để xem rõ, đóng bằng `Esc` hoặc click nền tối).
