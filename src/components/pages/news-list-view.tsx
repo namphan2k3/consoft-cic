@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { listNews } from "@/features/articles/service";
 import { getInnerBanner } from "@/features/banners/service";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { PageBanner } from "@/components/ui/page-banner";
+import { PaginationBar } from "@/components/ui/pagination-bar";
 
 export async function NewsListView({
   locale,
@@ -82,34 +83,12 @@ export async function NewsListView({
           })}
         </div>
 
-        {news.totalPages > 1 && (
-          <nav
-            aria-label="Pagination"
-            className="mt-12 flex flex-wrap items-center justify-center gap-2"
-          >
-            {news.page > 1 && (
-              <Link
-                href={`${newsBase}?page=${news.page - 1}`}
-                className="inline-flex items-center gap-1 border border-line-input px-3 py-1.5 text-[13px] font-bold text-brand-navy hover:border-brand-primary hover:text-brand-primary"
-              >
-                <ChevronLeft className="h-4 w-4" />
-                <span>{t.prev}</span>
-              </Link>
-            )}
-            <span className="border border-brand-primary bg-brand-primary px-3.5 py-1.5 text-[13px] font-bold text-white">
-              {news.page} / {news.totalPages}
-            </span>
-            {news.page < news.totalPages && (
-              <Link
-                href={`${newsBase}?page=${news.page + 1}`}
-                className="inline-flex items-center gap-1 border border-line-input px-3 py-1.5 text-[13px] font-bold text-brand-navy hover:border-brand-primary hover:text-brand-primary"
-              >
-                <span>{t.next}</span>
-                <ChevronRight className="h-4 w-4" />
-              </Link>
-            )}
-          </nav>
-        )}
+        <PaginationBar
+          basePath={newsBase}
+          currentPage={news.page}
+          totalPages={news.totalPages}
+          locale={locale}
+        />
       </section>
     </StorefrontShell>
   );

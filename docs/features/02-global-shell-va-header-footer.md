@@ -8,6 +8,7 @@
   - `src/components/layout/partner-marquee.tsx` (`KHÁCH HÀNG CỦA CHÚNG TÔI`, CSS infinite marquee pause on hover, hỗ trợ `prefers-reduced-motion`)
   - `src/components/layout/site-footer.tsx` (4 cột nền `brand-footer` `#060F20`: Giới thiệu 5 mục, Danh mục 6 link thật kèm `ChevronRight`, Trụ sở HN & Chi nhánh TP.HCM kèm icon `MapPin`, `Phone`, `Printer`, `Mail`, `Globe`)
   - `src/components/layout/hotline-drawer.tsx` (Tab cam CIC `HOTLINE <<` dính mép phải, nút đóng `ChevronsRight`, tiêu đề `PhoneCall`, Bắc/Nam: `Phone` SĐT / **icon `ZaloIcon` không chữ** / `Mail`)
+  - `src/components/layout/online-support-widget.tsx` (Thanh ngang **`Hỗ trợ trực tuyến`** cố định góc dưới phải kèm 3 icon nhanh `MessageSquare` / `Mail` / `PhoneCall`, mở khung gửi tin nhắn vào `POST /api/leads` + kênh Hotline/Zalo/Email — thay thế an toàn cho PureChat `<script>` cũ)
 - **Lỗi cũ đã sửa:**
   - Dropdown 3 cấp trong suốt/đè chữ lên nhau & đè Hero Slider.
   - Link cột `Danh mục` ở Footer để rỗng (`href=""`) và link `hinh-anh.html` trả trang trắng.

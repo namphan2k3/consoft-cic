@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { siteConfig } from "@/config/site";
 import type { Locale } from "@/lib/types";
 import { getMenuTree, getRootCategories } from "@/features/categories/service";
 import { getFooterIntroLinks } from "@/features/articles/service";
@@ -10,6 +11,7 @@ import { SiteNavBar } from "./site-nav-bar";
 import { PartnerMarquee } from "./partner-marquee";
 import { SiteFooter } from "./site-footer";
 import { HotlineDrawer } from "./hotline-drawer";
+import { OnlineSupportWidget } from "./online-support-widget";
 
 interface StorefrontShellProps {
   locale: Locale;
@@ -47,6 +49,13 @@ export async function StorefrontShell({ locale, children }: StorefrontShellProps
         locale={locale}
         north={supports.north}
         south={supports.south}
+      />
+      <OnlineSupportWidget
+        locale={locale}
+        hotline={settings.hotline || siteConfig.contact.hotline}
+        hotlineHref={siteConfig.contact.hotlineHref}
+        email={settings.email || siteConfig.contact.email}
+        zaloUrl={settings.zaloUrl || siteConfig.social.zalo}
       />
     </div>
   );

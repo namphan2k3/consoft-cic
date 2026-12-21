@@ -15,6 +15,19 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 15:59] – Phân Trang Số Tròn `consoft.vn` & Thanh "Hỗ Trợ Trực Tuyến" Góc Dưới Phải
+- **Phạm vi thay đổi:**
+  - Tạo `src/components/ui/pagination-bar.tsx` (dãy số trang tròn `1..6` + `Đầu` / `Trước` / `Sau` / `Cuối` kèm icon `lucide-react`) và thay vào `src/components/pages/news-list-view.tsx`.
+  - Tạo `src/components/layout/online-support-widget.tsx` (thay thế an toàn bằng React cho thanh PureChat góc dưới phải của `consoft.vn`: chấm trạng thái + `Hỗ trợ trực tuyến` + 3 icon `MessageSquare` / `Mail` / `PhoneCall`, khi mở ra có Hotline/Zalo/Email & form gửi vào `POST /api/leads`, hỗ trợ `Escape`, zero hardcode SĐT/email) và gắn vào `src/components/layout/storefront-shell.tsx`.
+  - Cập nhật `docs/features/{02,05,07}*.md` và `CHANGELOG.md`.
+- **Kết quả kiểm thử:**
+  - `npm run ci:gate`: PASSED (0 secret, 0 lỗi TS, 0 cảnh báo ESLint, **22/22 tests**).
+  - `npm run build`: PASSED (23 routes compiled sạch, `/` `2.16 kB / 111 kB FLJS`).
+  - Chrome DevTools MCP (`http://localhost:3030` so song song với `https://consoft.vn/tin-tuc.html`):
+    - `/`: thanh `Hỗ trợ trực tuyến` `269×39px` không đè `HOTLINE <<` (`overlaps=false`), khung mở sắc nét đủ Hotline/Zalo/Email/form.
+    - `/tin-tuc` & `/tin-tuc?page=2`: phân trang số tròn `border-radius: 9999px` khớp `consoft.vn` (`1..6 Sau Cuối` và `Đầu Trước 1..6 Sau Cuối`).
+  - *Ghi chú vận hành:* lần chạy `next start` đầu bị OOM đột xuất do virtual memory Windows chặt; đã khởi động lại ổn định với `NODE_OPTIONS=--max-old-space-size=512` tại `http://localhost:3030`.
+
 ## [2026-12-21 15:45] – Triển Khai Trọn Bộ Hiệu Ứng UI Hiện Đại Theo Từng Trang & Lightbox
 - **Phạm vi thay đổi:**
   - Tạo module doc `docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md` đối chiếu 7 hiệu ứng từ `consoft.vn` cũ; đồng bộ `docs/00`, `docs/features/02..05,07`, `CHANGELOG.md`.

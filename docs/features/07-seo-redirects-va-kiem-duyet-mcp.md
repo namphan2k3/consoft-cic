@@ -43,5 +43,10 @@
   - `/` (`overflowX=false`): xác nhận `animationName` thực tế của `cic-ken-burns` (Hero), `cic-hero-fade-up` (CTA/tiêu đề), `cic-phone-ring` (icon Hotline TopBar), `cic-slide-in-right` (panel `HOTLINE <<`), `.marquee-mask` (fade 2 mép marquee).
   - `/san-pham/csi/sap2000` (`overflowX=false`): phát hiện và sửa lỗi stacking context của Lightbox bị kẹt dưới sticky NavBar do `animation-fill-mode: both` có `transform` trên tab panel → đã chuyển Lightbox sang `createPortal(..., document.body)` (`z-[100]`) và bỏ `both` ở `.animate-fade-in`. Kiểm tra lại: `parentTag=BODY`, `zIndex=100`, `rect=1427×732`, hiển thị sắc nét giữa viewport, nhấn `Escape` đóng sạch (`dialogPresent=false`).
 
-## 6. Ghi Chú Tinh Chỉnh Sau Audit
+## 6. Kiểm Duyệt Phân Trang Số Tròn & Thanh "Hỗ Trợ Trực Tuyến" (2026-12-21)
+- Đối chiếu trực tiếp với `https://consoft.vn/tin-tuc.html` qua Chrome DevTools MCP:
+  - `/tin-tuc` (`overflowX=false`): hiển thị đúng dãy nút số **tròn** (`border-radius: 9999px`) **`1` `2` `3` `4` `5` `6` `Sau` `Cuối`** (`/tin-tuc?page=32`), và khi sang `/tin-tuc?page=2` có đủ `Đầu` / `Trước` / `1` / **`2`** / `3..6` / `Sau` / `Cuối`.
+  - `/` (`overflowX=false`): thanh **`Hỗ trợ trực tuyến`** góc dưới phải (`269×39px`, 3 icon `Chat` / `Email` / `Phone`, `overlaps=false` với `HOTLINE <<` ở `y=307`); mở khung hiển thị rõ Hotline, Zalo, Email và form gửi thẳng vào `POST /api/leads`, đóng bằng `Escape`.
+
+## 7. Ghi Chú Tinh Chỉnh Sau Audit
 - Có thể đổi `loading="eager"` cho logo đầu tiên của `PartnerMarquee` và iframe Google Maps trên `/lien-he` nếu muốn chụp fullPage hiện ngay tức thì (hiện đang tối ưu hiệu năng bằng `loading="lazy"` mặc định).

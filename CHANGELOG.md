@@ -5,6 +5,11 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị nạp dữ liệu vào DB sống (`DATABASE_URL` / `SUPABASE_URL`) và triển khai Phase 4 (CMS `/admin` Zero-Trust).
 
+## [0.3.2] - 2026-12-21
+### Added
+- `src/components/ui/pagination-bar.tsx`: phân trang số **tròn** (`1` `2` `3` `4` `5` `6` + `Đầu` / `Trước` / `Sau` / `Cuối`) khớp nhận diện `https://consoft.vn/tin-tuc.html`.
+- `src/components/layout/online-support-widget.tsx`: thanh **`Hỗ trợ trực tuyến`** cố định góc dưới phải kèm 3 icon nhanh (`Chat` / `Email` / `Phone`), mở form gửi trực tiếp vào `POST /api/leads` + kênh Hotline/Zalo/Email — thay thế an toàn cho PureChat `<script>` cũ (không đè `HOTLINE <<`).
+
 ## [0.3.1] - 2026-12-21
 ### Added
 - Triển khai trọn bộ hệ thống hiệu ứng CSS GPU thuần theo từng trang (tài liệu tại `docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md`):
