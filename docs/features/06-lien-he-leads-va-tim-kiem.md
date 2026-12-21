@@ -1,8 +1,8 @@
 # Module Doc – Liên Hệ (HN + TP.HCM), Form Leads & Tìm Kiếm Toàn Site
 
 - **File thành phần:**
-  - `src/components/ui/lead-form.tsx` (Form dùng chung cho `contact`, `trial`, `pricing`, gửi `POST /api/leads`, honeypot `website` chống spam, thông báo inline — cấm `window.alert`)
-  - `src/components/sections/contact-offices-section.tsx` (2 cột **Trụ sở Hà Nội** & **Chi nhánh TP.HCM** kèm 2 bản đồ Google Maps)
+  - `src/components/ui/lead-form.tsx` (Form dùng chung cho `contact`, `trial`, `pricing`, gửi `POST /api/leads`, honeypot `website` chống spam, thông báo inline — cấm `window.alert`, nút submit kèm icon `Download` / `Send` / `Loader2` khi gửi thay chữ `"..."`)
+  - `src/components/sections/contact-offices-section.tsx` (2 cột **Trụ sở Hà Nội** & **Chi nhánh TP.HCM** kèm icon `Building2`, `MapPin`, `Phone`, `Printer`, `Mail` và 2 bản đồ Google Maps)
   - `src/components/pages/contact-view.tsx` (`/lien-he`, `/en/contact`)
   - `src/components/pages/search-view.tsx` (`/tim-kiem`, `/en/search` — tìm cả Sản phẩm & Tin tức tiếng Việt bỏ dấu, VN/EN)
 - **Lỗi cũ đã sửa:**

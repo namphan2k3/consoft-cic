@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Home, RefreshCw } from "lucide-react";
 
 export default function GlobalError({
   reset,
@@ -25,11 +26,17 @@ export default function GlobalError({
           trang chủ.
         </p>
         <div className="mt-7 flex flex-wrap gap-4">
-          <button type="button" onClick={() => reset()} className="btn-cic">
-            Thử lại
+          <button
+            type="button"
+            onClick={() => reset()}
+            className="btn-cic inline-flex items-center gap-2"
+          >
+            <RefreshCw className="h-4 w-4" />
+            <span>Thử lại</span>
           </button>
-          <Link href="/" className="btn-cic-secondary">
-            Về trang chủ
+          <Link href="/" className="btn-cic-secondary inline-flex items-center gap-2">
+            <Home className="h-4 w-4" />
+            <span>Về trang chủ</span>
           </Link>
         </div>
       </div>

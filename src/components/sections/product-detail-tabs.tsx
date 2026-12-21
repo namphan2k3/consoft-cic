@@ -2,7 +2,17 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { FileText } from "lucide-react";
+import {
+  BadgeDollarSign,
+  Cpu,
+  Download,
+  ExternalLink,
+  FileText,
+  Info,
+  Layers,
+  PlayCircle,
+  type LucideIcon,
+} from "lucide-react";
 import { getUiText } from "@/lib/i18n";
 import { sanitizeVideoEmbed } from "@/lib/sanitize-html";
 import { SafeHtml } from "@/components/ui/safe-html";
@@ -49,14 +59,14 @@ export function ProductDetailTabs({
       : product.documents;
   const safeVideo = sanitizeVideoEmbed(product.videoEmbedHtml);
 
-  const tabs: Array<{ key: TabKey; label: string }> = [
-    { key: "details", label: t.tabs.overview },
-    { key: "feature", label: t.tabs.features },
-    { key: "compare", label: t.tabs.documents },
-    { key: "watch", label: t.tabs.video },
-    { key: "config", label: t.tabs.config },
-    { key: "try", label: t.tabs.trial },
-    { key: "pricing", label: t.tabs.pricing },
+  const tabs: Array<{ key: TabKey; label: string; Icon: LucideIcon }> = [
+    { key: "details", label: t.tabs.overview, Icon: Info },
+    { key: "feature", label: t.tabs.features, Icon: Layers },
+    { key: "compare", label: t.tabs.documents, Icon: FileText },
+    { key: "watch", label: t.tabs.video, Icon: PlayCircle },
+    { key: "config", label: t.tabs.config, Icon: Cpu },
+    { key: "try", label: t.tabs.trial, Icon: Download },
+    { key: "pricing", label: t.tabs.pricing, Icon: BadgeDollarSign },
   ];
 
   const handleSelect = (key: TabKey) => {
@@ -76,22 +86,23 @@ export function ProductDetailTabs({
             role="tablist"
             className="flex min-w-max items-center divide-x divide-line py-3 lg:ml-auto"
           >
-            {tabs.map((tab) => {
-              const isActive = activeTab === tab.key;
+            {tabs.map(({ key, label, Icon }) => {
+              const isActive = activeTab === key;
               return (
-                <li key={tab.key} role="presentation">
+                <li key={key} role="presentation">
                   <button
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => handleSelect(tab.key)}
-                    className={`px-4 py-1 text-[14px] font-bold transition-colors ${
+                    onClick={() => handleSelect(key)}
+                    className={`inline-flex items-center gap-1.5 whitespace-nowrap px-3.5 py-1 text-[13.5px] font-bold transition-colors ${
                       isActive
                         ? "text-brand-primary"
                         : "text-brand-navy hover:text-brand-primary"
                     }`}
                   >
-                    {tab.label}
+                    <Icon className="h-4 w-4 shrink-0" strokeWidth={1.9} />
+                    <span>{label}</span>
                   </button>
                 </li>
               );
@@ -138,9 +149,10 @@ export function ProductDetailTabs({
                         href={d.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-link-cic"
+                        className="text-link-cic inline-flex items-center gap-1.5"
                       >
-                        {locale === "en" ? "Open file" : "Mở tài liệu"}
+                        <span>{locale === "en" ? "Open file" : "Mở tài liệu"}</span>
+                        <ExternalLink className="h-3.5 w-3.5" />
                       </a>
                     </div>
                     {d.type === "image" ? (

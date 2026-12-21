@@ -15,6 +15,18 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 15:10] – Đồng Bộ Hệ Thống Icon Thương Hiệu, Quốc Kỳ & Hành Động Theo `consoft.vn`
+- **Phạm vi thay đổi:**
+  - Tạo `src/components/ui/brand-icons.tsx` (5 SVG sắc nét: `VietnamFlagIcon`, `UkFlagIcon`, `ZaloIcon`, `FacebookIcon`, `YoutubeIcon`).
+  - Global Shell: `site-top-bar.tsx` (`PhoneCall`, `ZaloIcon` thay chữ `"Zalo"`, `FacebookIcon`/`YoutubeIcon` brand đặc); `site-nav-bar.tsx` (cờ VN/UK thay chữ `"VI"`/`"EN"`, icon `Home`/`Newspaper`/`PhoneCall` trong Mobile Drawer); `hotline-drawer.tsx` (`PhoneCall`, `ChevronsRight` khớp `fa-angle-double-right`, `ZaloIcon` & `Phone` & `Mail` ở từng sales); `site-footer.tsx` (`ChevronRight`, `MapPin`, `Phone`, `Printer`, `Mail`, `Globe`).
+  - Sections/UI/Pages: `hero-slider.tsx` (`ArrowRight`), `product-detail-tabs.tsx` (7 icon tab + `ExternalLink`), `contact-offices-section.tsx` (`Building2`, `MapPin`, `Phone`, `Printer`, `Mail`), `lead-form.tsx` (`Loader2`/`Download`/`Send` thay `"..."`), `news-detail-view.tsx` (`ArrowLeft` thay `←`, `Calendar`), `news-list-view.tsx` (`ArrowRight`, `ChevronLeft`/`ChevronRight`), `products-hub-view.tsx` (`ArrowRight`), `not-found.tsx` & `error.tsx` (`Home`, `Phone`, `RefreshCw`).
+  - Cập nhật đồng bộ `docs/features/02..07*.md` và `CHANGELOG.md`.
+- **Kết quả kiểm thử:**
+  - `npm run ci:gate`: PASSED (0 secret, 0 lỗi TS, 0 cảnh báo ESLint, **18/18 tests**).
+  - `npm run build`: PASSED (23 routes compiled, `/` 1.91 kB / 109 kB FLJS).
+  - Chrome DevTools MCP Visual Audit (`/` Desktop & Mobile, `HotlineDrawer`, Footer, `/san-pham/csi/sap2000`, `/lien-he`): `overflowX=false`, NavBar 1 hàng, 7 tab SP 1 hàng, cờ VN/UK & icon Zalo/FB/YT hiển thị sắc nét đúng vị trí web cũ.
+- **Việc tiếp theo:** Triển khai **Phase 3** (`consoft_web` PostgreSQL migrations, ETL Production & `DATA_SOURCE=db`).
+
 ## [2026-12-21 15:00] – Phase 2B (Task 2.3–2.5): Storefront `consoft.vn` Song Ngữ VI/EN, 7-Tab Detail & MCP Audit
 - **Phạm vi thay đổi:**
   - Xây dựng Global Shell đúng nhận diện `consoft.vn` (`SiteTopBar`, `SiteNavBar` dropdown 3 cấp sạch, `PartnerMarquee`, `SiteFooter` 4 cột HN+TP.HCM, `HotlineDrawer` Bắc/Nam) cùng màu CIC (`#EA580C` / `#0B1B36` / `#060F20`) và logo **CIC Since 1990**.

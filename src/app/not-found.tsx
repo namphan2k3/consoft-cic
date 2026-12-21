@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Home, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
 
 export default function NotFound() {
@@ -19,11 +20,16 @@ export default function NotFound() {
           lòng quay về trang chủ hoặc liên hệ {siteConfig.contact.email}.
         </p>
         <div className="mt-7 flex flex-wrap gap-4">
-          <Link href="/" className="btn-cic">
-            Về trang chủ
+          <Link href="/" className="btn-cic inline-flex items-center gap-2">
+            <Home className="h-4 w-4" />
+            <span>Về trang chủ</span>
           </Link>
-          <a href={siteConfig.contact.hotlineHref} className="btn-cic-secondary">
-            Gọi {siteConfig.contact.hotline}
+          <a
+            href={siteConfig.contact.hotlineHref}
+            className="btn-cic-secondary inline-flex items-center gap-2"
+          >
+            <Phone className="h-4 w-4" />
+            <span>Gọi {siteConfig.contact.hotline}</span>
           </a>
         </div>
       </div>

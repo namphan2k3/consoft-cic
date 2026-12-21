@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ChevronsLeft, Mail, Phone, X } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, Mail, Phone, PhoneCall } from "lucide-react";
+import { ZaloIcon } from "@/components/ui/brand-icons";
 import { getUiText } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import type { SupportContact } from "@/features/supports/schema";
@@ -19,9 +20,10 @@ function ContactRow({ sp }: { sp: SupportContact }) {
         <p className="truncate font-bold text-brand-navy">{sp.fullName}</p>
         <a
           href={sp.phoneHref}
-          className="text-brand-primary hover:underline"
+          className="inline-flex items-center gap-1 text-brand-primary hover:underline"
         >
-          {sp.phone}
+          <Phone className="h-3.5 w-3.5 shrink-0" />
+          <span>{sp.phone}</span>
         </a>
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
@@ -30,18 +32,21 @@ function ContactRow({ sp }: { sp: SupportContact }) {
             href={sp.zalo}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-brand-primary px-2 py-0.5 text-[11px] font-bold text-brand-primary hover:bg-brand-primary hover:text-white"
+            aria-label={`Chat Zalo ${sp.fullName}`}
+            title="Zalo"
+            className="inline-flex h-7 w-7 items-center justify-center transition-transform hover:scale-105"
           >
-            Zalo
+            <ZaloIcon className="h-7 w-7" />
           </a>
         )}
         {sp.email && (
           <a
             href={`mailto:${sp.email}`}
             aria-label={`Email ${sp.fullName}`}
-            className="flex h-6 w-6 items-center justify-center bg-surface-soft text-brand-navy hover:bg-brand-primary hover:text-white"
+            title={sp.email}
+            className="flex h-7 w-7 items-center justify-center bg-surface-soft text-brand-navy transition-colors hover:bg-brand-primary hover:text-white"
           >
-            <Mail className="h-3.5 w-3.5" />
+            <Mail className="h-4 w-4" />
           </a>
         )}
       </div>
@@ -77,16 +82,17 @@ export function HotlineDrawer({ locale, north, south }: HotlineDrawerProps) {
         <div className="w-[290px] max-w-[90vw] border border-t-[3px] border-line border-t-brand-primary bg-white shadow-card">
           <div className="flex items-center justify-between bg-brand-navy px-3.5 py-2.5 text-white">
             <span className="inline-flex items-center gap-2 text-[13px] font-bold uppercase">
-              <Phone className="h-4 w-4 text-brand-primary-border" />
+              <PhoneCall className="h-4 w-4 text-brand-primary-border" />
               {t.onlineSupport}
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
               aria-label="Close hotline"
+              title="Đóng"
               className="p-0.5 hover:text-brand-primary-border"
             >
-              <X className="h-4 w-4" />
+              <ChevronsRight className="h-4 w-4" />
             </button>
           </div>
           <div className="max-h-[65vh] overflow-y-auto p-3.5">

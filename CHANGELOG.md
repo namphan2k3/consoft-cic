@@ -5,6 +5,14 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị Phase 3: Thiết kế SQL Migrations `0001..0006` trong schema PostgreSQL cô lập `consoft_web`, đồng bộ media lên `consoft-media`, hoàn thiện `db.repo.ts` và chuyển sang `DATA_SOURCE=db`.
 
+## [0.2.1] - 2026-12-21
+### Changed
+- Đồng bộ toàn bộ hệ thống icon theo `consoft.vn` (ưu tiên icon thay chữ ở mọi vị trí web cũ dùng icon):
+  - Thêm `src/components/ui/brand-icons.tsx` (`VietnamFlagIcon`, `UkFlagIcon`, `ZaloIcon`, `FacebookIcon`, `YoutubeIcon`).
+  - Thay chữ `VI`/`EN` trên thanh điều hướng bằng cờ VN/UK; thay chữ `Zalo` ở TopBar & `HotlineDrawer` bằng icon Zalo xanh; dùng icon brand đặc cho Facebook/YouTube và `PhoneCall`/`ChevronsRight`.
+  - Bổ sung icon `lucide-react` đồng nhất cho Footer, 7 tab chi tiết SP, nút CTA Hero/News/Products, form liên hệ (`Send`/`Download`/`Loader2`), văn phòng HN/HCM, Mobile Drawer và trang `404`/`error`.
+- Cập nhật `docs/features/02..07*.md`, `docs/07-nhat-ky-lam-viec.md` và xác nhận trực quan bằng Chrome DevTools MCP (`overflowX=false`, 1 hàng nav & 7 tab).
+
 ## [0.2.0] - 2026-12-21
 ### Added
 - **Phase 2A – ETL, Media Proxy & 3-Layer Feature Modules:**

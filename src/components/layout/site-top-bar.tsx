@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Search, Facebook, Youtube } from "lucide-react";
+import { PhoneCall, Search } from "lucide-react";
+import {
+  FacebookIcon,
+  YoutubeIcon,
+  ZaloIcon,
+} from "@/components/ui/brand-icons";
 import { siteConfig } from "@/config/site";
 import { getUiText, localePrefix } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
@@ -43,7 +48,7 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
 
         <div className="hidden items-center gap-4 lg:flex">
           <div className="flex items-center gap-2.5 text-[13px] leading-tight">
-            <Phone className="h-5 w-5 shrink-0 text-brand-primary" strokeWidth={1.75} />
+            <PhoneCall className="h-6 w-6 shrink-0 text-brand-primary" strokeWidth={1.75} />
             <div className="flex flex-col font-bold text-brand-primary">
               <a
                 href={siteConfig.contact.hotlineHref}
@@ -62,10 +67,11 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
               href={settings.zaloUrl || siteConfig.social.zalo}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-1 inline-flex h-8 items-center border border-brand-primary px-2.5 text-[12px] font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
-              aria-label="Zalo CIC"
+              className="ml-1 inline-flex shrink-0 items-center transition-transform hover:scale-105"
+              aria-label="Chat Zalo CIC"
+              title="Chat Zalo CIC"
             >
-              Zalo
+              <ZaloIcon className="h-9 w-9" />
             </a>
           </div>
 
@@ -97,9 +103,10 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook CIC"
+                title="Facebook CIC"
                 className="flex h-8 w-8 items-center justify-center bg-brand-navy text-white transition-colors hover:bg-brand-primary"
               >
-                <Facebook className="h-4 w-4" strokeWidth={1.75} />
+                <FacebookIcon className="h-4 w-4" />
               </a>
             )}
             {settings.youtubeUrl && (
@@ -108,9 +115,10 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="YouTube CIC"
+                title="YouTube CIC"
                 className="flex h-8 w-8 items-center justify-center bg-brand-primary text-white transition-colors hover:bg-brand-primary-hover"
               >
-                <Youtube className="h-4 w-4" strokeWidth={1.75} />
+                <YoutubeIcon className="h-4 w-4" />
               </a>
             )}
           </div>

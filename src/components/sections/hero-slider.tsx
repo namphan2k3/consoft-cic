@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { getUiText } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import type { Banner } from "@/features/banners/schema";
@@ -91,8 +91,9 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
               {cleanDesc}
             </p>
           )}
-          <Link href={href} className="btn-cic">
-            {t.viewDetail}
+          <Link href={href} className="btn-cic inline-flex items-center gap-2">
+            <span>{t.viewDetail}</span>
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { getRootCategories } from "@/features/categories/service";
@@ -43,8 +44,9 @@ export async function ProductsHubView({ locale }: { locale: Locale }) {
                     {summary}
                   </p>
                 )}
-                <span className="mt-4 inline-block text-link-cic">
-                  {t.viewDetail}
+                <span className="mt-4 inline-flex items-center gap-1.5 text-link-cic">
+                  <span>{t.viewDetail}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </Link>
             );

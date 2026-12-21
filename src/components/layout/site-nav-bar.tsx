@@ -3,7 +3,17 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, ChevronRight, Home, Menu, Search, X } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronRight,
+  Home,
+  Menu,
+  Newspaper,
+  PhoneCall,
+  Search,
+  X,
+} from "lucide-react";
+import { UkFlagIcon, VietnamFlagIcon } from "@/components/ui/brand-icons";
 import { getUiText, localePrefix } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import type { MenuCategoryNode } from "@/features/categories/schema";
@@ -192,26 +202,32 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
           </ul>
         </div>
 
-        <div className="flex items-center gap-1 text-[12px] font-bold">
+        <div className="flex items-center gap-2">
           <Link
             href={buildSwitchLocaleHref(pathname, "vi")}
-            className={`px-2.5 py-1 transition-colors ${
+            aria-label="Tiếng Việt"
+            title="Tiếng Việt"
+            aria-current={locale === "vi" ? "page" : undefined}
+            className={`inline-flex overflow-hidden rounded-[2px] transition-opacity ${
               locale === "vi"
-                ? "bg-brand-primary text-white"
-                : "text-white/75 hover:bg-brand-navy-light hover:text-white"
+                ? "opacity-100 ring-2 ring-brand-primary"
+                : "opacity-70 ring-1 ring-white/25 hover:opacity-100"
             }`}
           >
-            VI
+            <VietnamFlagIcon className="h-5 w-7" />
           </Link>
           <Link
             href={buildSwitchLocaleHref(pathname, "en")}
-            className={`px-2.5 py-1 transition-colors ${
+            aria-label="English"
+            title="English"
+            aria-current={locale === "en" ? "page" : undefined}
+            className={`inline-flex overflow-hidden rounded-[2px] transition-opacity ${
               locale === "en"
-                ? "bg-brand-primary text-white"
-                : "text-white/75 hover:bg-brand-navy-light hover:text-white"
+                ? "opacity-100 ring-2 ring-brand-primary"
+                : "opacity-70 ring-1 ring-white/25 hover:opacity-100"
             }`}
           >
-            EN
+            <UkFlagIcon className="h-5 w-7" />
           </Link>
         </div>
       </div>
@@ -259,11 +275,19 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
               </button>
             </form>
             <div className="flex-1 overflow-y-auto py-2">
-              <Link href={prefix || "/"} className="block px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light">
-                {locale === "en" ? "Home" : "Trang chủ"}
+              <Link
+                href={prefix || "/"}
+                className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+              >
+                <Home className="h-4 w-4 text-brand-primary-border" />
+                <span>{locale === "en" ? "Home" : "Trang chủ"}</span>
               </Link>
-              <Link href={newsHref} className="block px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light">
-                {t.news}
+              <Link
+                href={newsHref}
+                className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+              >
+                <Newspaper className="h-4 w-4 text-brand-primary-border" />
+                <span>{t.news}</span>
               </Link>
               {menuTree.map((cat) => {
                 const isOpen = expandedCatId === cat.id;
@@ -303,8 +327,12 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                   </div>
                 );
               })}
-              <Link href={contactHref} className="block border-t border-brand-navy-light/50 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light">
-                {t.contact}
+              <Link
+                href={contactHref}
+                className="flex items-center gap-2.5 border-t border-brand-navy-light/50 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+              >
+                <PhoneCall className="h-4 w-4 text-brand-primary-border" />
+                <span>{t.contact}</span>
               </Link>
             </div>
           </div>

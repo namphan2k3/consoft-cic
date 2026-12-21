@@ -1,14 +1,16 @@
 # Module Doc – Global Shell, Header 2 Tầng, Marquee & Footer 4 Cột
 
 - **File thành phần:**
+  - `src/components/ui/brand-icons.tsx` (Bộ 5 SVG component sắc nét thay chữ: `VietnamFlagIcon`, `UkFlagIcon`, `ZaloIcon`, `FacebookIcon`, `YoutubeIcon`)
   - `src/components/layout/storefront-shell.tsx` (Server Component gom dữ liệu song song qua `Promise.all`)
-  - `src/components/layout/site-top-bar.tsx` (Logo **CIC Since 1990**, tên công ty, 2 hotline + Zalo, search, FB/YT)
-  - `src/components/layout/site-nav-bar.tsx` (Sticky `bg-brand-navy`, 6 danh mục gốc, dropdown 3 cấp sạch **không chồng lấp**, VI/EN switcher giữ nguyên ngữ cảnh trang, Mobile drawer đóng bằng `Escape`)
+  - `src/components/layout/site-top-bar.tsx` (Logo **CIC Since 1990**, tên công ty, icon `PhoneCall` + 2 hotline + **icon `ZaloIcon` không chữ**, search, **icon brand đặc `FacebookIcon`/`YoutubeIcon`**)
+  - `src/components/layout/site-nav-bar.tsx` (Sticky `bg-brand-navy`, Home icon, 6 danh mục gốc, dropdown 3 cấp sạch **không chồng lấp**, **icon quốc kỳ VN/UK thay chữ `VI`/`EN`** giữ nguyên ngữ cảnh trang, Mobile drawer có icon `Home`/`Newspaper`/`PhoneCall`, đóng bằng `Escape`)
   - `src/components/layout/partner-marquee.tsx` (`KHÁCH HÀNG CỦA CHÚNG TÔI`, CSS infinite marquee pause on hover, hỗ trợ `prefers-reduced-motion`)
-  - `src/components/layout/site-footer.tsx` (4 cột nền `brand-footer` `#060F20`: Giới thiệu 5 mục, Danh mục 6 link thật, Trụ sở HN, Chi nhánh TP.HCM)
-  - `src/components/layout/hotline-drawer.tsx` (Tab cam CIC `HOTLINE <<` dính mép phải, Bắc/Nam: SĐT / Zalo / Email)
+  - `src/components/layout/site-footer.tsx` (4 cột nền `brand-footer` `#060F20`: Giới thiệu 5 mục, Danh mục 6 link thật kèm `ChevronRight`, Trụ sở HN & Chi nhánh TP.HCM kèm icon `MapPin`, `Phone`, `Printer`, `Mail`, `Globe`)
+  - `src/components/layout/hotline-drawer.tsx` (Tab cam CIC `HOTLINE <<` dính mép phải, nút đóng `ChevronsRight`, tiêu đề `PhoneCall`, Bắc/Nam: `Phone` SĐT / **icon `ZaloIcon` không chữ** / `Mail`)
 - **Lỗi cũ đã sửa:**
   - Dropdown 3 cấp trong suốt/đè chữ lên nhau & đè Hero Slider.
   - Link cột `Danh mục` ở Footer để rỗng (`href=""`) và link `hinh-anh.html` trả trang trắng.
-  - Bỏ icon Skype/Yahoo cũ, thay bằng SĐT `tel:` / Zalo / Email.
+  - Bỏ icon Skype/Yahoo cũ, thay bằng icon SĐT `tel:` / **icon `ZaloIcon`** / icon `Mail` (thay nút chữ `"Zalo"`).
+  - Đồng bộ toàn bộ vị trí dùng icon bên `consoft.vn` cũ (cờ `vn.png`/`en.png`, `hotline_03.gif`, `social_03.png`/`social_09.png`, `lien he zalo.jpeg`, `fa-angle-double-right`) sang SVG / `lucide-react` sắc nét, không dùng chữ thay icon.
   - Bỏ `<script>` copy-block lỗi dấu ngoặc cong & PureChat script.

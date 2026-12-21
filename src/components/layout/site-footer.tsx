@@ -1,4 +1,12 @@
 import Link from "next/link";
+import {
+  ChevronRight,
+  Globe,
+  Mail,
+  MapPin,
+  Phone,
+  Printer,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getUiText } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
@@ -42,11 +50,14 @@ export function SiteFooter({
                   <li key={category.id}>
                     <Link
                       href={localizedHref}
-                      className="transition-colors hover:text-brand-primary-border"
+                      className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-primary-border"
                     >
-                      {locale === "en" && category.enData.name
-                        ? category.enData.name
-                        : category.name}
+                      <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-primary-border" />
+                      <span>
+                        {locale === "en" && category.enData.name
+                          ? category.enData.name
+                          : category.name}
+                      </span>
                     </Link>
                   </li>
                 );
@@ -63,11 +74,14 @@ export function SiteFooter({
                 <li key={cat.id}>
                   <Link
                     href={`${productsBase}/${cat.slug}`}
-                    className="transition-colors hover:text-brand-primary-border"
+                    className="inline-flex items-center gap-1.5 transition-colors hover:text-brand-primary-border"
                   >
-                    {locale === "en" && cat.enData.name
-                      ? cat.enData.name
-                      : cat.name}
+                    <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-primary-border" />
+                    <span>
+                      {locale === "en" && cat.enData.name
+                        ? cat.enData.name
+                        : cat.name}
+                    </span>
                   </Link>
                 </li>
               ))}
@@ -78,25 +92,30 @@ export function SiteFooter({
             <h3 className="mb-4 text-[20px] font-normal text-white">
               {t.contact}
             </h3>
-            <div className="space-y-1.5 text-[14px] leading-relaxed">
+            <div className="space-y-2 text-[14px] leading-relaxed">
               <p className="font-bold text-white">
                 {locale === "en" && hn.titleEn ? hn.titleEn : hn.title}
               </p>
-              <p>
-                {locale === "en" ? "Add" : "Địa chỉ"}:{" "}
-                {locale === "en" && hn.addressEn ? hn.addressEn : hn.address}
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>
+                  {locale === "en" && hn.addressEn ? hn.addressEn : hn.address}
+                </span>
               </p>
-              <p>
-                {locale === "en" ? "Tel" : "Điện thoại"}: {hn.telephone} - Hotline:{" "}
-                <a
-                  href={siteConfig.contact.hotlineHref}
-                  className="font-bold text-brand-primary-border hover:text-white"
-                >
-                  {hn.hotline || siteConfig.contact.hotline}
-                </a>
+              <p className="flex items-start gap-2">
+                <Phone className="mt-1 h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>
+                  {hn.telephone} - Hotline:{" "}
+                  <a
+                    href={siteConfig.contact.hotlineHref}
+                    className="font-bold text-brand-primary-border hover:text-white"
+                  >
+                    {hn.hotline || siteConfig.contact.hotline}
+                  </a>
+                </span>
               </p>
-              <p>
-                Email:{" "}
+              <p className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0 text-brand-primary-border" />
                 <a
                   href={`mailto:${hn.email || siteConfig.contact.email}`}
                   className="hover:text-brand-primary-border"
@@ -104,7 +123,10 @@ export function SiteFooter({
                   {hn.email || siteConfig.contact.email}
                 </a>
               </p>
-              <p>Website: www.cic.com.vn | www.consoft.vn</p>
+              <p className="flex items-center gap-2">
+                <Globe className="h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>www.cic.com.vn | www.consoft.vn</span>
+              </p>
             </div>
           </div>
 
@@ -112,14 +134,23 @@ export function SiteFooter({
             <h3 className="mb-4 text-[20px] font-normal text-white">
               {locale === "en" ? hcm.titleEn : hcm.title}
             </h3>
-            <div className="space-y-1.5 text-[14px] leading-relaxed">
-              <p>{locale === "en" && hcm.addressEn ? hcm.addressEn : hcm.address}</p>
-              <p>
-                {locale === "en" ? "Tel" : "Điện thoại"}: {hcm.telephone}
+            <div className="space-y-2 text-[14px] leading-relaxed">
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-1 h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>
+                  {locale === "en" && hcm.addressEn ? hcm.addressEn : hcm.address}
+                </span>
               </p>
-              <p>Fax: {hcm.fax}</p>
-              <p>
-                Email:{" "}
+              <p className="flex items-center gap-2">
+                <Phone className="h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>{hcm.telephone}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Printer className="h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>Fax: {hcm.fax}</span>
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="h-4 w-4 shrink-0 text-brand-primary-border" />
                 <a
                   href={`mailto:${hcm.email}`}
                   className="hover:text-brand-primary-border"

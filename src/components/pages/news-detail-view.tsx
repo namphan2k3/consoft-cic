@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, Calendar } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { getArticleBySlug, getRelatedNews } from "@/features/articles/service";
@@ -39,14 +40,18 @@ export async function NewsDetailView({
       <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={t.news} />
       <article className="wrap py-12">
         <div className="mx-auto max-w-[780px]">
-          <Link href={newsBase} className="text-link-cic">
-            ← {t.news}
+          <Link href={newsBase} className="text-link-cic inline-flex items-center gap-1.5">
+            <ArrowLeft className="h-4 w-4" />
+            <span>{t.news}</span>
           </Link>
           <h1 className="mt-4 text-[26px] font-bold leading-snug text-brand-navy sm:text-[34px]">
             {title}
           </h1>
           {article.publishedAt && (
-            <p className="mt-2 text-[13px] text-ink-muted">{article.publishedAt}</p>
+            <p className="mt-2 inline-flex items-center gap-1.5 text-[13px] text-ink-muted">
+              <Calendar className="h-3.5 w-3.5 shrink-0" />
+              <span>{article.publishedAt}</span>
+            </p>
           )}
           {sapo && (
             <p className="mt-5 border-l-4 border-brand-primary bg-surface-soft p-4 text-[16px] font-medium leading-relaxed text-brand-navy">

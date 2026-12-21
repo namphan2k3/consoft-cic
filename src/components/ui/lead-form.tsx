@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, AlertCircle } from "lucide-react";
+import { AlertCircle, CheckCircle2, Download, Loader2, Send } from "lucide-react";
 import { getUiText } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 
@@ -221,12 +221,19 @@ export function LeadForm({
       )}
 
       <div className="flex justify-end pt-1">
-        <button type="submit" disabled={submitting} className="btn-cic disabled:opacity-60">
-          {submitting
-            ? "..."
-            : leadType === "trial"
-              ? t.form.download
-              : t.form.send}
+        <button
+          type="submit"
+          disabled={submitting}
+          className="btn-cic inline-flex items-center gap-2 disabled:opacity-60"
+        >
+          {submitting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : leadType === "trial" ? (
+            <Download className="h-4 w-4" />
+          ) : (
+            <Send className="h-4 w-4" />
+          )}
+          <span>{leadType === "trial" ? t.form.download : t.form.send}</span>
         </button>
       </div>
     </form>

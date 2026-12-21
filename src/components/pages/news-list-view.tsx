@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { listNews } from "@/features/articles/service";
@@ -71,8 +72,9 @@ export async function NewsListView({
                       {sapo.slice(0, 200)}
                     </p>
                   )}
-                  <Link href={href} className="mt-auto pt-4 text-link-cic">
-                    {t.readMore}
+                  <Link href={href} className="mt-auto inline-flex items-center gap-1.5 pt-4 text-link-cic">
+                    <span>{t.readMore}</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </article>
@@ -88,9 +90,10 @@ export async function NewsListView({
             {news.page > 1 && (
               <Link
                 href={`${newsBase}?page=${news.page - 1}`}
-                className="border border-line-input px-3 py-1.5 text-[13px] font-bold text-brand-navy hover:border-brand-primary hover:text-brand-primary"
+                className="inline-flex items-center gap-1 border border-line-input px-3 py-1.5 text-[13px] font-bold text-brand-navy hover:border-brand-primary hover:text-brand-primary"
               >
-                {t.prev}
+                <ChevronLeft className="h-4 w-4" />
+                <span>{t.prev}</span>
               </Link>
             )}
             <span className="border border-brand-primary bg-brand-primary px-3.5 py-1.5 text-[13px] font-bold text-white">
@@ -99,9 +102,10 @@ export async function NewsListView({
             {news.page < news.totalPages && (
               <Link
                 href={`${newsBase}?page=${news.page + 1}`}
-                className="border border-line-input px-3 py-1.5 text-[13px] font-bold text-brand-navy hover:border-brand-primary hover:text-brand-primary"
+                className="inline-flex items-center gap-1 border border-line-input px-3 py-1.5 text-[13px] font-bold text-brand-navy hover:border-brand-primary hover:text-brand-primary"
               >
-                {t.next}
+                <span>{t.next}</span>
+                <ChevronRight className="h-4 w-4" />
               </Link>
             )}
           </nav>
