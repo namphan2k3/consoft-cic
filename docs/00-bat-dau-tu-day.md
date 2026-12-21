@@ -32,6 +32,9 @@ Giao diện (Server/Client)  →  service.ts  →  repository.ts  →  mock.repo
 | Tài liệu module Tin tức & Giới thiệu | `features/05-tin-tuc-va-gioi-thieu.md` |
 | Tài liệu module Liên hệ (HN+HCM), Leads & Tìm kiếm | `features/06-lien-he-leads-va-tim-kiem.md` |
 | Tài liệu SEO, 301 Redirects & Kết quả MCP Visual Audit | `features/07-seo-redirects-va-kiem-duyet-mcp.md` |
+| Tài liệu module DB Cô Lập `consoft_web` & SQL Migrations `0001..0006` | `features/08-co-so-du-lieu-consoft-web-va-migrations.md` |
+| Tài liệu module Lớp `db.repo.ts`, Dual DB Adapter (`ADR-009`) & Redirects 3 lớp | `features/09-lop-truy-van-db-repo-va-chuyen-doi-du-lieu.md` |
+| Tài liệu module Đồng Bộ Media (`consoft-media`) & Bảo Vệ API Leads | `features/10-dong-bo-media-va-bao-ve-api-leads.md` |
 | **Nhật ký phiên làm việc bắt buộc** | `07-nhat-ky-lam-viec.md` |
 | Lộ trình Bảo mật Zero-Trust & SEO 3 cấp | `08-security-and-seo-roadmap.md` |
 | **Nhật ký Update Production (`consoft_web`)** | `11-nhat-ky-update-production.md` |

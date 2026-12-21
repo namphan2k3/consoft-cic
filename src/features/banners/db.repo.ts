@@ -1,7 +1,11 @@
 import "server-only";
+import { getDbAdapter } from "@/lib/db-client";
 import { bannerSchema, type Banner } from "./schema";
 import type { BannerRepository } from "./repository";
 
+/**
+ * PostgreSQL (`consoft_web.banners`) row mapper.
+ */
 export function toBanner(row: Record<string, unknown>): Banner {
   return bannerSchema.parse({
     id: String(row.id ?? ""),
@@ -19,6 +23,9 @@ export function toBanner(row: Record<string, unknown>): Banner {
 
 export const dbBannerRepo: BannerRepository = {
   async findAll() {
-    throw new Error("[consoft-web] dbBannerRepo.findAll is scheduled for Phase 3.");
+    const rows = await getDbAdapter().selectAll("banners", {
+      orderBy: [{ column: "sort_order", ascending: true }],
+    });
+    return rows.map(toBanner);
   },
 };

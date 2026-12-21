@@ -17,6 +17,7 @@ const serverEnvSchema = z.object({
   DATA_SOURCE_SUPPORTS: dataSourceEnum.optional(),
   DATA_SOURCE_SETTINGS: dataSourceEnum.optional(),
   DATA_SOURCE_LEADS: dataSourceEnum.optional(),
+  DATA_SOURCE_REDIRECTS: dataSourceEnum.optional(),
   DATA_SOURCE_MEDIA: dataSourceEnum.optional(),
   NEXT_PUBLIC_SITE_URL: z.string().default("http://localhost:3030"),
   LEGACY_DATA_ROOT: z.string().default("D:/Workspace/consoft"),
@@ -32,6 +33,7 @@ const serverEnvSchema = z.object({
   SMTP_USER: z.string().optional(),
   SMTP_PASS: z.string().optional(),
   SMTP_FROM: z.string().optional(),
+  TURNSTILE_SECRET_KEY: z.string().optional(),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -40,9 +42,11 @@ export function parseServerEnv(raw: NodeJS.ProcessEnv = process.env): ServerEnv 
   const parsed = serverEnvSchema.parse(raw);
 
   if (parsed.NODE_ENV === "production" && parsed.DATA_SOURCE === "db") {
-    if (!parsed.SUPABASE_URL || !parsed.SUPABASE_SERVICE_ROLE_KEY) {
+    const hasPgUrl = Boolean(parsed.DATABASE_URL && parsed.DATABASE_URL.trim().length > 0);
+    const hasSupabase = Boolean(parsed.SUPABASE_URL && parsed.SUPABASE_SERVICE_ROLE_KEY);
+    if (!hasPgUrl && !hasSupabase) {
       throw new Error(
-        "[Consoft Env Guard] Missing SUPABASE_URL or SUPABASE_SERVICE_ROLE_KEY when running DATA_SOURCE=db in production.",
+        "[Consoft Env Guard] Missing DATABASE_URL or SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY when running DATA_SOURCE=db in production.",
       );
     }
     if (!parsed.ADMIN_SESSION_SECRET || parsed.ADMIN_SESSION_SECRET.length < 32) {

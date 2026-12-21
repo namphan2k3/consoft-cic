@@ -11,6 +11,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "security:secrets": "node scripts/secret-scan.mjs",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:seed:legacy": "node scripts/db-seed-legacy.mjs",
+    "db:verify:parity": "node scripts/db-verify-parity.mjs",
+    "media:audit": "node scripts/media-audit-and-sync.mjs",
+    "media:sync": "node scripts/media-audit-and-sync.mjs --upload",
     "ci:gate": "npm run security:secrets && npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
@@ -18,6 +23,7 @@
     "@tanstack/react-table": "^8.20.6",
     "lucide-react": "^0.468.0",
     "next": "14.2.35",
+    "pg": "^8.23.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "server-only": "^0.0.1",
@@ -25,6 +31,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.17.0",
+    "@types/pg": "^8.23.1",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "autoprefixer": "^10.4.20",

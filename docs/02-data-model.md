@@ -44,6 +44,11 @@
 14. `consoft_web.admin_users` & `consoft_web.audit_logs` (Phase 3/4)
 
 ## 3. Quy Ước Đặt Tên & Song Ngữ
-- SQL: `snake_case` trong schema cô lập `consoft_web`.
+- SQL: `snake_case` trong schema cô lập `consoft_web` (xem `supabase/migrations/0001..0006*.sql`).
 - TypeScript / Zod: `camelCase` (`to<Entity>(row)` trong `db.repo.ts`).
 - `1 row = 1 entity`: Bản dịch tiếng Anh nằm trong `en_data` JSONB, cấm tạo bảng `*_en`.
+- **Ghi chú thực tế từ ETL & Dry-run Phase 3:**
+  - Khóa chính `id` dùng `TEXT PRIMARY KEY DEFAULT gen_random_uuid()::text` để bảo toàn nguyên vẹn ID di sản và chạy được trên PostgreSQL 13+ không cần extension ngoài `consoft_web`.
+  - `consoft_web.products.category_id` cho phép `NULL` để bảo toàn bản ghi `draft` `lumion` (`legacy cid=0`).
+  - `scripts/db-seed-legacy.mjs` tự lọc và báo cáo **42 bản ghi mồ côi** trong `product_features` (không có `product_id` trong `products`), nạp đúng **476** bản ghi hợp lệ.
+  - Tổng cộng **16 bảng** (15 bảng nghiệp vụ + `schema_migrations`), 100% bật `ENABLE ROW LEVEL SECURITY`.

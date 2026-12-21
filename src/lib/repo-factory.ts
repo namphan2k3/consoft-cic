@@ -27,6 +27,9 @@ import { dbSettingsRepo } from "@/features/settings/db.repo";
 import type { LeadRepository } from "@/features/leads/repository";
 import { mockLeadRepo } from "@/features/leads/mock.repo";
 import { dbLeadRepo } from "@/features/leads/db.repo";
+import type { RedirectRepository } from "@/features/redirects/repository";
+import { mockRedirectRepo } from "@/features/redirects/mock.repo";
+import { dbRedirectRepo } from "@/features/redirects/db.repo";
 
 export type EntityDataSourceKey =
   | "CATEGORIES"
@@ -38,6 +41,7 @@ export type EntityDataSourceKey =
   | "SUPPORTS"
   | "SETTINGS"
   | "LEADS"
+  | "REDIRECTS"
   | "MEDIA";
 
 export function resolveDataSource(entity: EntityDataSourceKey): "mock" | "db" {
@@ -89,4 +93,8 @@ export function getSettingsRepo(): SettingsRepository {
 
 export function getLeadRepo(): LeadRepository {
   return selectRepository("LEADS", { mock: mockLeadRepo, db: dbLeadRepo });
+}
+
+export function getRedirectRepo(): RedirectRepository {
+  return selectRepository("REDIRECTS", { mock: mockRedirectRepo, db: dbRedirectRepo });
 }

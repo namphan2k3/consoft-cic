@@ -1,7 +1,11 @@
 import "server-only";
+import { getDbAdapter } from "@/lib/db-client";
 import { pageSchema, type StaticPage } from "./schema";
 import type { PageRepository } from "./repository";
 
+/**
+ * PostgreSQL (`consoft_web.pages`) row mapper.
+ */
 export function toStaticPage(row: Record<string, unknown>): StaticPage {
   return pageSchema.parse({
     id: String(row.id ?? ""),
@@ -23,9 +27,13 @@ export function toStaticPage(row: Record<string, unknown>): StaticPage {
 
 export const dbPageRepo: PageRepository = {
   async findAll() {
-    throw new Error("[consoft-web] dbPageRepo.findAll is scheduled for Phase 3.");
+    const rows = await getDbAdapter().selectAll("pages", {
+      orderBy: [{ column: "slug", ascending: true }],
+    });
+    return rows.map(toStaticPage);
   },
-  async findBySlug() {
-    throw new Error("[consoft-web] dbPageRepo.findBySlug is scheduled for Phase 3.");
+  async findBySlug(slug: string) {
+    const row = await getDbAdapter().selectOne("pages", { slug });
+    return row ? toStaticPage(row) : null;
   },
 };

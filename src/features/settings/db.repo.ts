@@ -1,13 +1,21 @@
 import "server-only";
+import { getDbAdapter } from "@/lib/db-client";
 import { siteSettingsSchema, type SiteSettings } from "./schema";
 import type { SettingsRepository } from "./repository";
 
+/**
+ * PostgreSQL (`consoft_web.site_settings`) value mapper.
+ */
 export function toSiteSettings(raw: Record<string, unknown>): SiteSettings {
   return siteSettingsSchema.parse(raw);
 }
 
 export const dbSettingsRepo: SettingsRepository = {
   async get() {
-    throw new Error("[consoft-web] dbSettingsRepo.get is scheduled for Phase 3.");
+    const row = await getDbAdapter().selectOne("site_settings", { key: "general" });
+    if (!row || !row.value_json || typeof row.value_json !== "object") {
+      throw new Error("[consoft-web db] Missing site_settings row for key='general'.");
+    }
+    return toSiteSettings(row.value_json as Record<string, unknown>);
   },
 };

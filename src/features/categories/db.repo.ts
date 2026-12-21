@@ -1,9 +1,10 @@
 import "server-only";
+import { getDbAdapter } from "@/lib/db-client";
 import { categorySchema, type Category } from "./schema";
 import type { CategoryRepository } from "./repository";
 
 /**
- * PostgreSQL (`consoft_web.categories`) row mapper prepared for Phase 3.
+ * PostgreSQL (`consoft_web.categories`) row mapper.
  */
 export function toCategory(row: Record<string, unknown>): Category {
   return categorySchema.parse({
@@ -31,9 +32,13 @@ export function toCategory(row: Record<string, unknown>): Category {
 
 export const dbCategoryRepo: CategoryRepository = {
   async findAll() {
-    throw new Error("[consoft-web] dbCategoryRepo.findAll is scheduled for Phase 3 (DATA_SOURCE=db).");
+    const rows = await getDbAdapter().selectAll("categories", {
+      orderBy: [{ column: "sort_order", ascending: true }],
+    });
+    return rows.map(toCategory);
   },
-  async findBySlug() {
-    throw new Error("[consoft-web] dbCategoryRepo.findBySlug is scheduled for Phase 3 (DATA_SOURCE=db).");
+  async findBySlug(slug: string) {
+    const row = await getDbAdapter().selectOne("categories", { slug });
+    return row ? toCategory(row) : null;
   },
 };

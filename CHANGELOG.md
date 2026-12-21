@@ -3,7 +3,17 @@
 Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn Keep a Changelog.
 
 ## [Unreleased]
-- Chuẩn bị Phase 3: Thiết kế SQL Migrations `0001..0006` trong schema PostgreSQL cô lập `consoft_web`, đồng bộ media lên `consoft-media`, hoàn thiện `db.repo.ts` và chuyển sang `DATA_SOURCE=db`.
+- Chuẩn bị nạp dữ liệu vào DB sống (`DATABASE_URL` / `SUPABASE_URL`) và triển khai Phase 4 (CMS `/admin` Zero-Trust).
+
+## [0.3.0] - 2026-12-21
+### Added
+- **Phase 3 – Isolated PostgreSQL `consoft_web`, DB Repositories & ETL Tooling:**
+  - Trọn bộ **6 SQL Migrations** idempotent `supabase/migrations/0001..0006*.sql` (16 bảng trong schema `consoft_web`, khóa ngoại, index, trigger `set_updated_at`, RLS role-safe tương thích cả PostgreSQL 18 lẫn Supabase Cloud).
+  - Dual DB Adapter `src/lib/db-client.ts` (**ADR-009**) hỗ trợ `pg` `Pool` (`DATABASE_URL`) và `@supabase/supabase-js` (`SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY`), kèm `setDbAdapterForTest()`.
+  - Hoàn thiện thực thi thật cho **10/10 `db.repo.ts`** và tách mới module 3 lớp `src/features/redirects/` (`DATA_SOURCE_REDIRECTS`) khỏi `src/app/[...legacy]/page.tsx`.
+  - Gia cố `POST /api/leads` (`src/lib/rate-limit.ts` 8 req/10m/IP, `src/lib/lead-notifications.ts` Turnstile + structured log non-blocking) và nâng cấp `/uploads/[...path]` dual-mode (`src/lib/media-storage.ts`).
+  - 4 script CLI (`db:migrate`, `db:seed:legacy`, `db:verify:parity`, `media:audit` / `media:sync`) và kiểm thử parity `tests/unit/phase3-db-layer.test.ts` (**22/22 tests passed**).
+  - 3 tài liệu module mới: `docs/features/08..10*.md`, cập nhật `docs/{00,02,04,05,07,11}.md`.
 
 ## [0.2.1] - 2026-12-21
 ### Changed

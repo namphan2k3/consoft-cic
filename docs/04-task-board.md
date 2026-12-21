@@ -1,14 +1,14 @@
 # 04. Task Board Dự Án `consoft-web` (CIC)
 
-**Giai đoạn hiện tại:** Hoàn tất **Phase 0, Phase 1 & Phase 2** → Sẵn sàng bước sang **Phase 3: PostgreSQL Cô Lập (`consoft_web`), ETL Production & `DATA_SOURCE=db`**  
+**Giai đoạn hiện tại:** Hoàn tất **Phase 3 (Mã nguồn, Migrations, CLI Scripts & Parity Tests)** → Sẵn sàng kết nối DB sống (`DATABASE_URL` / `SUPABASE_URL`) và bước sang **Phase 4: CMS `/admin` Zero-Trust**  
 **Ký hiệu:** ⬜ Chưa làm · 🔄 Đang làm · ✅ Hoàn thành
 
 ## Các Mốc Kiểm Soát Lớn
 - **Phase 0:** Kiểm toán di sản (`consoft_db.sql` 32 bảng, `routes.php`), chốt bảng chuyển đổi, ADRs → ✅ **HOÀN THÀNH**
 - **Phase 1:** Khởi tạo `D:\Workspace\consoft-web`, Design Tokens CIC, Logo **CIC Since 1990**, Rules/Workflows/Docs & `ci:gate` → ✅ **HOÀN THÀNH**
 - **Phase 2:** ETL trích xuất dữ liệu thật song ngữ VN/EN vào `src/mocks/data/*.json` + Storefront động + Visual Audit → ✅ **HOÀN THÀNH**
-- **Phase 3:** Triển khai PostgreSQL cô lập `consoft_web` + ETL Production + Chuyển `DATA_SOURCE=db` → ⬜ **TIẾP THEO**
-- **Phase 4:** Hệ thống CMS `/admin` Zero-Trust + Kiểm toán bảo mật + Cutover `consoft.vn` → ⬜ Chưa bắt đầu
+- **Phase 3:** PostgreSQL cô lập `consoft_web` (`0001..0006`), Dual DB Adapter, 10/10 `db.repo.ts`, CLI Scripts & Parity Tests → ✅ **SẴN SÀNG NẠP DB SỐNG**
+- **Phase 4:** Hệ thống CMS `/admin` Zero-Trust + Kiểm toán bảo mật + Cutover `consoft.vn` → ⬜ **TIẾP THEO**
 
 ---
 
@@ -34,10 +34,11 @@
 - [x] ✅ Task 2.5: Hoàn thiện 17 rule 301 ở `next.config.mjs` + catch-all O(1) `src/app/[...legacy]/page.tsx` cho 677+ URL `.html`, `robots.ts`, `sitemap.ts`, SEO `hreflang` & **Visual Audit song song bằng Chrome DevTools MCP** Desktop/Mobile. Docs: `docs/features/07-seo-redirects-va-kiem-duyet-mcp.md`.
 
 ## Phase 3: PostgreSQL Cô Lập (`consoft_web`), ETL Production & `DATA_SOURCE=db`
-- [ ] ⬜ Viết SQL Migrations `0001..0006` trong schema `consoft_web` (15 bảng, index, RLS, triggers).
-- [ ] ⬜ Hoàn thiện script `db:migrate`, `db:migrate:legacy`, đồng bộ media đang dùng lên `consoft-media`.
-- [ ] ⬜ Hoàn thiện `db.repo.ts` cho toàn bộ thực thể và `POST /api/leads` (chống spam/honeypot/rate-limit + SMTP).
-- [ ] ⬜ Chuyển đổi từng thực thể `DATA_SOURCE_<ENTITY>=db`, chạy test đối soát đồng dạng `mock` vs `db`.
+- [x] ✅ Viết SQL Migrations `0001..0006` cô lập trong schema `consoft_web` (16 bảng, FK, index, trigger `set_updated_at`, RLS an toàn role). Docs: `docs/features/08-co-so-du-lieu-consoft-web-va-migrations.md`.
+- [x] ✅ Hoàn thiện bộ script CLI `db:migrate`, `db:seed:legacy`, `db:verify:parity`, `media:audit`, `media:sync` (đã test `--dry-run` & kiểm toán **3.758** file media = **779,76 MB**).
+- [x] ✅ Xây dựng Dual DB Adapter `src/lib/db-client.ts` (`ADR-009`), tách module 3 lớp `redirects`, hoàn thiện **10/10 `db.repo.ts`**, gia cố `POST /api/leads` (rate-limit + Turnstile + structured notification hook) và nâng cấp `/uploads/[...path]` dual-mode (`mock | db`). Docs: `docs/features/09..10*.md`.
+- [x] ✅ Viết kiểm thử tĩnh SQL + round-trip parity 10/10 thực thể (`tests/unit/phase3-db-layer.test.ts` — **22/22 tests passed**).
+- [ ] ⬜ *(Chờ biến kết nối DB từ user)* Điền `DATABASE_URL` (PostgreSQL 18) hoặc `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` vào `.env.local`, chạy `npm run db:migrate && npm run db:seed:legacy && npm run db:verify:parity`, sau đó bật `DATA_SOURCE=db` (hoặc từng `DATA_SOURCE_<ENTITY>=db`).
 
 ## Phase 4: CMS `/admin` Zero-Trust, Kiểm Toán & Golive
 - [ ] ⬜ Admin Auth HMAC + RBAC (`super_admin | editor | sales`) + `requireAdminApiAuth` trên 100% API quản trị.

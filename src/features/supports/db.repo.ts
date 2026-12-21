@@ -1,7 +1,11 @@
 import "server-only";
+import { getDbAdapter } from "@/lib/db-client";
 import { supportSchema, type SupportContact } from "./schema";
 import type { SupportRepository } from "./repository";
 
+/**
+ * PostgreSQL (`consoft_web.supports`) row mapper.
+ */
 export function toSupportContact(row: Record<string, unknown>): SupportContact {
   return supportSchema.parse({
     id: String(row.id ?? ""),
@@ -19,6 +23,9 @@ export function toSupportContact(row: Record<string, unknown>): SupportContact {
 
 export const dbSupportRepo: SupportRepository = {
   async findAll() {
-    throw new Error("[consoft-web] dbSupportRepo.findAll is scheduled for Phase 3.");
+    const rows = await getDbAdapter().selectAll("supports", {
+      orderBy: [{ column: "sort_order", ascending: true }],
+    });
+    return rows.map(toSupportContact);
   },
 };

@@ -15,6 +15,22 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 15:27] – Phase 3: PostgreSQL Cô Lập `consoft_web`, 10/10 `db.repo.ts`, ETL Scripts & Parity Tests
+- **Phạm vi thay đổi:**
+  - Cài đặt `pg` & `@types/pg`; viết trọn bộ **6 SQL Migrations** `supabase/migrations/0001..0006*.sql` cô lập 100% trong `consoft_web` (16 bảng, FK, index, trigger `set_updated_at`, RLS tương thích cả PostgreSQL 18 thuần lẫn Supabase Cloud).
+  - Tạo Dual DB Adapter `src/lib/db-client.ts` (**ADR-009**), cập nhật `src/lib/env.ts` & `src/lib/repo-factory.ts`; tách module 3 lớp `src/features/redirects/` và chuyển `src/app/[...legacy]/page.tsx` sang `findRedirectDestination()` (xóa import `loadMockJson` ở lớp UI).
+  - Hoàn thiện thực thi thật cho **10/10 `db.repo.ts`** (`categories`, `products` + `product_features`, `articles` + `article_categories`, `pages`, `banners`, `partners`, `supports`, `settings`, `leads`, `redirects`).
+  - Gia cố `POST /api/leads` (`src/lib/rate-limit.ts` 8 req/10m/IP, `src/lib/lead-notifications.ts` Turnstile + structured log non-blocking) và nâng cấp `/uploads/[...path]` dual-mode (`src/lib/media-storage.ts` hỗ trợ redirect 302 lên `consoft-media`).
+  - Tạo 4 script CLI: `db-migrate.mjs`, `db-seed-legacy.mjs`, `media-audit-and-sync.mjs`, `db-verify-parity.mjs` + thêm 5 npm scripts trong `package.json`.
+  - Tạo 3 module doc riêng: `docs/features/08..10*.md`; cập nhật `docs/{00,02,04,05,11}.md`, `supabase/migrations/0000_readme.md`, `CHANGELOG.md`.
+- **Kết quả kiểm thử:**
+  - `npm run db:migrate -- --dry-run`: tìm thấy đủ **6** migrations cho schema `consoft_web`.
+  - `npm run db:seed:legacy -- --dry-run`: `categories=67`, `products=284` (1 draft `lumion` → `NULL`), `product_features=476` (lọc **42** orphan), `article_categories=6`, `articles=398`, `pages=3`, `banners=19`, `partners=45`, `supports=7`, `site_settings=1`, `leads=2509`, `redirects=677`.
+  - `npm run media:audit`: **3.784** refs nội bộ (bỏ qua **708** URL vendor ngoài), **3.758** file sẵn có (**779,76 MB**), bỏ qua **22** bộ cài lớn, chỉ thiếu **4** file cũ.
+  - `npm run ci:gate`: PASSED (0 secret, 0 lỗi TS, 0 cảnh báo ESLint, **3/3 test files, 22/22 tests** gồm `phase3-db-layer.test.ts`).
+  - `npm run build`: PASSED (23 routes compiled sạch, `/` 1.91 kB / 109 kB FLJS).
+- **Việc tiếp theo:** Điền `DATABASE_URL` (PostgreSQL 18) hoặc `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` vào `.env.local` để chạy `db:migrate`, `db:seed:legacy`, `db:verify:parity` và chuyển sang `DATA_SOURCE=db`; sau đó triển khai **Phase 4** (CMS `/admin` Zero-Trust).
+
 ## [2026-12-21 15:10] – Đồng Bộ Hệ Thống Icon Thương Hiệu, Quốc Kỳ & Hành Động Theo `consoft.vn`
 - **Phạm vi thay đổi:**
   - Tạo `src/components/ui/brand-icons.tsx` (5 SVG sắc nét: `VietnamFlagIcon`, `UkFlagIcon`, `ZaloIcon`, `FacebookIcon`, `YoutubeIcon`).

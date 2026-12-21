@@ -1,7 +1,17 @@
 import "server-only";
-import { leadSchema, type Lead } from "./schema";
+import crypto from "node:crypto";
+import { getDbAdapter } from "@/lib/db-client";
+import { leadSchema, type CreateLeadInput, type Lead } from "./schema";
 import type { LeadRepository } from "./repository";
 
+function toIsoString(val: unknown): string {
+  if (val instanceof Date) return val.toISOString();
+  return String(val ?? "");
+}
+
+/**
+ * PostgreSQL (`consoft_web.leads`) row mapper.
+ */
 export function toLead(row: Record<string, unknown>): Lead {
   return leadSchema.parse({
     id: String(row.id ?? ""),
@@ -16,15 +26,32 @@ export function toLead(row: Record<string, unknown>): Lead {
     message: String(row.message ?? ""),
     sourcePage: String(row.source_page ?? ""),
     status: row.status ?? "new",
-    createdAt: String(row.created_at ?? ""),
+    createdAt: toIsoString(row.created_at),
   });
 }
 
 export const dbLeadRepo: LeadRepository = {
   async findAll() {
-    throw new Error("[consoft-web] dbLeadRepo.findAll is scheduled for Phase 3.");
+    const rows = await getDbAdapter().selectAll("leads", {
+      orderBy: [{ column: "created_at", ascending: false }],
+    });
+    return rows.map(toLead);
   },
-  async create() {
-    throw new Error("[consoft-web] dbLeadRepo.create is scheduled for Phase 3.");
+  async create(input: CreateLeadInput) {
+    const inserted = await getDbAdapter().insertOne("leads", {
+      id: `lead-${crypto.randomUUID()}`,
+      legacy_id: null,
+      lead_type: input.leadType,
+      full_name: input.fullName,
+      company: input.company,
+      email: input.email,
+      phone: input.phone,
+      address: input.address,
+      subject: input.subject,
+      message: input.message,
+      source_page: input.sourcePage,
+      status: "new",
+    });
+    return toLead(inserted);
   },
 };

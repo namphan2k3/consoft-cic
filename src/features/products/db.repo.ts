@@ -1,15 +1,21 @@
 import "server-only";
-import { productSchema, type Product } from "./schema";
+import { getDbAdapter } from "@/lib/db-client";
+import {
+  productFeatureSchema,
+  productSchema,
+  type Product,
+  type ProductFeature,
+} from "./schema";
 import type { ProductRepository } from "./repository";
 
 /**
- * PostgreSQL (`consoft_web.products`) row mapper prepared for Phase 3.
+ * PostgreSQL (`consoft_web.products`) row mapper.
  */
 export function toProduct(row: Record<string, unknown>): Product {
   return productSchema.parse({
     id: String(row.id ?? ""),
     legacyId: row.legacy_id != null ? Number(row.legacy_id) : null,
-    categoryId: String(row.category_id ?? ""),
+    categoryId: row.category_id != null ? String(row.category_id) : "0",
     categorySlug: String(row.category_slug ?? "sp-khac"),
     code: String(row.code ?? ""),
     slug: String(row.slug ?? ""),
@@ -35,14 +41,42 @@ export function toProduct(row: Record<string, unknown>): Product {
   });
 }
 
+/**
+ * PostgreSQL (`consoft_web.product_features`) row mapper.
+ */
+export function toProductFeature(row: Record<string, unknown>): ProductFeature {
+  return productFeatureSchema.parse({
+    id: String(row.id ?? ""),
+    legacyId: row.legacy_id != null ? Number(row.legacy_id) : null,
+    productId: String(row.product_id ?? ""),
+    slug: String(row.slug ?? ""),
+    title: String(row.title ?? ""),
+    contentHtml: String(row.content_html ?? ""),
+    iconUrl: String(row.icon_url ?? ""),
+    subTabs: Array.isArray(row.sub_tabs_json) ? row.sub_tabs_json : [],
+    sortOrder: row.sort_order != null ? Number(row.sort_order) : 999,
+    status: row.status === "draft" ? "draft" : "published",
+    enStatus: row.en_status ?? "none",
+    enData: row.en_data ?? {},
+  });
+}
+
 export const dbProductRepo: ProductRepository = {
   async findAll() {
-    throw new Error("[consoft-web] dbProductRepo.findAll is scheduled for Phase 3 (DATA_SOURCE=db).");
+    const rows = await getDbAdapter().selectAll("products", {
+      orderBy: [{ column: "sort_order", ascending: true }],
+    });
+    return rows.map(toProduct);
   },
-  async findBySlug() {
-    throw new Error("[consoft-web] dbProductRepo.findBySlug is scheduled for Phase 3 (DATA_SOURCE=db).");
+  async findBySlug(slug: string) {
+    const row = await getDbAdapter().selectOne("products", { slug });
+    return row ? toProduct(row) : null;
   },
-  async findFeaturesByProductId() {
-    throw new Error("[consoft-web] dbProductRepo.findFeaturesByProductId is scheduled for Phase 3 (DATA_SOURCE=db).");
+  async findFeaturesByProductId(productId: string) {
+    const rows = await getDbAdapter().selectAll("product_features", {
+      where: { product_id: productId },
+      orderBy: [{ column: "sort_order", ascending: true }],
+    });
+    return rows.map(toProductFeature);
   },
 };

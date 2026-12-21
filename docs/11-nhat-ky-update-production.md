@@ -5,6 +5,16 @@
 
 ---
 
+## [2026-12-21] – Phase 3: SQL Migrations `0001..0006` (`consoft_web`), Dual DB Adapter, CLI Scripts & API Hardening
+- **Phạm vi:**
+  - Thêm `supabase/migrations/0001_init_schema_and_enums.sql` đến `0006_rls_and_grants.sql` (cô lập 100% trong schema `consoft_web`, 16 bảng, 100% bật RLS, không đụng schema khác).
+  - Thêm dependency `pg` / `@types/pg`, `src/lib/db-client.ts` (**ADR-009**), module 3 lớp `src/features/redirects/`, và hoàn thiện 10/10 `db.repo.ts`.
+  - Cập nhật `src/lib/env.ts` (bổ sung `DATA_SOURCE_REDIRECTS`, `TURNSTILE_SECRET_KEY`; giữ guard chặt trên Production).
+  - Gia cố `POST /api/leads` (rate-limit 8 req/10m/IP, Turnstile optional, structured log) và nâng cấp `/uploads/[...path]` dual-mode (`mock` local proxy ↔ `db` Supabase Storage `consoft-media` redirect 302).
+  - Thêm 4 script CLI: `scripts/db-migrate.mjs`, `scripts/db-seed-legacy.mjs`, `scripts/media-audit-and-sync.mjs`, `scripts/db-verify-parity.mjs`.
+- **Tác động Production DB:** Chưa chạy migration trên DB sống (giữ `DATA_SOURCE=mock` mặc định). Toàn bộ script đã test `--dry-run`, `media:audit` và unit/parity test (`22/22` passed).
+- **Lệnh triển khai khi có kết nối DB:** `npm run db:migrate && npm run db:seed:legacy && npm run db:verify:parity`.
+
 ## [2026-12-21] – Wave 2B: Dynamic 301 Redirects (`next.config.mjs`), `robots.ts` & `sitemap.ts`
 - **Phạm vi:** Gộp 677+ quy tắc 301 Redirect từ `src/mocks/data/redirects.json` vào `next.config.mjs` (đã khử trùng lặp và lọc ký tự hợp lệ), thêm `images: { unoptimized: true }`, `src/app/robots.ts`, `src/app/sitemap.ts`.
 - **Tác động Production DB:** Chưa tác động Production DB (`DATA_SOURCE=mock`).

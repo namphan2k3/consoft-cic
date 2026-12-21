@@ -34,3 +34,10 @@
 ## ADR-008: Proxy Media Di Sản Chỉ Đọc (`/uploads/[...path]`) & Cached FS Mock Loader
 - **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
 - **Quyết định:** Trong Phase 2 (`DATA_SOURCE=mock`), ảnh/PDF cũ `/uploads/**` được phục vụ chỉ đọc từ `${LEGACY_DATA_ROOT}/httpdocs/uploads` qua Route Handler `src/app/uploads/[...path]/route.ts` (có chặn traversal và file thực thi) thay vì nhân bản 2,3 GB vào `public/`. Các `mock.repo.ts` dùng `src/lib/mock-loader.ts` (`fs.readFileSync` + cache bộ nhớ) để tránh làm phình Webpack bundle.
+
+## ADR-009: Dual DB Adapter (`pg` / `@supabase/supabase-js`) & Module 3 Lớp `redirects`
+- **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
+- **Quyết định:**
+  - Xây dựng `src/lib/db-client.ts` cung cấp giao diện `DbAdapter` thống nhất hỗ trợ cả `DATABASE_URL` (PostgreSQL thuần qua `pg` `Pool`) lẫn `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (`.schema('consoft_web')`), kèm kiểm tra regex identifier chống SQL injection và `setDbAdapterForTest()` phục vụ unit/parity test không cần DB sống.
+  - Tách hoàn toàn quy tắc redirect `.html` di sản thành module 3 lớp `src/features/redirects/` (`DATA_SOURCE_REDIRECTS`) để `src/app/[...legacy]/page.tsx` không còn import trực tiếp `loadMockJson`.
+  - Mọi script vận hành DB (`db:migrate`, `db:seed:legacy`, `db:verify:parity`, `media:audit`, `media:sync`) bắt buộc cô lập trong `consoft_web` và hỗ trợ `--dry-run` an toàn trước khi nạp thật.
