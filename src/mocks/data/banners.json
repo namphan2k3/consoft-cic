@@ -1,0 +1,287 @@
+[
+  {
+    "id": "109",
+    "legacyId": 109,
+    "groupKey": "hero_slide",
+    "title": "SAP2000 v25",
+    "description": "Phần mềm SAP2000 phân tính, thiết kế kết cấu tổng hợp",
+    "imageUrl": "/uploads/heroban/19782_sap2000_v25_2.jpeg",
+    "linkUrl": "/csi/sap2000.html",
+    "sortOrder": 2,
+    "status": "draft",
+    "enData": {
+      "title": "SAP2000 v25",
+      "description": "SAP2000 Structural Software for Analysis and Design"
+    }
+  },
+  {
+    "id": "101",
+    "legacyId": 101,
+    "groupKey": "inner_banner",
+    "title": "banner chung",
+    "description": "",
+    "imageUrl": "/uploads/heroban/1338019168_cic_consoft_baner_2026.png",
+    "linkUrl": "",
+    "sortOrder": 3,
+    "status": "published",
+    "enData": {
+      "title": "banner chung",
+      "description": ""
+    }
+  },
+  {
+    "id": "102",
+    "legacyId": 102,
+    "groupKey": "inner_banner",
+    "title": "SAP2000",
+    "description": "",
+    "imageUrl": "/uploads/heroban/14065_sap20001.jpg",
+    "linkUrl": "",
+    "sortOrder": 4,
+    "status": "draft",
+    "enData": {
+      "title": "SAP2000",
+      "description": ""
+    }
+  },
+  {
+    "id": "103",
+    "legacyId": 103,
+    "groupKey": "inner_banner",
+    "title": "CSiBridge",
+    "description": "",
+    "imageUrl": "/uploads/heroban/15059_etabs16_hm_main.jpg",
+    "linkUrl": "",
+    "sortOrder": 5,
+    "status": "draft",
+    "enData": {
+      "title": "CSiBridge",
+      "description": ""
+    }
+  },
+  {
+    "id": "104",
+    "legacyId": 104,
+    "groupKey": "hero_slide",
+    "title": "ETABS v22.6.0 & SAFE v22.6.0",
+    "description": "Có gì mới trong ETABS v22.6.0 & SAFE v22.6.0 mới phát hành",
+    "imageUrl": "/uploads/heroban/27797_etabs_v22.6.0_safe_v22.6.0_icon.png",
+    "linkUrl": "/tin-tuc/co-gi-moi-trong-etabs-v2260-safe-v2260-moi-phat-hanh.html",
+    "sortOrder": 6,
+    "status": "draft",
+    "enData": {
+      "title": "ETABS v22.6.0 & SAFE v22.6.0",
+      "description": "ETABS v22.6.0 & SAFE v22.6.0 Release"
+    }
+  },
+  {
+    "id": "105",
+    "legacyId": 105,
+    "groupKey": "inner_banner",
+    "title": "SAFE",
+    "description": "",
+    "imageUrl": "/uploads/heroban/447951558_cic2_02.gif",
+    "linkUrl": "http://phanmembanquyen.cic.com.vn/lien-he.html",
+    "sortOrder": 7,
+    "status": "draft",
+    "enData": {
+      "title": "SAFE",
+      "description": ""
+    }
+  },
+  {
+    "id": "106",
+    "legacyId": 106,
+    "groupKey": "hero_slide",
+    "title": "Safe v21",
+    "description": "SAFE - phần mềm mô hình, phân tích và thiết kế hệ sàn & móng",
+    "imageUrl": "/uploads/heroban/28345_safe_v21image_1_large.jpeg",
+    "linkUrl": "/csi/safe.html",
+    "sortOrder": 8,
+    "status": "draft",
+    "enData": {
+      "title": "Safe v21",
+      "description": "SAFE - ANALYSIS AND DESIGN OF FLOOR SYSTEMS"
+    }
+  },
+  {
+    "id": "108",
+    "legacyId": 108,
+    "groupKey": "hero_slide",
+    "title": "ETABS V23 và SAFE v23",
+    "description": "Etabs - Phần mềm phân tích và thiết kế kết cấu nhà v23 hoàn toàn mới với TCVN 2018\r\nSAFE - Phần mềm phân tích thiết kết kết cấu sàn v23 hoàn toàn mới",
+    "imageUrl": "/uploads/heroban/30660_etabs_v22_slide.jpeg",
+    "linkUrl": "/tin-tuc/etabs-v2300-va-safe-v2300-chinh-thuc-phat-hanh-voi-tcvn-55742018.html",
+    "sortOrder": 9,
+    "status": "published",
+    "enData": {
+      "title": "ETABS V23 và SAFE v23",
+      "description": "Etabs -  Structural Software for Building Analysis and Design\r\nSAFE - ANALYSIS AND DESIGN OF FLOOR SYSTEMS"
+    }
+  },
+  {
+    "id": "111",
+    "legacyId": 111,
+    "groupKey": "hero_slide",
+    "title": "PLAXIS 3D",
+    "description": "PLAXIS 3D - Phần mềm địa kỹ thuật theo phương pháp phần tử hữu hạn",
+    "imageUrl": "/uploads/heroban/10413_plaxis_3d_2024.jpg",
+    "linkUrl": "/plaxis/plaxis-3d.html",
+    "sortOrder": 10,
+    "status": "published",
+    "enData": {
+      "title": "PLAXIS 3D",
+      "description": "PLAXIS 3D - Complete 3D Geotechnical Analysis Software"
+    }
+  },
+  {
+    "id": "112",
+    "legacyId": 112,
+    "groupKey": "hero_slide",
+    "title": "PLAXIS 2D",
+    "description": "PLAXIS 2D Phần mềm địa kỹ thuật theo phương pháp phần tử hữu hạn",
+    "imageUrl": "/uploads/heroban/21972_plaxis_2d_2024.jpg",
+    "linkUrl": "/plaxis/plaxis-2d.html",
+    "sortOrder": 11,
+    "status": "published",
+    "enData": {
+      "title": "PLAXIS 2D",
+      "description": "PLAXIS 2D - Complete 2D Geotechnical Analysis Software"
+    }
+  },
+  {
+    "id": "114",
+    "legacyId": 114,
+    "groupKey": "hero_slide",
+    "title": "IDEA StatiCa v26.1 chính thức phát hành",
+    "description": "IDEA StatiCa v26.1 chính thức phát hành",
+    "imageUrl": "/uploads/heroban/7193_steel_hpmin.png",
+    "linkUrl": "/tin-tuc/co-gi-moi-trong-idea-statica-261-dang-ky-webinar-idea-statica-apac-cung-cic.html",
+    "sortOrder": 12,
+    "status": "published",
+    "enData": {
+      "title": "IDEA StatiCa v26.1 released",
+      "description": "IDEA StatiCa v26.1 released"
+    }
+  },
+  {
+    "id": "115",
+    "legacyId": 115,
+    "groupKey": "hero_slide",
+    "title": "OpenBridge Designer",
+    "description": "OpenBridge Designer - Phần mềm mô hình phân tích & thiết kế kết cấu cầu",
+    "imageUrl": "/uploads/heroban/3876_open_bridge_designer_2024.jpg",
+    "linkUrl": "/civil--bridge-design/openbridge-designer-1.html",
+    "sortOrder": 13,
+    "status": "published",
+    "enData": {
+      "title": "OpenBridge Designer",
+      "description": "OpenBridge Designer - Bridge structure analysis & design modeling software"
+    }
+  },
+  {
+    "id": "125",
+    "legacyId": 125,
+    "groupKey": "hero_slide",
+    "title": "OpenFlows",
+    "description": "OpenFlows - Phần mềm ứng dụng cho ngành nước sạch, nước thải và nước mưa",
+    "imageUrl": "/uploads/heroban/23429_herobannersoftwareopenflowswater1920px.jpg",
+    "linkUrl": "/open/openflows.html",
+    "sortOrder": 14,
+    "status": "draft",
+    "enData": {
+      "title": "OpenFlows",
+      "description": "OpenFlows - Water, Wastewater, and Stormwater Software"
+    }
+  },
+  {
+    "id": "123",
+    "legacyId": 123,
+    "groupKey": "hero_slide",
+    "title": "SACS Offshore Structure",
+    "description": "SACS - Phần mềm phân tích thiết kế công trình Offshore",
+    "imageUrl": "/uploads/heroban/6019_sacs_offshore_structure_2024.jpg",
+    "linkUrl": "/offshore/sacs.html",
+    "sortOrder": 15,
+    "status": "published",
+    "enData": {
+      "title": "SACS Offshore Structure",
+      "description": "SACS - Offshore Structural Analysis and Design Software"
+    }
+  },
+  {
+    "id": "119",
+    "legacyId": 119,
+    "groupKey": "hero_slide",
+    "title": "OpenWindPower",
+    "description": "OpenWindPower - Phần mềm phân tích tua-bin gió ngoài khơi với móng cố định và các dự án móng nổi (fixed foundations and floating platform projects)",
+    "imageUrl": "/uploads/heroban/6082_bentley_openwindpower_2023_image_1.jpeg",
+    "linkUrl": "/offshore/openwindpower.html",
+    "sortOrder": 16,
+    "status": "draft",
+    "enData": {
+      "title": "OpenWindPower",
+      "description": "OpenWindPower - Offshore wind turbine analysis software for fixed foundations and floating platform projects"
+    }
+  },
+  {
+    "id": "120",
+    "legacyId": 120,
+    "groupKey": "hero_slide",
+    "title": "OpenRail Desginer",
+    "description": "Phần mềm thiết kế mạng lưới đường sắt",
+    "imageUrl": "/uploads/heroban/1036809742_openrail_banner_2026.png",
+    "linkUrl": "/civil--bridge-design/openrail-designer.html",
+    "sortOrder": 17,
+    "status": "published",
+    "enData": {
+      "title": "OpenRail Desginer",
+      "description": "Rail network design software"
+    }
+  },
+  {
+    "id": "124",
+    "legacyId": 124,
+    "groupKey": "hero_slide",
+    "title": "SAP2000 v27",
+    "description": "Hãng phần mềm Computers and Structures, Inc. chính thức phát hành phiên bản SAP2000 v26.0.0",
+    "imageUrl": "/uploads/heroban/1807756156_sap2000_baner_2026.png",
+    "linkUrl": "/csi/sap2000.html",
+    "sortOrder": 18,
+    "status": "published",
+    "enData": {
+      "title": "SAP2000 v27",
+      "description": "Computers and Structures, Inc. is pleased to announce the release of SAP2000 v26.0.0"
+    }
+  },
+  {
+    "id": "127",
+    "legacyId": 127,
+    "groupKey": "hero_slide",
+    "title": "A35 CIC",
+    "description": "35 YEARS ANNIVERSARY CIC Technology & Consultancy JSC",
+    "imageUrl": "/uploads/heroban/19806_35_years_anniversary_cic_technology_consultancy_jsc.jpg",
+    "linkUrl": "/tin-tuc/cic-35-nam-nhip-buoc-cung-cong-nghe-kien-tao-tuong-lai-xanh.html",
+    "sortOrder": 19,
+    "status": "draft",
+    "enData": {
+      "title": "A35 CIC",
+      "description": "35 YEARS ANNIVERSARY CIC Technology & Consultancy JSC"
+    }
+  },
+  {
+    "id": "126",
+    "legacyId": 126,
+    "groupKey": "hero_slide",
+    "title": "enjiCAD",
+    "description": "enjiCAD - Giải pháp bản quyền CAD vĩnh viễn cho doanh nghiệp",
+    "imageUrl": "/uploads/heroban/11623_enjicad_banner.png",
+    "linkUrl": "/tin-tuc/gioi-thieu-phan-mem-enjicad-giai-phap-cad-thay-the-gia-re.html",
+    "sortOrder": 20,
+    "status": "draft",
+    "enData": {
+      "title": "enjiCAD",
+      "description": "enjiCAD - CAD software - Perpetual license"
+    }
+  }
+]

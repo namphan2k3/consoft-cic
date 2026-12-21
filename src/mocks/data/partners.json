@@ -1,0 +1,407 @@
+[
+  {
+    "id": "32",
+    "legacyId": 32,
+    "name": "Vingroup",
+    "logoUrl": "/uploads/partners/a_1324635362_vingroup_logo.jpeg",
+    "websiteUrl": "https://vingroup.net/",
+    "sortOrder": 1,
+    "status": "published"
+  },
+  {
+    "id": "31",
+    "legacyId": 31,
+    "name": "SunGroup",
+    "logoUrl": "/uploads/partners/a_1714193836_sungroup_logo.png",
+    "websiteUrl": "https://sungroup.com.vn/",
+    "sortOrder": 2,
+    "status": "published"
+  },
+  {
+    "id": "27",
+    "legacyId": 27,
+    "name": "THACO",
+    "logoUrl": "/uploads/partners/a_1367399091_logothacogroup.png",
+    "websiteUrl": "https://www.thacogroup.vn/",
+    "sortOrder": 3,
+    "status": "published"
+  },
+  {
+    "id": "30",
+    "legacyId": 30,
+    "name": "VIETTEL GROUP",
+    "logoUrl": "/uploads/partners/a_1020837025_logo_viettel.png",
+    "websiteUrl": "https://viettel.com.vn",
+    "sortOrder": 4,
+    "status": "published"
+  },
+  {
+    "id": "29",
+    "legacyId": 29,
+    "name": "FPT Corporation",
+    "logoUrl": "/uploads/partners/a_32303122_logofpt.png",
+    "websiteUrl": "https://fpt.com/",
+    "sortOrder": 5,
+    "status": "published"
+  },
+  {
+    "id": "28",
+    "legacyId": 28,
+    "name": "EVN",
+    "logoUrl": "/uploads/partners/a_528752866_logoevn.png",
+    "websiteUrl": "https://www.evn.com.vn/",
+    "sortOrder": 6,
+    "status": "published"
+  },
+  {
+    "id": "33",
+    "legacyId": 33,
+    "name": "Coteccons Group",
+    "logoUrl": "/uploads/partners/a_620357270_logocoteccons.jpeg",
+    "websiteUrl": "http://www.obayashivn.com/",
+    "sortOrder": 7,
+    "status": "published"
+  },
+  {
+    "id": "34",
+    "legacyId": 34,
+    "name": "Hoa Binh Construction Group",
+    "logoUrl": "/uploads/partners/a_758789346_logohoabinh.png",
+    "websiteUrl": "https://hbcg.vn/",
+    "sortOrder": 8,
+    "status": "published"
+  },
+  {
+    "id": "35",
+    "legacyId": 35,
+    "name": "VINACONEX",
+    "logoUrl": "/uploads/partners/a_1597633593_logovinaconex.png",
+    "websiteUrl": "https://vinaconex.com.vn/",
+    "sortOrder": 9,
+    "status": "published"
+  },
+  {
+    "id": "36",
+    "legacyId": 36,
+    "name": "Zamil Steel",
+    "logoUrl": "/uploads/partners/a_13485_zamilsteel_logo.png",
+    "websiteUrl": "http://www.zamilsteel.com.vn",
+    "sortOrder": 10,
+    "status": "published"
+  },
+  {
+    "id": "37",
+    "legacyId": 37,
+    "name": "DeltaGroup",
+    "logoUrl": "/uploads/partners/a_685694668_logodelta_group.png",
+    "websiteUrl": "https://deltagroup.vn/",
+    "sortOrder": 11,
+    "status": "published"
+  },
+  {
+    "id": "38",
+    "legacyId": 38,
+    "name": "T&T Group",
+    "logoUrl": "/uploads/partners/a_14682_logo_t_t_group.png",
+    "websiteUrl": "https://www.ttgroup.com.vn/",
+    "sortOrder": 12,
+    "status": "published"
+  },
+  {
+    "id": "40",
+    "legacyId": 40,
+    "name": "ECOBA",
+    "logoUrl": "/uploads/partners/a_20383_ecoba.jpg",
+    "websiteUrl": "https://www.ecobavietnam.com.vn",
+    "sortOrder": 13,
+    "status": "draft"
+  },
+  {
+    "id": "41",
+    "legacyId": 41,
+    "name": "Tư vấn xây dựng công trình hàng hải CMB",
+    "logoUrl": "/uploads/partners/a_5678_cmb.jpg",
+    "websiteUrl": "http://cmbvn.com.vn/",
+    "sortOrder": 14,
+    "status": "draft"
+  },
+  {
+    "id": "42",
+    "legacyId": 42,
+    "name": "WACOSE",
+    "logoUrl": "/uploads/partners/a_16822_wacose.png",
+    "websiteUrl": "http://phuxuanjsc.com/",
+    "sortOrder": 15,
+    "status": "draft"
+  },
+  {
+    "id": "43",
+    "legacyId": 43,
+    "name": "TEDIPORT",
+    "logoUrl": "/uploads/partners/a_61_tediport.jpg",
+    "websiteUrl": "https://www.tediportvn.com.vn",
+    "sortOrder": 16,
+    "status": "draft"
+  },
+  {
+    "id": "44",
+    "legacyId": 44,
+    "name": "PORTCOAST",
+    "logoUrl": "/uploads/partners/a_32316_lg_portcoast.gif",
+    "websiteUrl": "https://www.portcoast.com.vn",
+    "sortOrder": 17,
+    "status": "published"
+  },
+  {
+    "id": "45",
+    "legacyId": 45,
+    "name": "royal haskoning vietnam",
+    "logoUrl": "/uploads/partners/a_10827_101803rhdhvlogohiresbluetransp.png",
+    "websiteUrl": "https://www.royalhaskoningdhv.com/en/vietnam",
+    "sortOrder": 18,
+    "status": "published"
+  },
+  {
+    "id": "46",
+    "legacyId": 46,
+    "name": "Lilama 69-3",
+    "logoUrl": "/uploads/partners/a_2188_logo_lilama693_1386322298.jpg",
+    "websiteUrl": "",
+    "sortOrder": 19,
+    "status": "published"
+  },
+  {
+    "id": "47",
+    "legacyId": 47,
+    "name": "PEB Steel",
+    "logoUrl": "/uploads/partners/a_5894_untitled1_v1.png",
+    "websiteUrl": "",
+    "sortOrder": 20,
+    "status": "published"
+  },
+  {
+    "id": "48",
+    "legacyId": 48,
+    "name": "BMB Steel",
+    "logoUrl": "/uploads/partners/a_22470_download.png",
+    "websiteUrl": "",
+    "sortOrder": 21,
+    "status": "draft"
+  },
+  {
+    "id": "70",
+    "legacyId": 70,
+    "name": "Meinhardt Consultants",
+    "logoUrl": "/uploads/partners/a_17314_meinhardtgroupinternational.jpg",
+    "websiteUrl": "https://meinhardtgroup.com/",
+    "sortOrder": 22,
+    "status": "published"
+  },
+  {
+    "id": "50",
+    "legacyId": 50,
+    "name": "JGC",
+    "logoUrl": "/uploads/partners/a_25175_jgc_logo.jpeg",
+    "websiteUrl": "",
+    "sortOrder": 23,
+    "status": "published"
+  },
+  {
+    "id": "51",
+    "legacyId": 51,
+    "name": "Lilama 10",
+    "logoUrl": "/uploads/partners/a_8035_cng_ty_c_phn_lilama_10.jpg",
+    "websiteUrl": "",
+    "sortOrder": 24,
+    "status": "draft"
+  },
+  {
+    "id": "52",
+    "legacyId": 52,
+    "name": "Atlas Industrial Vietnam",
+    "logoUrl": "/uploads/partners/a_20263_download.jpg",
+    "websiteUrl": "",
+    "sortOrder": 25,
+    "status": "draft"
+  },
+  {
+    "id": "53",
+    "legacyId": 53,
+    "name": "Steel Builder",
+    "logoUrl": "/uploads/partners/a_3528_logongang_rgb.png",
+    "websiteUrl": "",
+    "sortOrder": 26,
+    "status": "draft"
+  },
+  {
+    "id": "54",
+    "legacyId": 54,
+    "name": "Fuxin Steel Buildings Co., Ltd",
+    "logoUrl": "/uploads/partners/a_18964_1401357.jpg",
+    "websiteUrl": "",
+    "sortOrder": 27,
+    "status": "published"
+  },
+  {
+    "id": "55",
+    "legacyId": 55,
+    "name": "FECON",
+    "logoUrl": "/uploads/partners/a_20725_180311113103logo_fecon.jpg",
+    "websiteUrl": "",
+    "sortOrder": 28,
+    "status": "draft"
+  },
+  {
+    "id": "56",
+    "legacyId": 56,
+    "name": "IBST",
+    "logoUrl": "/uploads/partners/a_26737_ibst.jpg",
+    "websiteUrl": "",
+    "sortOrder": 29,
+    "status": "published"
+  },
+  {
+    "id": "57",
+    "legacyId": 57,
+    "name": "ARES",
+    "logoUrl": "/uploads/partners/a_4798_logo_b7bada6d16ebd47379ef3f42d7c5bfd418.jpg",
+    "websiteUrl": "",
+    "sortOrder": 30,
+    "status": "draft"
+  },
+  {
+    "id": "58",
+    "legacyId": 58,
+    "name": "CCU",
+    "logoUrl": "/uploads/partners/a_17706_cculogo.jpg",
+    "websiteUrl": "",
+    "sortOrder": 31,
+    "status": "draft"
+  },
+  {
+    "id": "59",
+    "legacyId": 59,
+    "name": "RECO CONSTRUCTION",
+    "logoUrl": "/uploads/partners/a_29841_download_2.png",
+    "websiteUrl": "",
+    "sortOrder": 32,
+    "status": "draft"
+  },
+  {
+    "id": "60",
+    "legacyId": 60,
+    "name": "SAMSUNG SDV",
+    "logoUrl": "/uploads/partners/a_29265_download_1.jpg",
+    "websiteUrl": "",
+    "sortOrder": 33,
+    "status": "draft"
+  },
+  {
+    "id": "61",
+    "legacyId": 61,
+    "name": "VAP",
+    "logoUrl": "/uploads/partners/a_25336_download_2.jpg",
+    "websiteUrl": "",
+    "sortOrder": 34,
+    "status": "draft"
+  },
+  {
+    "id": "62",
+    "legacyId": 62,
+    "name": "Tedi South",
+    "logoUrl": "/uploads/partners/a_21026_tedi_south_logo_medium.jpeg",
+    "websiteUrl": "",
+    "sortOrder": 35,
+    "status": "published"
+  },
+  {
+    "id": "63",
+    "legacyId": 63,
+    "name": "TTC Group",
+    "logoUrl": "/uploads/partners/a_19140_ttc_group.png",
+    "websiteUrl": "",
+    "sortOrder": 36,
+    "status": "published"
+  },
+  {
+    "id": "64",
+    "legacyId": 64,
+    "name": "PTSC",
+    "logoUrl": "/uploads/partners/a_20452_ptsc_logo.png",
+    "websiteUrl": "",
+    "sortOrder": 37,
+    "status": "published"
+  },
+  {
+    "id": "65",
+    "legacyId": 65,
+    "name": "DCCD",
+    "logoUrl": "/uploads/partners/a_12779_dccd.png",
+    "websiteUrl": "",
+    "sortOrder": 38,
+    "status": "draft"
+  },
+  {
+    "id": "66",
+    "legacyId": 66,
+    "name": "Doosan",
+    "logoUrl": "/uploads/partners/a_6494_doosan.jpg",
+    "websiteUrl": "",
+    "sortOrder": 39,
+    "status": "published"
+  },
+  {
+    "id": "67",
+    "legacyId": 67,
+    "name": "Nippon Koei",
+    "logoUrl": "/uploads/partners/a_27861_nippon_koei.png",
+    "websiteUrl": "",
+    "sortOrder": 40,
+    "status": "draft"
+  },
+  {
+    "id": "68",
+    "legacyId": 68,
+    "name": "VSL",
+    "logoUrl": "/uploads/partners/a_13657_vsl.png",
+    "websiteUrl": "",
+    "sortOrder": 41,
+    "status": "published"
+  },
+  {
+    "id": "69",
+    "legacyId": 69,
+    "name": "Phuc Hung Holding",
+    "logoUrl": "/uploads/partners/a_4847_phuc_hung_holding.jpg",
+    "websiteUrl": "",
+    "sortOrder": 42,
+    "status": "draft"
+  },
+  {
+    "id": "71",
+    "legacyId": 71,
+    "name": "TODA CORPORATION",
+    "logoUrl": "/uploads/partners/a_4121_download.png",
+    "websiteUrl": "https://www.toda.co.jp",
+    "sortOrder": 43,
+    "status": "draft"
+  },
+  {
+    "id": "72",
+    "legacyId": 72,
+    "name": "Computers and Structures, Inc.",
+    "logoUrl": "/uploads/partners/10710_logocsiamerica.jpeg",
+    "websiteUrl": "https://www.csiamerica.com/",
+    "sortOrder": 44,
+    "status": "draft"
+  },
+  {
+    "id": "73",
+    "legacyId": 73,
+    "name": "BRG Group",
+    "logoUrl": "/uploads/partners/a_10417_brg_logo.jpg",
+    "websiteUrl": "https://www.brggroup.vn/",
+    "sortOrder": 45,
+    "status": "published"
+  }
+]

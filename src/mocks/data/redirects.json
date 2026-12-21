@@ -1,0 +1,3387 @@
+[
+  {
+    "source": "/csi.html",
+    "destination": "/san-pham/csi",
+    "permanent": true
+  },
+  {
+    "source": "/cad-cam.html",
+    "destination": "/san-pham/cad-cam",
+    "permanent": true
+  },
+  {
+    "source": "/sp-khac.html",
+    "destination": "/san-pham/sp-khac",
+    "permanent": true
+  },
+  {
+    "source": "/solutions.html",
+    "destination": "/san-pham/solutions",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong.html",
+    "destination": "/san-pham/dien-luc--nang-luong",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong.html",
+    "destination": "/san-pham/phan-mem-van-phong",
+    "permanent": true
+  },
+  {
+    "source": "/bim-tools.html",
+    "destination": "/san-pham/bim-tools",
+    "permanent": true
+  },
+  {
+    "source": "/pm-ket-cau.html",
+    "destination": "/san-pham/pm-ket-cau",
+    "permanent": true
+  },
+  {
+    "source": "/idea-statica.html",
+    "destination": "/san-pham/idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/graitec.html",
+    "destination": "/san-pham/graitec",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk.html",
+    "destination": "/san-pham/autodesk",
+    "permanent": true
+  },
+  {
+    "source": "/bentley.html",
+    "destination": "/san-pham/bentley",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis.html",
+    "destination": "/san-pham/structural-analysis",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai.html",
+    "destination": "/san-pham/dau-khi--hang-hai",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong.html",
+    "destination": "/san-pham/xay-dung--giao-thong",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk-1.html",
+    "destination": "/san-pham/autodesk-1",
+    "permanent": true
+  },
+  {
+    "source": "/glodon.html",
+    "destination": "/san-pham/glodon",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-education.html",
+    "destination": "/san-pham/bentley-education",
+    "permanent": true
+  },
+  {
+    "source": "/trimble.html",
+    "destination": "/san-pham/trimble",
+    "permanent": true
+  },
+  {
+    "source": "/procore.html",
+    "destination": "/san-pham/procore",
+    "permanent": true
+  },
+  {
+    "source": "/alma.html",
+    "destination": "/san-pham/alma",
+    "permanent": true
+  },
+  {
+    "source": "/offshore.html",
+    "destination": "/san-pham/offshore",
+    "permanent": true
+  },
+  {
+    "source": "/gstarsoft-1.html",
+    "destination": "/san-pham/gstarsoft-1",
+    "permanent": true
+  },
+  {
+    "source": "/risa-tech.html",
+    "destination": "/san-pham/risa-tech",
+    "permanent": true
+  },
+  {
+    "source": "/pix4d.html",
+    "destination": "/san-pham/pix4d",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins.html",
+    "destination": "/san-pham/digital-twins",
+    "permanent": true
+  },
+  {
+    "source": "/sofistik.html",
+    "destination": "/san-pham/sofistik",
+    "permanent": true
+  },
+  {
+    "source": "/precast-computing.html",
+    "destination": "/san-pham/precast-computing",
+    "permanent": true
+  },
+  {
+    "source": "/altium.html",
+    "destination": "/san-pham/altium",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication.html",
+    "destination": "/san-pham/utilities--communication",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling.html",
+    "destination": "/san-pham/reality--spatial-modeling",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering.html",
+    "destination": "/san-pham/geotechnical-engineering",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon.html",
+    "destination": "/san-pham/hexagon",
+    "permanent": true
+  },
+  {
+    "source": "/aveva.html",
+    "destination": "/san-pham/aveva",
+    "permanent": true
+  },
+  {
+    "source": "/cad--visualization.html",
+    "destination": "/san-pham/cad--visualization",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design.html",
+    "destination": "/san-pham/civil--bridge-design",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design.html",
+    "destination": "/san-pham/building--plant-design",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology.html",
+    "destination": "/san-pham/hydraulics--hydrology",
+    "permanent": true
+  },
+  {
+    "source": "/cype.html",
+    "destination": "/san-pham/cype",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-mo-phong.html",
+    "destination": "/san-pham/phan-mem-mo-phong",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance.html",
+    "destination": "/san-pham/asset-performance",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-solutions.html",
+    "destination": "/san-pham/bentley-solutions",
+    "permanent": true
+  },
+  {
+    "source": "/midas.html",
+    "destination": "/san-pham/midas",
+    "permanent": true
+  },
+  {
+    "source": "/bimcollab.html",
+    "destination": "/san-pham/bimcollab",
+    "permanent": true
+  },
+  {
+    "source": "/ekahau.html",
+    "destination": "/san-pham/ekahau",
+    "permanent": true
+  },
+  {
+    "source": "/seequent-1.html",
+    "destination": "/san-pham/seequent-1",
+    "permanent": true
+  },
+  {
+    "source": "/cad.html",
+    "destination": "/san-pham/cad",
+    "permanent": true
+  },
+  {
+    "source": "/railway-solutions.html",
+    "destination": "/san-pham/railway-solutions",
+    "permanent": true
+  },
+  {
+    "source": "/prokon.html",
+    "destination": "/san-pham/prokon",
+    "permanent": true
+  },
+  {
+    "source": "/nemetschek.html",
+    "destination": "/san-pham/nemetschek",
+    "permanent": true
+  },
+  {
+    "source": "/ai-solutions.html",
+    "destination": "/san-pham/ai-solutions",
+    "permanent": true
+  },
+  {
+    "source": "/cadprofi.html",
+    "destination": "/san-pham/cadprofi",
+    "permanent": true
+  },
+  {
+    "source": "/common-data-environment-cde.html",
+    "destination": "/san-pham/common-data-environment-cde",
+    "permanent": true
+  },
+  {
+    "source": "/csi/etabs.html",
+    "destination": "/san-pham/csi/etabs",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/plaxis-2d.html",
+    "destination": "/san-pham/geotechnical-engineering/plaxis-2d",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/plaxis-3d.html",
+    "destination": "/san-pham/geotechnical-engineering/plaxis-3d",
+    "permanent": true
+  },
+  {
+    "source": "/csi/sap2000.html",
+    "destination": "/san-pham/csi/sap2000",
+    "permanent": true
+  },
+  {
+    "source": "/csi/csibridge.html",
+    "destination": "/san-pham/csi/csibridge",
+    "permanent": true
+  },
+  {
+    "source": "/csi/safe.html",
+    "destination": "/san-pham/csi/safe",
+    "permanent": true
+  },
+  {
+    "source": "/csi/csicol.html",
+    "destination": "/san-pham/csi/csicol",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/microsoft-windows.html",
+    "destination": "/san-pham/phan-mem-van-phong/microsoft-windows",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/microsoft-office-365.html",
+    "destination": "/san-pham/phan-mem-van-phong/microsoft-office-365",
+    "permanent": true
+  },
+  {
+    "source": "/csi/perform3d.html",
+    "destination": "/san-pham/csi/perform3d",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/adobe-photoshop-cc.html",
+    "destination": "/san-pham/phan-mem-van-phong/adobe-photoshop-cc",
+    "permanent": true
+  },
+  {
+    "source": "/cad/gstarcad-mechanical.html",
+    "destination": "/san-pham/cad/gstarcad-mechanical",
+    "permanent": true
+  },
+  {
+    "source": "/prokon/prokon.html",
+    "destination": "/san-pham/prokon/prokon",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk-1/autodesk-aec-collections.html",
+    "destination": "/san-pham/autodesk-1/autodesk-aec-collections",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/adobe-acrobat-dc.html",
+    "destination": "/san-pham/phan-mem-van-phong/adobe-acrobat-dc",
+    "permanent": true
+  },
+  {
+    "source": "/risa-tech/adaptptrc.html",
+    "destination": "/san-pham/risa-tech/adaptptrc",
+    "permanent": true
+  },
+  {
+    "source": "/risa-tech/adaptfloor-pro.html",
+    "destination": "/san-pham/risa-tech/adaptfloor-pro",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk-1/autodesk-revit.html",
+    "destination": "/san-pham/autodesk-1/autodesk-revit",
+    "permanent": true
+  },
+  {
+    "source": "/cad/autodesk-autocad.html",
+    "destination": "/san-pham/cad/autodesk-autocad",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/sketchup.html",
+    "destination": "/san-pham/phan-mem-van-phong/sketchup",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk/autodesk-autocad-civil-3d.html",
+    "destination": "/san-pham/autodesk/autodesk-autocad-civil-3d",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/kaspersky.html",
+    "destination": "/san-pham/phan-mem-van-phong/kaspersky",
+    "permanent": true
+  },
+  {
+    "source": "/risa-tech/adaptedge.html",
+    "destination": "/san-pham/risa-tech/adaptedge",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/plscadd.html",
+    "destination": "/san-pham/dien-luc--nang-luong/plscadd",
+    "permanent": true
+  },
+  {
+    "source": "/idea-statica/idea-statica-steel.html",
+    "destination": "/san-pham/idea-statica/idea-statica-steel",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-mo-phong/pathfinder.html",
+    "destination": "/san-pham/phan-mem-mo-phong/pathfinder",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-van-phong/minitab.html",
+    "destination": "/san-pham/phan-mem-van-phong/minitab",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-education/free-for-students-educators.html",
+    "destination": "/san-pham/bentley-education/free-for-students-educators",
+    "permanent": true
+  },
+  {
+    "source": "/cad-cam/solidworks.html",
+    "destination": "/san-pham/cad-cam/solidworks",
+    "permanent": true
+  },
+  {
+    "source": "/cad-cam/ptc-creo.html",
+    "destination": "/san-pham/cad-cam/ptc-creo",
+    "permanent": true
+  },
+  {
+    "source": "/glodon/cubicost-tas.html",
+    "destination": "/san-pham/glodon/cubicost-tas",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/geo-5.html",
+    "destination": "/san-pham/xay-dung--giao-thong/geo-5",
+    "permanent": true
+  },
+  {
+    "source": "/glodon/cubicost-trb.html",
+    "destination": "/san-pham/glodon/cubicost-trb",
+    "permanent": true
+  },
+  {
+    "source": "/glodon/cubicost-tme.html",
+    "destination": "/san-pham/glodon/cubicost-tme",
+    "permanent": true
+  },
+  {
+    "source": "/glodon/cubicost-tbq.html",
+    "destination": "/san-pham/glodon/cubicost-tbq",
+    "permanent": true
+  },
+  {
+    "source": "/cad/gstarcad.html",
+    "destination": "/san-pham/cad/gstarcad",
+    "permanent": true
+  },
+  {
+    "source": "/graitec/graitec-melody.html",
+    "destination": "/san-pham/graitec/graitec-melody",
+    "permanent": true
+  },
+  {
+    "source": "/graitec/graitec-arche.html",
+    "destination": "/san-pham/graitec/graitec-arche",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/iconstruct.html",
+    "destination": "/san-pham/hexagon/iconstruct",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins/itwin-iot.html",
+    "destination": "/san-pham/digital-twins/itwin-iot",
+    "permanent": true
+  },
+  {
+    "source": "/graitec/graitec-advance-design.html",
+    "destination": "/san-pham/graitec/graitec-advance-design",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/itwin-experience.html",
+    "destination": "/san-pham/reality--spatial-modeling/itwin-experience",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/fbmultipier.html",
+    "destination": "/san-pham/xay-dung--giao-thong/fbmultipier",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/talren.html",
+    "destination": "/san-pham/xay-dung--giao-thong/talren",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/phan-mem-etap.html",
+    "destination": "/san-pham/dien-luc--nang-luong/phan-mem-etap",
+    "permanent": true
+  },
+  {
+    "source": "/bim-tools/visicon.html",
+    "destination": "/san-pham/bim-tools/visicon",
+    "permanent": true
+  },
+  {
+    "source": "/csi/csiplant.html",
+    "destination": "/san-pham/csi/csiplant",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/rapt.html",
+    "destination": "/san-pham/xay-dung--giao-thong/rapt",
+    "permanent": true
+  },
+  {
+    "source": "/solutions/bim-cho-ket-cau-thep.html",
+    "destination": "/san-pham/solutions/bim-cho-ket-cau-thep",
+    "permanent": true
+  },
+  {
+    "source": "/csi/csixrevit.html",
+    "destination": "/san-pham/csi/csixrevit",
+    "permanent": true
+  },
+  {
+    "source": "/graitec/advance-bim-designer.html",
+    "destination": "/san-pham/graitec/advance-bim-designer",
+    "permanent": true
+  },
+  {
+    "source": "/cad/enjicad.html",
+    "destination": "/san-pham/cad/enjicad",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/limitstate.html",
+    "destination": "/san-pham/xay-dung--giao-thong/limitstate",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/sacs.html",
+    "destination": "/san-pham/offshore/sacs",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/moses.html",
+    "destination": "/san-pham/offshore/moses",
+    "permanent": true
+  },
+  {
+    "source": "/open/openbridge-designer.html",
+    "destination": "/san-pham/open/openbridge-designer",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/autopipe-vessel.html",
+    "destination": "/san-pham/building--plant-design/autopipe-vessel",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/watergems.html",
+    "destination": "/san-pham/hydraulics--hydrology/watergems",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-watercad.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-watercad",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/maxsurf.html",
+    "destination": "/san-pham/offshore/maxsurf",
+    "permanent": true
+  },
+  {
+    "source": "/solutions/giai-phap-cat-thep-almacam.html",
+    "destination": "/san-pham/solutions/giai-phap-cat-thep-almacam",
+    "permanent": true
+  },
+  {
+    "source": "/idea-statica/idea-statica-concrete.html",
+    "destination": "/san-pham/idea-statica/idea-statica-concrete",
+    "permanent": true
+  },
+  {
+    "source": "/idea-statica/idea-statica-prestressing.html",
+    "destination": "/san-pham/idea-statica/idea-statica-prestressing",
+    "permanent": true
+  },
+  {
+    "source": "/cad/gstarcad-architecture.html",
+    "destination": "/san-pham/cad/gstarcad-architecture",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk-1/bim-360.html",
+    "destination": "/san-pham/autodesk-1/bim-360",
+    "permanent": true
+  },
+  {
+    "source": "/graitec/advance-bim-connect.html",
+    "destination": "/san-pham/graitec/advance-bim-connect",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/hypack.html",
+    "destination": "/san-pham/xay-dung--giao-thong/hypack",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/atena.html",
+    "destination": "/san-pham/xay-dung--giao-thong/atena",
+    "permanent": true
+  },
+  {
+    "source": "/risa-tech/adapt-builder.html",
+    "destination": "/san-pham/risa-tech/adapt-builder",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/compress.html",
+    "destination": "/san-pham/dien-luc--nang-luong/compress",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/pipenet.html",
+    "destination": "/san-pham/dau-khi--hang-hai/pipenet",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/windpro.html",
+    "destination": "/san-pham/dien-luc--nang-luong/windpro",
+    "permanent": true
+  },
+  {
+    "source": "/solutions/tu-van-bim.html",
+    "destination": "/san-pham/solutions/tu-van-bim",
+    "permanent": true
+  },
+  {
+    "source": "/trimble/tekla-structures.html",
+    "destination": "/san-pham/trimble/tekla-structures",
+    "permanent": true
+  },
+  {
+    "source": "/trimble/tekla-structural-designer.html",
+    "destination": "/san-pham/trimble/tekla-structural-designer",
+    "permanent": true
+  },
+  {
+    "source": "/alma/almacam-combi.html",
+    "destination": "/san-pham/alma/almacam-combi",
+    "permanent": true
+  },
+  {
+    "source": "/alma/almacam-routing.html",
+    "destination": "/san-pham/alma/almacam-routing",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/flac3d.html",
+    "destination": "/san-pham/xay-dung--giao-thong/flac3d",
+    "permanent": true
+  },
+  {
+    "source": "/seequent-1/leapfrog-geo.html",
+    "destination": "/san-pham/seequent-1/leapfrog-geo",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/mike-21.html",
+    "destination": "/san-pham/xay-dung--giao-thong/mike-21",
+    "permanent": true
+  },
+  {
+    "source": "/alma/almacam-cut.html",
+    "destination": "/san-pham/alma/almacam-cut",
+    "permanent": true
+  },
+  {
+    "source": "/alma/almacam-punch.html",
+    "destination": "/san-pham/alma/almacam-punch",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/aq510-thiet-bi-do-gio.html",
+    "destination": "/san-pham/dien-luc--nang-luong/aq510-thiet-bi-do-gio",
+    "permanent": true
+  },
+  {
+    "source": "/nemetschek/allplan.html",
+    "destination": "/san-pham/nemetschek/allplan",
+    "permanent": true
+  },
+  {
+    "source": "/nemetschek/allplan-bridge.html",
+    "destination": "/san-pham/nemetschek/allplan-bridge",
+    "permanent": true
+  },
+  {
+    "source": "/nemetschek/sds2.html",
+    "destination": "/san-pham/nemetschek/sds2",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/caesar-ii.html",
+    "destination": "/san-pham/hexagon/caesar-ii",
+    "permanent": true
+  },
+  {
+    "source": "/risa-tech/adaptbuilder.html",
+    "destination": "/san-pham/risa-tech/adaptbuilder",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/openwindpower.html",
+    "destination": "/san-pham/offshore/openwindpower",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/mike-3.html",
+    "destination": "/san-pham/xay-dung--giao-thong/mike-3",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/autopipe.html",
+    "destination": "/san-pham/building--plant-design/autopipe",
+    "permanent": true
+  },
+  {
+    "source": "/procore/preconstruction.html",
+    "destination": "/san-pham/procore/preconstruction",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/shipma.html",
+    "destination": "/san-pham/dau-khi--hang-hai/shipma",
+    "permanent": true
+  },
+  {
+    "source": "/seequent-1/leapfrog-edge.html",
+    "destination": "/san-pham/seequent-1/leapfrog-edge",
+    "permanent": true
+  },
+  {
+    "source": "/cad--visualization/microstation.html",
+    "destination": "/san-pham/cad--visualization/microstation",
+    "permanent": true
+  },
+  {
+    "source": "/idea-statica/bim-links.html",
+    "destination": "/san-pham/idea-statica/bim-links",
+    "permanent": true
+  },
+  {
+    "source": "/nemetschek/allplan-precast.html",
+    "destination": "/san-pham/nemetschek/allplan-precast",
+    "permanent": true
+  },
+  {
+    "source": "/gstarsoft-1/houseplan-20.html",
+    "destination": "/san-pham/gstarsoft-1/houseplan-20",
+    "permanent": true
+  },
+  {
+    "source": "/aveva/aveva-cho-nganh-dau-khi.html",
+    "destination": "/san-pham/aveva/aveva-cho-nganh-dau-khi",
+    "permanent": true
+  },
+  {
+    "source": "/common-data-environment-cde/autodesk-forma.html",
+    "destination": "/san-pham/common-data-environment-cde/autodesk-forma",
+    "permanent": true
+  },
+  {
+    "source": "/pix4d/pix4dmapper.html",
+    "destination": "/san-pham/pix4d/pix4dmapper",
+    "permanent": true
+  },
+  {
+    "source": "/pix4d/pix4dengine.html",
+    "destination": "/san-pham/pix4d/pix4dengine",
+    "permanent": true
+  },
+  {
+    "source": "/pix4d/pix4dfields.html",
+    "destination": "/san-pham/pix4d/pix4dfields",
+    "permanent": true
+  },
+  {
+    "source": "/pix4d/pix4dmatic.html",
+    "destination": "/san-pham/pix4d/pix4dmatic",
+    "permanent": true
+  },
+  {
+    "source": "/pix4d/pix4dreact.html",
+    "destination": "/san-pham/pix4d/pix4dreact",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins/plantsight.html",
+    "destination": "/san-pham/digital-twins/plantsight",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins/synchro.html",
+    "destination": "/san-pham/digital-twins/synchro",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins/projectwise.html",
+    "destination": "/san-pham/digital-twins/projectwise",
+    "permanent": true
+  },
+  {
+    "source": "/precast-computing/ppc-column.html",
+    "destination": "/san-pham/precast-computing/ppc-column",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/pvcase.html",
+    "destination": "/san-pham/dien-luc--nang-luong/pvcase",
+    "permanent": true
+  },
+  {
+    "source": "/precast-computing/precast-connection.html",
+    "destination": "/san-pham/precast-computing/precast-connection",
+    "permanent": true
+  },
+  {
+    "source": "/altium/altium-designer.html",
+    "destination": "/san-pham/altium/altium-designer",
+    "permanent": true
+  },
+  {
+    "source": "/altium/altium-nexus.html",
+    "destination": "/san-pham/altium/altium-nexus",
+    "permanent": true
+  },
+  {
+    "source": "/cad/ijcad.html",
+    "destination": "/san-pham/cad/ijcad",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/geostudio.html",
+    "destination": "/san-pham/geotechnical-engineering/geostudio",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/opensite-designer.html",
+    "destination": "/san-pham/civil--bridge-design/opensite-designer",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/intergraph-smart-3d.html",
+    "destination": "/san-pham/hexagon/intergraph-smart-3d",
+    "permanent": true
+  },
+  {
+    "source": "/aveva/aveva-e3d-design.html",
+    "destination": "/san-pham/aveva/aveva-e3d-design",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis/structural-worksuite.html",
+    "destination": "/san-pham/structural-analysis/structural-worksuite",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/civil-worksuite.html",
+    "destination": "/san-pham/civil--bridge-design/civil-worksuite",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/reality-modeling-worksuite.html",
+    "destination": "/san-pham/reality--spatial-modeling/reality-modeling-worksuite",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/plaxis-monopile-designer-1.html",
+    "destination": "/san-pham/geotechnical-engineering/plaxis-monopile-designer-1",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/gint-1.html",
+    "destination": "/san-pham/geotechnical-engineering/gint-1",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/openground.html",
+    "destination": "/san-pham/geotechnical-engineering/openground",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/contextcapture-1.html",
+    "destination": "/san-pham/reality--spatial-modeling/contextcapture-1",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/opencities-map.html",
+    "destination": "/san-pham/reality--spatial-modeling/opencities-map",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/orbit-3dm-content-manager.html",
+    "destination": "/san-pham/reality--spatial-modeling/orbit-3dm-content-manager",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/orbit-3dm-feature-extraction.html",
+    "destination": "/san-pham/reality--spatial-modeling/orbit-3dm-feature-extraction",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/bentley-pointools.html",
+    "destination": "/san-pham/reality--spatial-modeling/bentley-pointools",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/bentley-descartes.html",
+    "destination": "/san-pham/reality--spatial-modeling/bentley-descartes",
+    "permanent": true
+  },
+  {
+    "source": "/cad--visualization/bentley-lumenrt.html",
+    "destination": "/san-pham/cad--visualization/bentley-lumenrt",
+    "permanent": true
+  },
+  {
+    "source": "/cad--visualization/lumenrt-for-nvidia-omniverse.html",
+    "destination": "/san-pham/cad--visualization/lumenrt-for-nvidia-omniverse",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/openroads-designer.html",
+    "destination": "/san-pham/civil--bridge-design/openroads-designer",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/openrail-designer.html",
+    "destination": "/san-pham/civil--bridge-design/openrail-designer",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/opentunnel-designer.html",
+    "destination": "/san-pham/civil--bridge-design/opentunnel-designer",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/openbridge-designer-1.html",
+    "destination": "/san-pham/civil--bridge-design/openbridge-designer-1",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/spidacalc.html",
+    "destination": "/san-pham/utilities--communication/spidacalc",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/spidasilk.html",
+    "destination": "/san-pham/utilities--communication/spidasilk",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/promise.html",
+    "destination": "/san-pham/utilities--communication/promise",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/opentower-designer.html",
+    "destination": "/san-pham/utilities--communication/opentower-designer",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis/staadpro.html",
+    "destination": "/san-pham/structural-analysis/staadpro",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis/adina.html",
+    "destination": "/san-pham/structural-analysis/adina",
+    "permanent": true
+  },
+  {
+    "source": "/gstarsoft-1/gstarbim.html",
+    "destination": "/san-pham/gstarsoft-1/gstarbim",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis/ram-connection.html",
+    "destination": "/san-pham/structural-analysis/ram-connection",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis/ram-concept.html",
+    "destination": "/san-pham/structural-analysis/ram-concept",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/openbuildings-designer.html",
+    "destination": "/san-pham/building--plant-design/openbuildings-designer",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/prostructures.html",
+    "destination": "/san-pham/building--plant-design/prostructures",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/cadworx-plant-professional.html",
+    "destination": "/san-pham/hexagon/cadworx-plant-professional",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-hammer.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-hammer",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-sewergems.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-sewergems",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-sewercad.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-sewercad",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-civilstorm.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-civilstorm",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-flood.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-flood",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/utilities-worksuite.html",
+    "destination": "/san-pham/hydraulics--hydrology/utilities-worksuite",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/site-development-worksuite.html",
+    "destination": "/san-pham/hydraulics--hydrology/site-development-worksuite",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/cloudworx-for-intergraph-smart-3d.html",
+    "destination": "/san-pham/hexagon/cloudworx-for-intergraph-smart-3d",
+    "permanent": true
+  },
+  {
+    "source": "/cype/cypecad.html",
+    "destination": "/san-pham/cype/cypecad",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/geostudio-3d.html",
+    "destination": "/san-pham/geotechnical-engineering/geostudio-3d",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/geostudio-2d.html",
+    "destination": "/san-pham/geotechnical-engineering/geostudio-2d",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/geostudio-flow.html",
+    "destination": "/san-pham/geotechnical-engineering/geostudio-flow",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/tank.html",
+    "destination": "/san-pham/hexagon/tank",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/pv-elite.html",
+    "destination": "/san-pham/hexagon/pv-elite",
+    "permanent": true
+  },
+  {
+    "source": "/dien-luc--nang-luong/powercad5.html",
+    "destination": "/san-pham/dien-luc--nang-luong/powercad5",
+    "permanent": true
+  },
+  {
+    "source": "/trimble/tekla-tedds.html",
+    "destination": "/san-pham/trimble/tekla-tedds",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/easypower.html",
+    "destination": "/san-pham/utilities--communication/easypower",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/foundation3d.html",
+    "destination": "/san-pham/dau-khi--hang-hai/foundation3d",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/mat3d.html",
+    "destination": "/san-pham/dau-khi--hang-hai/mat3d",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/sacs-collapse.html",
+    "destination": "/san-pham/offshore/sacs-collapse",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/sacs-fatigue.html",
+    "destination": "/san-pham/offshore/sacs-fatigue",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/sacs-pile-structure-design.html",
+    "destination": "/san-pham/offshore/sacs-pile-structure-design",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/openbridge-modeler.html",
+    "destination": "/san-pham/civil--bridge-design/openbridge-modeler",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/itwin-capture.html",
+    "destination": "/san-pham/reality--spatial-modeling/itwin-capture",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/slope3d.html",
+    "destination": "/san-pham/geotechnical-engineering/slope3d",
+    "permanent": true
+  },
+  {
+    "source": "/midas/midas-civil.html",
+    "destination": "/san-pham/midas/midas-civil",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance/assetwise.html",
+    "destination": "/san-pham/asset-performance/assetwise",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance/complypro.html",
+    "destination": "/san-pham/asset-performance/complypro",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance/superload.html",
+    "destination": "/san-pham/asset-performance/superload",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance/sensemetrics.html",
+    "destination": "/san-pham/asset-performance/sensemetrics",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance/vista-data-vision.html",
+    "destination": "/san-pham/asset-performance/vista-data-vision",
+    "permanent": true
+  },
+  {
+    "source": "/asset-performance/bentley-enterprise-connection-services.html",
+    "destination": "/san-pham/asset-performance/bentley-enterprise-connection-services",
+    "permanent": true
+  },
+  {
+    "source": "/prokon/prokon-complete.html",
+    "destination": "/san-pham/prokon/prokon-complete",
+    "permanent": true
+  },
+  {
+    "source": "/idea-statica/idea-statica.html",
+    "destination": "/san-pham/idea-statica/idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/leapfrog-works.html",
+    "destination": "/san-pham/geotechnical-engineering/leapfrog-works",
+    "permanent": true
+  },
+  {
+    "source": "/hexagon/jovix.html",
+    "destination": "/san-pham/hexagon/jovix",
+    "permanent": true
+  },
+  {
+    "source": "/cad--visualization/bentley-view.html",
+    "destination": "/san-pham/cad--visualization/bentley-view",
+    "permanent": true
+  },
+  {
+    "source": "/sofistik/sofistik-bridge-design.html",
+    "destination": "/san-pham/sofistik/sofistik-bridge-design",
+    "permanent": true
+  },
+  {
+    "source": "/sofistik/sofistik-building-design.html",
+    "destination": "/san-pham/sofistik/sofistik-building-design",
+    "permanent": true
+  },
+  {
+    "source": "/cadprofi/cadprofi-suite.html",
+    "destination": "/san-pham/cadprofi/cadprofi-suite",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/legion.html",
+    "destination": "/san-pham/building--plant-design/legion",
+    "permanent": true
+  },
+  {
+    "source": "/hydraulics--hydrology/openflows-watersight.html",
+    "destination": "/san-pham/hydraulics--hydrology/openflows-watersight",
+    "permanent": true
+  },
+  {
+    "source": "/midas/midas-gts-nx.html",
+    "destination": "/san-pham/midas/midas-gts-nx",
+    "permanent": true
+  },
+  {
+    "source": "/ai-solutions/openspace.html",
+    "destination": "/san-pham/ai-solutions/openspace",
+    "permanent": true
+  },
+  {
+    "source": "/glodon/cubicost-tas-trb.html",
+    "destination": "/san-pham/glodon/cubicost-tas-trb",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins/bentley-infrastructure-cloud.html",
+    "destination": "/san-pham/digital-twins/bentley-infrastructure-cloud",
+    "permanent": true
+  },
+  {
+    "source": "/nemetschek/archicad.html",
+    "destination": "/san-pham/nemetschek/archicad",
+    "permanent": true
+  },
+  {
+    "source": "/prokon/prokon-geotechnical.html",
+    "destination": "/san-pham/prokon/prokon-geotechnical",
+    "permanent": true
+  },
+  {
+    "source": "/prokon/prokon-concrete.html",
+    "destination": "/san-pham/prokon/prokon-concrete",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/sacs-wind-turbine.html",
+    "destination": "/san-pham/offshore/sacs-wind-turbine",
+    "permanent": true
+  },
+  {
+    "source": "/cadprofi/cadprofi-mechanical.html",
+    "destination": "/san-pham/cadprofi/cadprofi-mechanical",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-solutions/giai-phap-bentley-cho-nganh-nang-luong.html",
+    "destination": "/san-pham/bentley-solutions/giai-phap-bentley-cho-nganh-nang-luong",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-solutions/giai-phap-bentley-cho-ha-tang-giao-thong.html",
+    "destination": "/san-pham/bentley-solutions/giai-phap-bentley-cho-ha-tang-giao-thong",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-solutions/giai-phap-bentley-nganh-khai-khoang.html",
+    "destination": "/san-pham/bentley-solutions/giai-phap-bentley-nganh-khai-khoang",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-solutions/giai-phap-bentley-nganh-nuoc.html",
+    "destination": "/san-pham/bentley-solutions/giai-phap-bentley-nganh-nuoc",
+    "permanent": true
+  },
+  {
+    "source": "/common-data-environment-cde/signax.html",
+    "destination": "/san-pham/common-data-environment-cde/signax",
+    "permanent": true
+  },
+  {
+    "source": "/geotechnical-engineering/geotechnical-analysis-2d-worksuite.html",
+    "destination": "/san-pham/geotechnical-engineering/geotechnical-analysis-2d-worksuite",
+    "permanent": true
+  },
+  {
+    "source": "/procore/project-execution.html",
+    "destination": "/san-pham/procore/project-execution",
+    "permanent": true
+  },
+  {
+    "source": "/bentley-solutions/giam-sat-an-toan-dap.html",
+    "destination": "/san-pham/bentley-solutions/giam-sat-an-toan-dap",
+    "permanent": true
+  },
+  {
+    "source": "/cad/gstarcad-for-mac.html",
+    "destination": "/san-pham/cad/gstarcad-for-mac",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/openutilities-substation.html",
+    "destination": "/san-pham/utilities--communication/openutilities-substation",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/power-line-system.html",
+    "destination": "/san-pham/utilities--communication/power-line-system",
+    "permanent": true
+  },
+  {
+    "source": "/bimcollab/bimcollab-zoom.html",
+    "destination": "/san-pham/bimcollab/bimcollab-zoom",
+    "permanent": true
+  },
+  {
+    "source": "/bimcollab/bimcollab-twin.html",
+    "destination": "/san-pham/bimcollab/bimcollab-twin",
+    "permanent": true
+  },
+  {
+    "source": "/bimcollab/bimcollab-nexus.html",
+    "destination": "/san-pham/bimcollab/bimcollab-nexus",
+    "permanent": true
+  },
+  {
+    "source": "/offshore/moses-wind-turbine-1.html",
+    "destination": "/san-pham/offshore/moses-wind-turbine-1",
+    "permanent": true
+  },
+  {
+    "source": "/reality--spatial-modeling/orbit-3dm-publisher-orbit-3dm-cloud.html",
+    "destination": "/san-pham/reality--spatial-modeling/orbit-3dm-publisher-orbit-3dm-cloud",
+    "permanent": true
+  },
+  {
+    "source": "/autodesk-1/autodesk-bim-collaborate.html",
+    "destination": "/san-pham/autodesk-1/autodesk-bim-collaborate",
+    "permanent": true
+  },
+  {
+    "source": "/civil--bridge-design/openrail-overhead-line-designer.html",
+    "destination": "/san-pham/civil--bridge-design/openrail-overhead-line-designer",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/autopipe-vessel-heat-exchanger.html",
+    "destination": "/san-pham/building--plant-design/autopipe-vessel-heat-exchanger",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/autopipe-vessel-ultimate.html",
+    "destination": "/san-pham/building--plant-design/autopipe-vessel-ultimate",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/orcaflex.html",
+    "destination": "/san-pham/dau-khi--hang-hai/orcaflex",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-mo-phong/rwind-3.html",
+    "destination": "/san-pham/phan-mem-mo-phong/rwind-3",
+    "permanent": true
+  },
+  {
+    "source": "/bim-tools/revizto.html",
+    "destination": "/san-pham/bim-tools/revizto",
+    "permanent": true
+  },
+  {
+    "source": "/ekahau/ekahau-ai-pro.html",
+    "destination": "/san-pham/ekahau/ekahau-ai-pro",
+    "permanent": true
+  },
+  {
+    "source": "/ekahau/ekahau-sidekick-2.html",
+    "destination": "/san-pham/ekahau/ekahau-sidekick-2",
+    "permanent": true
+  },
+  {
+    "source": "/railway-solutions/opentrack.html",
+    "destination": "/san-pham/railway-solutions/opentrack",
+    "permanent": true
+  },
+  {
+    "source": "/railway-solutions/openpowernet.html",
+    "destination": "/san-pham/railway-solutions/openpowernet",
+    "permanent": true
+  },
+  {
+    "source": "/building--plant-design/bentley-raceway-and-cable-management.html",
+    "destination": "/san-pham/building--plant-design/bentley-raceway-and-cable-management",
+    "permanent": true
+  },
+  {
+    "source": "/digital-twins/opentower-iq.html",
+    "destination": "/san-pham/digital-twins/opentower-iq",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/flexterm.html",
+    "destination": "/san-pham/dau-khi--hang-hai/flexterm",
+    "permanent": true
+  },
+  {
+    "source": "/seequent-1/leapfrog-energy.html",
+    "destination": "/san-pham/seequent-1/leapfrog-energy",
+    "permanent": true
+  },
+  {
+    "source": "/seequent-1/oasis-montaj.html",
+    "destination": "/san-pham/seequent-1/oasis-montaj",
+    "permanent": true
+  },
+  {
+    "source": "/phan-mem-mo-phong/anylogic.html",
+    "destination": "/san-pham/phan-mem-mo-phong/anylogic",
+    "permanent": true
+  },
+  {
+    "source": "/dau-khi--hang-hai/olga.html",
+    "destination": "/san-pham/dau-khi--hang-hai/olga",
+    "permanent": true
+  },
+  {
+    "source": "/structural-analysis/staad-foundation-advanced.html",
+    "destination": "/san-pham/structural-analysis/staad-foundation-advanced",
+    "permanent": true
+  },
+  {
+    "source": "/xay-dung--giao-thong/forum8.html",
+    "destination": "/san-pham/xay-dung--giao-thong/forum8",
+    "permanent": true
+  },
+  {
+    "source": "/glodon/magicad-for-mep.html",
+    "destination": "/san-pham/glodon/magicad-for-mep",
+    "permanent": true
+  },
+  {
+    "source": "/cadprofi/cadprofi-architectural.html",
+    "destination": "/san-pham/cadprofi/cadprofi-architectural",
+    "permanent": true
+  },
+  {
+    "source": "/cadprofi/cadprofi-electrical.html",
+    "destination": "/san-pham/cadprofi/cadprofi-electrical",
+    "permanent": true
+  },
+  {
+    "source": "/cadprofi/cadprofi-hvac-piping.html",
+    "destination": "/san-pham/cadprofi/cadprofi-hvac-piping",
+    "permanent": true
+  },
+  {
+    "source": "/utilities--communication/spidastudio.html",
+    "destination": "/san-pham/utilities--communication/spidastudio",
+    "permanent": true
+  },
+  {
+    "source": "/bentley/bentley-eps-365.html",
+    "destination": "/san-pham/bentley/bentley-eps-365",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-ngay-hoi-phan-mem-ket-cau-csi.html",
+    "destination": "/tin-tuc/hoi-thao-ngay-hoi-phan-mem-ket-cau-csi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-tham-du-hoi-thao-quoc-te-nag2015.html",
+    "destination": "/tin-tuc/cic-tham-du-hoi-thao-quoc-te-nag2015",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tong-hop-link-download-phan-mem-etabs-sap2000-safe-csibridge-danh-cho-nhung-khach-hang-co-ban-quyen.html",
+    "destination": "/tin-tuc/tong-hop-link-download-phan-mem-etabs-sap2000-safe-csibridge-danh-cho-nhung-khach-hang-co-ban-quyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-adapt-phat-hanh-phien-ban-adaptbuilder-2017.html",
+    "destination": "/tin-tuc/hang-adapt-phat-hanh-phien-ban-adaptbuilder-2017",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-chuyen-doi-so-danh-cho-cac-ky-su-ket-cau-cong-trinh-voi-giai-phap-bim-allplan.html",
+    "destination": "/tin-tuc/hoi-thao-chuyen-doi-so-danh-cho-cac-ky-su-ket-cau-cong-trinh-voi-giai-phap-bim-allplan",
+    "permanent": true
+  },
+  {
+    "source": "/nang-luc-kinh-nghiem/gt-ho-so-nang-luc-cic.html",
+    "destination": "/gioi-thieu/ho-so-nang-luc-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-ve-mong-dien-gio-ngoai-khoi-offshore-wind-turbine-foundations-va-cac-giai-phap-cua-bentley.html",
+    "destination": "/tin-tuc/gioi-thieu-ve-mong-dien-gio-ngoai-khoi-offshore-wind-turbine-foundations-va-cac-giai-phap-cua-bentley",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/plaxis-2d-2019.html",
+    "destination": "/tin-tuc/plaxis-2d-2019",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/event-trai-nghiem-01-ngay-ap-dung-bim-5d-cho-boc-tach-khoi-luong-va-du-toan-cong-trinh.html",
+    "destination": "/tin-tuc/event-trai-nghiem-01-ngay-ap-dung-bim-5d-cho-boc-tach-khoi-luong-va-du-toan-cong-trinh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-csi-phat-hanh-phan-mem-csi-bridge-v22.html",
+    "destination": "/tin-tuc/hang-csi-phat-hanh-phan-mem-csi-bridge-v22",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-plaxis--ung-dung-phan-mem-plaxis-trong-tinh-toan-dia-ky-thuat-kinh-nghiem-va-nhung-bai-hoc-thuc-te.html",
+    "destination": "/tin-tuc/hoi-thao-plaxis--ung-dung-phan-mem-plaxis-trong-tinh-toan-dia-ky-thuat-kinh-nghiem-va-nhung-bai-hoc-thuc-te",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tao-mo-hinh-plaxis-3d-voi-ifc-va-point-cloud.html",
+    "destination": "/tin-tuc/tao-mo-hinh-plaxis-3d-voi-ifc-va-point-cloud",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-cong-cu-dot-pha-trong-thiet-ke-ket-cau.html",
+    "destination": "/tin-tuc/idea-statica-cong-cu-dot-pha-trong-thiet-ke-ket-cau",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-csi-phat-hanh-phan-mem-sap2000-v22.html",
+    "destination": "/tin-tuc/hang-csi-phat-hanh-phan-mem-sap2000-v22",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dao-tao-ve-bim-5d-va-quy-trinh-tu-dong-hoa-boc-tach-khoi-luong-du-toan-cong-trinh-cho-hiep-hoi-nha-thau.html",
+    "destination": "/tin-tuc/dao-tao-ve-bim-5d-va-quy-trinh-tu-dong-hoa-boc-tach-khoi-luong-du-toan-cong-trinh-cho-hiep-hoi-nha-thau",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-phan-mem-plaxis-3d-v20-ce-hoan-toan-moi.html",
+    "destination": "/tin-tuc/gioi-thieu-phan-mem-plaxis-3d-v20-ce-hoan-toan-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/to-chuc-thanh-cong-hoi-thao.html",
+    "destination": "/tin-tuc/to-chuc-thanh-cong-hoi-thao",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-ung-dung-phan-mem-adapt-trong-toi-uu-thiet-ke-san-be-tong-du-ung-luc.html",
+    "destination": "/tin-tuc/hoi-thao-ung-dung-phan-mem-adapt-trong-toi-uu-thiet-ke-san-be-tong-du-ung-luc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-phan-mem-enjicad-giai-phap-cad-thay-the-gia-re.html",
+    "destination": "/tin-tuc/gioi-thieu-phan-mem-enjicad-giai-phap-cad-thay-the-gia-re",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/workshop-ung-dung-giai-phap-cib-trong-thiet-ke-ket-cau-thep.html",
+    "destination": "/tin-tuc/workshop-ung-dung-giai-phap-cib-trong-thiet-ke-ket-cau-thep",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ra-mat-adaptbuilder-2018.html",
+    "destination": "/tin-tuc/ra-mat-adaptbuilder-2018",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-chuyen-giao-phan-mem-adapt-ho-cong-ty-tnhh-freyssinet-viet-nam.html",
+    "destination": "/tin-tuc/cic-chuyen-giao-phan-mem-adapt-ho-cong-ty-tnhh-freyssinet-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cung-cap-phan-mem-etabs-safe-cho-cong-ty-tnhh-tu-van-pt-viet-nam.html",
+    "destination": "/tin-tuc/cung-cap-phan-mem-etabs-safe-cho-cong-ty-tnhh-tu-van-pt-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tham-wong-viet-nam-tin-tuong-lua-chon-cic-cung-cap-cac-phan-mem-etabs-safe-plaxis-ban-quyen.html",
+    "destination": "/tin-tuc/tham-wong-viet-nam-tin-tuong-lua-chon-cic-cung-cap-cac-phan-mem-etabs-safe-plaxis-ban-quyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v21-csibridge-v21.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v21-csibridge-v21",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-csi-ra-mat-phan-mem-csixcad.html",
+    "destination": "/tin-tuc/hang-csi-ra-mat-phan-mem-csixcad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-tinh-toan-lien-ket-thep-steel-connection-nao-tot-nhat.html",
+    "destination": "/tin-tuc/phan-mem-tinh-toan-lien-ket-thep-steel-connection-nao-tot-nhat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-sap2000-v2520-csibridge-v2520-va-link-download.html",
+    "destination": "/tin-tuc/tinh-nang-moi-sap2000-v2520-csibridge-v2520-va-link-download",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/sach-va-bai-tap-thuc-hanh-phan-mem-sacs-offshore-structure-jacket-type-structure-modeling-deck-geometry.html",
+    "destination": "/tin-tuc/sach-va-bai-tap-thuc-hanh-phan-mem-sacs-offshore-structure-jacket-type-structure-modeling-deck-geometry",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-idea-statica-240.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-idea-statica-240",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/sap2000-v24.html",
+    "destination": "/tin-tuc/sap2000-v24",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-csibridge-v2400.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-csibridge-v2400",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-adapt-builder-2019-voi-nhieu-cai-tien-moi.html",
+    "destination": "/tin-tuc/phat-hanh-adapt-builder-2019-voi-nhieu-cai-tien-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-phan-mem-enjicad-2020.html",
+    "destination": "/tin-tuc/tinh-nang-moi-phan-mem-enjicad-2020",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-online-voi-chuyen-de-thiet-ke-trang-trai-dien-mat-troi-noi-voi-moses.html",
+    "destination": "/tin-tuc/hoi-thao-online-voi-chuyen-de-thiet-ke-trang-trai-dien-mat-troi-noi-voi-moses",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/videos-tinh-nang-chinh-cua-csixcad.html",
+    "destination": "/tin-tuc/videos-tinh-nang-chinh-cua-csixcad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dich-benh-covid19-hang-csi-cung-cap-ban-quyen-sap2000-etabs-safe-lam-viec-tai-nha-cho-cac-khach-hang.html",
+    "destination": "/tin-tuc/dich-benh-covid19-hang-csi-cung-cap-ban-quyen-sap2000-etabs-safe-lam-viec-tai-nha-cho-cac-khach-hang",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-online-ki-thuat-so-tuong-lai-cung-cubicost.html",
+    "destination": "/tin-tuc/hoi-thao-online-ki-thuat-so-tuong-lai-cung-cubicost",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cung-cap-phan-mem-sap2000-v22-csixrevit-cho-portcoast.html",
+    "destination": "/tin-tuc/cung-cap-phan-mem-sap2000-v22-csixrevit-cho-portcoast",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cung-cap-phan-mem-sap2000-ultimate-v22-cho-wacosejsc.html",
+    "destination": "/tin-tuc/cung-cap-phan-mem-sap2000-ultimate-v22-cho-wacosejsc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cung-cap-phan-mem-adapt-floor-pro-cho-freyssinet-viet-nam.html",
+    "destination": "/tin-tuc/cung-cap-phan-mem-adapt-floor-pro-cho-freyssinet-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-plaxis-trong-cac-du-an-ham-giao-thong-ham-mo-khai-khoang.html",
+    "destination": "/tin-tuc/ung-dung-plaxis-trong-cac-du-an-ham-giao-thong-ham-mo-khai-khoang",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-khuyen-mai-giam-gia-10-tat-ca-cac-phan-mem-plaxis.html",
+    "destination": "/tin-tuc/chuong-trinh-khuyen-mai-giam-gia-10-tat-ca-cac-phan-mem-plaxis",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-phan-mem-risa-tech-incmua-lai-adapt-corporation.html",
+    "destination": "/tin-tuc/hang-phan-mem-risa-tech-incmua-lai-adapt-corporation",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-idea-statica-steel-20-voi-nhieu-cai-tien-moi.html",
+    "destination": "/tin-tuc/phat-hanh-idea-statica-steel-20-voi-nhieu-cai-tien-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-tich-pushover-trong-sap2000.html",
+    "destination": "/tin-tuc/phan-tich-pushover-trong-sap2000",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuoi-hoi-thao-quoc-te-cua-bentley-ung-dung-cong-nghe-bim-cho-ha-tang.html",
+    "destination": "/tin-tuc/chuoi-hoi-thao-quoc-te-cua-bentley-ung-dung-cong-nghe-bim-cho-ha-tang",
+    "permanent": true
+  },
+  {
+    "source": "/co-cau-to-chuc/gt-co-cau-to-chuc-cua-cic.html",
+    "destination": "/gioi-thieu/co-cau-to-chuc-cua-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/su-kien-innovation-day-tai-tp-ho-chi-minh-thuc-day-ha-tang-viet-nam-cung-bentley-systems.html",
+    "destination": "/tin-tuc/su-kien-innovation-day-tai-tp-ho-chi-minh-thuc-day-ha-tang-viet-nam-cung-bentley-systems",
+    "permanent": true
+  },
+  {
+    "source": "/gioi-thieu/gt-gioi-thieu.html",
+    "destination": "/gioi-thieu/gioi-thieu",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-adaptptrc-2018.html",
+    "destination": "/tin-tuc/phat-hanh-adaptptrc-2018",
+    "permanent": true
+  },
+  {
+    "source": "/cac-thanh-tuu-dat-duoc/gt-mot-so-thanh-tuu-da-dat-duoc.html",
+    "destination": "/gioi-thieu/mot-so-thanh-tuu-da-dat-duoc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/graitec-advance-design-ung-dung-quy-trinh-bim-cho-ket-cau-be-tong.html",
+    "destination": "/tin-tuc/graitec-advance-design-ung-dung-quy-trinh-bim-cho-ket-cau-be-tong",
+    "permanent": true
+  },
+  {
+    "source": "/cac-hoat-dong-cua-cong-ty/gt-lien-hoan-van-nghe-quan-chung-co-quan-bo-xay-dung-2013.html",
+    "destination": "/gioi-thieu/lien-hoan-van-nghe-quan-chung-co-quan-bo-xay-dung-2013",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cong-cu-plaxis-viewer-mo-mo-hinh-xem-ket-qua-ma-khong-can-phai-co-phan-mem-ban-quyen.html",
+    "destination": "/tin-tuc/cong-cu-plaxis-viewer-mo-mo-hinh-xem-ket-qua-ma-khong-can-phai-co-phan-mem-ban-quyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/kham-pha-nhung-cai-tien-trong-plaxis-3d-2017.html",
+    "destination": "/tin-tuc/kham-pha-nhung-cai-tien-trong-plaxis-3d-2017",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-khuyen-mai-khi-mua-ban-quyen-phan-mem-plaxis-sap2000-etabs.html",
+    "destination": "/tin-tuc/chuong-trinh-khuyen-mai-khi-mua-ban-quyen-phan-mem-plaxis-sap2000-etabs",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-adapt-builder-2017.html",
+    "destination": "/tin-tuc/hoi-thao-adapt-builder-2017",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-goi-cap-nhat-plaxis-2d-201701.html",
+    "destination": "/tin-tuc/phat-hanh-goi-cap-nhat-plaxis-2d-201701",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/plaxis-ung-dung-cho-cong-tac-dap-dap-thi-cong-mong-va-cong-tac-dao-dat.html",
+    "destination": "/tin-tuc/plaxis-ung-dung-cho-cong-tac-dap-dap-thi-cong-mong-va-cong-tac-dao-dat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/plaxis-vip.html",
+    "destination": "/tin-tuc/plaxis-vip",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-tro-thanh-nha-phan-phoi-chinh-thuc-san-pham-gstarcad.html",
+    "destination": "/tin-tuc/cic-tro-thanh-nha-phan-phoi-chinh-thuc-san-pham-gstarcad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhap-mo-hinh-tu-etabs-sang-adapt-builder.html",
+    "destination": "/tin-tuc/nhap-mo-hinh-tu-etabs-sang-adapt-builder",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/to-chuc-thanh-cong-hoi-thao-phan-mem-adapt-tai-ha-noi-tp-ho-chi-minh.html",
+    "destination": "/tin-tuc/to-chuc-thanh-cong-hoi-thao-phan-mem-adapt-tai-ha-noi-tp-ho-chi-minh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-khuyen-mai-giam-gia-13-phi-ban-quyen-phan-mem-plaxis-phien-ban-thuong-mai.html",
+    "destination": "/tin-tuc/chuong-trinh-khuyen-mai-giam-gia-13-phi-ban-quyen-phan-mem-plaxis-phien-ban-thuong-mai",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-csi-phat-hanh-phien-ban-sap2000-version-20.html",
+    "destination": "/tin-tuc/hang-csi-phat-hanh-phien-ban-sap2000-version-20",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-ban-quyen-duoc-phan-phoi-boi-cic.html",
+    "destination": "/tin-tuc/phan-mem-ban-quyen-duoc-phan-phoi-boi-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-dao-tao-quoc-te-ung-dung-plaxis-trong-dia-ky-thuat.html",
+    "destination": "/tin-tuc/chuong-trinh-dao-tao-quoc-te-ung-dung-plaxis-trong-dia-ky-thuat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v2700-voi-tcvn-55742018-cho-thiet-ke-khung-be-tong.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v2700-voi-tcvn-55742018-cho-thiet-ke-khung-be-tong",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/bimcollab-zoom-giai-phap-kiem-tra-va-tham-dinh-mo-hinh-bim-chuyen-sau-cho-co-quan-quan-ly-va-chu-dau-tu.html",
+    "destination": "/tin-tuc/bimcollab-zoom-giai-phap-kiem-tra-va-tham-dinh-mo-hinh-bim-chuyen-sau-cho-co-quan-quan-ly-va-chu-dau-tu",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ifc-format-va-idea-statica.html",
+    "destination": "/tin-tuc/ifc-format-va-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-plaxis-20241.html",
+    "destination": "/tin-tuc/phat-hanh-plaxis-20241",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/sach-va-bai-tap-thuc-hanh-phan-mem-sacs-offshore-structure.html",
+    "destination": "/tin-tuc/sach-va-bai-tap-thuc-hanh-phan-mem-sacs-offshore-structure",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-tich-2d-cho-viec-dao-ham-trong-da-so-sanh-flac2d-and-plaxis-2d.html",
+    "destination": "/tin-tuc/phan-tich-2d-cho-viec-dao-ham-trong-da-so-sanh-flac2d-and-plaxis-2d",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-plaxis-2d-2020-connection-edition.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-plaxis-2d-2020-connection-edition",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-tinh-nang-moi-trong-etabs-v19.html",
+    "destination": "/tin-tuc/nhung-tinh-nang-moi-trong-etabs-v19",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-va-bentley-trao-doi-hop-tac-cung-cong-ty-cp-nuoc-va-moi-truong-viet-nam-viwase.html",
+    "destination": "/tin-tuc/cic-va-bentley-trao-doi-hop-tac-cung-cong-ty-cp-nuoc-va-moi-truong-viet-nam-viwase",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-chuyen-de-ve-giai-phap-dia-ky-thuat-ung-dung-phan-mem-bentley-plaxis.html",
+    "destination": "/tin-tuc/hoi-thao-chuyen-de-ve-giai-phap-dia-ky-thuat-ung-dung-phan-mem-bentley-plaxis",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-plaxis-bentley-tham-du-geotech-hanoi-2019.html",
+    "destination": "/tin-tuc/cic-plaxis-bentley-tham-du-geotech-hanoi-2019",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/kham-pha-nhung-net-moi-trong-plaxis-2d-2018.html",
+    "destination": "/tin-tuc/kham-pha-nhung-net-moi-trong-plaxis-2d-2018",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-etabs-v17.html",
+    "destination": "/tin-tuc/phat-hanh-etabs-v17",
+    "permanent": true
+  },
+  {
+    "source": "/cac-hoat-dong-cua-cong-ty/gt-le-ky-niem-27-nam-ngay-thanh-lap-cong-ty-cic.html",
+    "destination": "/gioi-thieu/le-ky-niem-27-nam-ngay-thanh-lap-cong-ty-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-etabs-v18.html",
+    "destination": "/tin-tuc/phat-hanh-etabs-v18",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/plaxis-ra-mat-phien-ban-moi-plaxis-3d-2012.html",
+    "destination": "/tin-tuc/plaxis-ra-mat-phien-ban-moi-plaxis-3d-2012",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/huong-dan-link-giua-sap2000-va-idea-statica-steel-connection-de-tinh-toan-lien-ket-trong-ket-cau-thep.html",
+    "destination": "/tin-tuc/huong-dan-link-giua-sap2000-va-idea-statica-steel-connection-de-tinh-toan-lien-ket-trong-ket-cau-thep",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-sap2000-v20.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-sap2000-v20",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-phan-mem-csiplant-tinh-toan-thiet-ke-duong-ong-ap-luc.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-phan-mem-csiplant-tinh-toan-thiet-ke-duong-ong-ap-luc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/systra-ung-dung-giai-phap-cong-nghe-itwin-services-cua-bentley-trong-du-an-duong-sat-lon-nhat-the-gioi-hs2.html",
+    "destination": "/tin-tuc/systra-ung-dung-giai-phap-cong-nghe-itwin-services-cua-bentley-trong-du-an-duong-sat-lon-nhat-the-gioi-hs2",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dung-dung-thuat-ngu-mo-hinh-bim.html",
+    "destination": "/tin-tuc/dung-dung-thuat-ngu-mo-hinh-bim",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-hieu-lam-ve-bim-phan-2.html",
+    "destination": "/tin-tuc/nhung-hieu-lam-ve-bim-phan-2",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-hieu-lam-ve-bim-phan-1.html",
+    "destination": "/tin-tuc/nhung-hieu-lam-ve-bim-phan-1",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-hieu-lam-ve-bim-phan-3.html",
+    "destination": "/tin-tuc/nhung-hieu-lam-ve-bim-phan-3",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dung-revit-cho-noi-that.html",
+    "destination": "/tin-tuc/dung-revit-cho-noi-that",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cung-cap-phan-mem-etabs-cho-cong-ty-kien-truc-lap-phuong-cubic.html",
+    "destination": "/tin-tuc/cung-cap-phan-mem-etabs-cho-cong-ty-kien-truc-lap-phuong-cubic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-bentley-mo-hinh-hinh-hoc-ham-natm-su-dung-tunnel-designer.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-bentley-mo-hinh-hinh-hoc-ham-natm-su-dung-tunnel-designer",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ramp-doc-trong-revit.html",
+    "destination": "/tin-tuc/ramp-doc-trong-revit",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-csicol-v10.html",
+    "destination": "/tin-tuc/phat-hanh-csicol-v10",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/meo-thu-thuat-dung-mo-hinh-trong-phan-mem-adaptbuilder.html",
+    "destination": "/tin-tuc/meo-thu-thuat-dung-mo-hinh-trong-phan-mem-adaptbuilder",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v2330-bo-sung-tieu-chuan-thiet-ke-khung-nhom-eurocode-9.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v2330-bo-sung-tieu-chuan-thiet-ke-khung-nhom-eurocode-9",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-safe-v20.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-safe-v20",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-cubicost--giai-phap-bim-5d-ung-dung-bim-cho-du-toan-va-chi-phi.html",
+    "destination": "/tin-tuc/phan-mem-cubicost--giai-phap-bim-5d-ung-dung-bim-cho-du-toan-va-chi-phi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/mot-so-cach-de-tinh-dien-tich-cac-doi-tuong-trong-enjicad.html",
+    "destination": "/tin-tuc/mot-so-cach-de-tinh-dien-tich-cac-doi-tuong-trong-enjicad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-series-phan-tich-da-voi-phan-mem-plaxis.html",
+    "destination": "/tin-tuc/webinar-series-phan-tich-da-voi-phan-mem-plaxis",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhap-lien-ket-thep-tu-phan-mem-etabs-sang-phan-mem-idea-statica.html",
+    "destination": "/tin-tuc/nhap-lien-ket-thep-tu-phan-mem-etabs-sang-phan-mem-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/huong-dan-mo-file-etabs-cu-tren-phan-mem-etabs-moi-va-mo-file-etabs-moi-tren-phan-mem-etabs-cu.html",
+    "destination": "/tin-tuc/huong-dan-mo-file-etabs-cu-tren-phan-mem-etabs-moi-va-mo-file-etabs-moi-tren-phan-mem-etabs-cu",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-idea-statica-v220.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-idea-statica-v220",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/khoa-dao-tao-adaptbuilder-ngay-22-25-thang-3-truc-tuyen.html",
+    "destination": "/tin-tuc/khoa-dao-tao-adaptbuilder-ngay-22-25-thang-3-truc-tuyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-chuyen-doi-so-trong-cac-doanh-nghiep-nganh-than-giai-phap-leapfrog-cua-hang-phan-mem-seequent.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-chuyen-doi-so-trong-cac-doanh-nghiep-nganh-than-giai-phap-leapfrog-cua-hang-phan-mem-seequent",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/huong-dan-convert-sap2000-sang-etabs-hoac-tu-etabs-sang-sap2000.html",
+    "destination": "/tin-tuc/huong-dan-convert-sap2000-sang-etabs-hoac-tu-etabs-sang-sap2000",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-ideastatica-trong-du-an-dien-hinh-tai-thiet-toa-nha-lich-su-o-budapest-hungary.html",
+    "destination": "/tin-tuc/ung-dung-ideastatica-trong-du-an-dien-hinh-tai-thiet-toa-nha-lich-su-o-budapest-hungary",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-phan-mem-geostudio-20214.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-phan-mem-geostudio-20214",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ban-cap-nhat-etabs-2010-safe-2020-va-csidetail-1821.html",
+    "destination": "/tin-tuc/ban-cap-nhat-etabs-2010-safe-2020-va-csidetail-1821",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/prokon-50-co-gi-moi.html",
+    "destination": "/tin-tuc/prokon-50-co-gi-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-gioi-thieu-phan-mem-prokon-50.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-gioi-thieu-phan-mem-prokon-50",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/khoa-dao-tao-online-ung-dung-phan-mem-adaptbuilder-ngay-10-13-thang-5-2022.html",
+    "destination": "/tin-tuc/khoa-dao-tao-online-ung-dung-phan-mem-adaptbuilder-ngay-10-13-thang-5-2022",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-csiplant-7.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-csiplant-7",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-cach-chuan-hoa-va-tu-dong-kiem-soat-chat-luong-mo-hinh-etabs-bang-phan-mem-visicon.html",
+    "destination": "/tin-tuc/webinar-cach-chuan-hoa-va-tu-dong-kiem-soat-chat-luong-mo-hinh-etabs-bang-phan-mem-visicon",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/loat-hoi-thao-truc-tuyen-giai-phap-cho-co-so-ha-tang-nha-may-phat-dien.html",
+    "destination": "/tin-tuc/loat-hoi-thao-truc-tuyen-giai-phap-cho-co-so-ha-tang-nha-may-phat-dien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/meo-trong-su-dung-sap2000-cong-cu-copypaste-assigns.html",
+    "destination": "/tin-tuc/meo-trong-su-dung-sap2000-cong-cu-copypaste-assigns",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/openwindpower-giai-phap-ky-thuat-tien-tien-cho-offshore-wind.html",
+    "destination": "/tin-tuc/openwindpower-giai-phap-ky-thuat-tien-tien-cho-offshore-wind",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cau-chuyen-thanh-cong-du-an-trang-trai-dien-gio-macheng-caijiazhai.html",
+    "destination": "/tin-tuc/cau-chuyen-thanh-cong-du-an-trang-trai-dien-gio-macheng-caijiazhai",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cach-mo-hinh-coc-trong-phan-mem-plaxis.html",
+    "destination": "/tin-tuc/cach-mo-hinh-coc-trong-phan-mem-plaxis",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-csixrevit.html",
+    "destination": "/tin-tuc/tinh-nang-moi-csixrevit",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-version-moi-phan-mem-idea-statica-211.html",
+    "destination": "/tin-tuc/phat-hanh-version-moi-phan-mem-idea-statica-211",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-cua-phan-mem-csi-plant-v7.html",
+    "destination": "/tin-tuc/tinh-nang-moi-cua-phan-mem-csi-plant-v7",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-cua-phan-mem-adaptbuilder-version-210.html",
+    "destination": "/tin-tuc/tinh-nang-moi-cua-phan-mem-adaptbuilder-version-210",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/co-gi-moi-trong-geostudio-2021.html",
+    "destination": "/tin-tuc/co-gi-moi-trong-geostudio-2021",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cach-khac-phuc-loi-analysis-incomplete-tren-phan-mem-etabs-ban-quyen.html",
+    "destination": "/tin-tuc/cach-khac-phuc-loi-analysis-incomplete-tren-phan-mem-etabs-ban-quyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tong-hop-tinh-nang-moi-trong-phan-mem-sap2000-moi-nhat.html",
+    "destination": "/tin-tuc/tong-hop-tinh-nang-moi-trong-phan-mem-sap2000-moi-nhat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/mo-phong-va-tinh-toan-mong-bang-phan-mem-sap2000.html",
+    "destination": "/tin-tuc/mo-phong-va-tinh-toan-mong-bang-phan-mem-sap2000",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v23-va-csibridge-v23.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v23-va-csibridge-v23",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-thay-doi-trong-plaxis-connect-edition-v21.html",
+    "destination": "/tin-tuc/nhung-thay-doi-trong-plaxis-connect-edition-v21",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-tro-thanh-nha-phan-phoi-duy-nhat-san-pham-phan-mem-allplan-tai-viet-nam.html",
+    "destination": "/tin-tuc/cic-tro-thanh-nha-phan-phoi-duy-nhat-san-pham-phan-mem-allplan-tai-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-ung-dung-bim-allplan-cho-ket-cau-giai-phap-moi-mang-lai-hieu-qua-cao.html",
+    "destination": "/tin-tuc/hoi-thao-ung-dung-bim-allplan-cho-ket-cau-giai-phap-moi-mang-lai-hieu-qua-cao",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/videos-cach-su-dung-mot-so-tinh-trong-phan-mem-sap2000.html",
+    "destination": "/tin-tuc/videos-cach-su-dung-mot-so-tinh-trong-phan-mem-sap2000",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/giai-phap-phan-mem-thiet-ke-duong-sat-cua-hang-bentley-openrail-opentunel.html",
+    "destination": "/tin-tuc/giai-phap-phan-mem-thiet-ke-duong-sat-cua-hang-bentley-openrail-opentunel",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-idea-statica-thiet-ke-cac-diem-neo-giua-thep-va-be-tong.html",
+    "destination": "/tin-tuc/webinar-idea-statica-thiet-ke-cac-diem-neo-giua-thep-va-be-tong",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/to-chuc-thanh-cong-hoi-thao-ung-dung-bim-allplan-trong-xay-dung-giai-phap-moi-mang-lai-hieu-qua-cao.html",
+    "destination": "/tin-tuc/to-chuc-thanh-cong-hoi-thao-ung-dung-bim-allplan-trong-xay-dung-giai-phap-moi-mang-lai-hieu-qua-cao",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-version-moi-csixrevit-csixcad-csidetails-csicol.html",
+    "destination": "/tin-tuc/phat-hanh-version-moi-csixrevit-csixcad-csidetails-csicol",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v2320-va-csibridge-2320.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v2320-va-csibridge-2320",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cad-import-voi-tunnel-designer-trong-phan-mem-plaxis-3d.html",
+    "destination": "/tin-tuc/cad-import-voi-tunnel-designer-trong-phan-mem-plaxis-3d",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-thiet-ke-du-an-cau-nhanh-hon-voi-phan-mem-openbridge-designer.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-thiet-ke-du-an-cau-nhanh-hon-voi-phan-mem-openbridge-designer",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-ket-hop-sacs-plaxis-cho-thiet-ke-suction-bucket-foundations.html",
+    "destination": "/tin-tuc/webinar-ket-hop-sacs-plaxis-cho-thiet-ke-suction-bucket-foundations",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cai-tien-tinh-nang-trong-phan-mem-adaptbuilder-v2001-moi-phat-hanh.html",
+    "destination": "/tin-tuc/cai-tien-tinh-nang-trong-phan-mem-adaptbuilder-v2001-moi-phat-hanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phuong-phap-va-quy-dinh-kiem-tra-kha-nang-chong-chay-ung-dung-voi-ideastatica-concrete.html",
+    "destination": "/tin-tuc/phuong-phap-va-quy-dinh-kiem-tra-kha-nang-chong-chay-ung-dung-voi-ideastatica-concrete",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-ngay-25-thang-8-2021-idea-statica-connection-link-voi-cac-phan-mem-bim.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-ngay-25-thang-8-2021-idea-statica-connection-link-voi-cac-phan-mem-bim",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-ngay-22-thang-8-nam-2021-su-dung-idea-statica-connection-thiet-ke-lien-ket-thep-phuc-tap.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-ngay-22-thang-8-nam-2021-su-dung-idea-statica-connection-thiet-ke-lien-ket-thep-phuc-tap",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ra-mat-phan-mem-bim-5d-cubicost-tasc-phien-ban-tieng-viet.html",
+    "destination": "/tin-tuc/ra-mat-phan-mem-bim-5d-cubicost-tasc-phien-ban-tieng-viet",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-perform3d-v8.html",
+    "destination": "/tin-tuc/phat-hanh-perform3d-v8",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-adaptptrc-version-200.html",
+    "destination": "/tin-tuc/phat-hanh-adaptptrc-version-200",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-adaptbuilder-2020.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-adaptbuilder-2020",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-openwindpower--giai-phap-thiet-ke-du-an-dien-gio-noi-ngoai-khoi-floating-offshore-wind-turbines.html",
+    "destination": "/tin-tuc/webinar-openwindpower--giai-phap-thiet-ke-du-an-dien-gio-noi-ngoai-khoi-floating-offshore-wind-turbines",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/sap2000-v2330-va-v2331-bo-sung-tieu-chuan-thiet-ke-nhom-theo-eurocode-9.html",
+    "destination": "/tin-tuc/sap2000-v2330-va-v2331-bo-sung-tieu-chuan-thiet-ke-nhom-theo-eurocode-9",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/allplan-bridge-2022-su-phat-trien-trong-mo-hinh-hoa-cho-cac-cau-dam-duc-san.html",
+    "destination": "/tin-tuc/allplan-bridge-2022-su-phat-trien-trong-mo-hinh-hoa-cho-cac-cau-dam-duc-san",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-gioi-thieu-tinh-nang-moi-phan-mem-adaptbuilder-v21.html",
+    "destination": "/tin-tuc/webinar-gioi-thieu-tinh-nang-moi-phan-mem-adaptbuilder-v21",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-etabs-v20.html",
+    "destination": "/tin-tuc/phan-mem-etabs-v20",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-plaxis-connect-edition-v2200.html",
+    "destination": "/tin-tuc/tinh-nang-plaxis-connect-edition-v2200",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/plaxis-tu-y-tuong-den-qua-trinh-xay-dung.html",
+    "destination": "/tin-tuc/plaxis-tu-y-tuong-den-qua-trinh-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tong-quan-kha-nang-phan-tich-cua-phan-mem-sacs.html",
+    "destination": "/tin-tuc/tong-quan-kha-nang-phan-tich-cua-phan-mem-sacs",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-plaxis-cho-cong-tac-dao-ham-trong-da-khoi.html",
+    "destination": "/tin-tuc/ung-dung-plaxis-cho-cong-tac-dao-ham-trong-da-khoi",
+    "permanent": true
+  },
+  {
+    "source": "/cac-hoat-dong-cua-cong-ty/gt-tap-the-cic-tich-cuc-tham-gia-hoi-thao-vc-group-run-2022.html",
+    "destination": "/gioi-thieu/tap-the-cic-tich-cuc-tham-gia-hoi-thao-vc-group-run-2022",
+    "permanent": true
+  },
+  {
+    "source": "/cac-hoat-dong-cua-cong-ty/gt-le-ky-niem-30-nam-ngay-thanh-lap-cong-ty-cp-cong-nghe-va-tu-van-cic.html",
+    "destination": "/gioi-thieu/le-ky-niem-30-nam-ngay-thanh-lap-cong-ty-cp-cong-nghe-va-tu-van-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/huong-dan-tinh-nang-visual-lisp-editor-trong-phan-mem-cad-enjicad.html",
+    "destination": "/tin-tuc/huong-dan-tinh-nang-visual-lisp-editor-trong-phan-mem-cad-enjicad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-geo5-2022.html",
+    "destination": "/tin-tuc/phan-mem-geo5-2022",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-csixcad-v1920.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-csixcad-v1920",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-etabs-v2020-va-safe-v2030.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-etabs-v2020-va-safe-v2030",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-trao-tang-ban-quyen-phan-mem-enjicad-cho-truong-dai-hoc-cong-nghiep-det-may-ha-noi.html",
+    "destination": "/tin-tuc/cic-trao-tang-ban-quyen-phan-mem-enjicad-cho-truong-dai-hoc-cong-nghiep-det-may-ha-noi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-va-cong-ty-tnhh-kinden-viet-nam-ky-hop-dong-cung-cap-phan-mem-enjicad-giai-phap-cad-ban-quyen-vinh-vien.html",
+    "destination": "/tin-tuc/cic-va-cong-ty-tnhh-kinden-viet-nam-ky-hop-dong-cung-cap-phan-mem-enjicad-giai-phap-cad-ban-quyen-vinh-vien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-trao-tang-ban-quyen-phan-mem-enjicad-cho-truong-dai-hoc-cong-nghiep-viet-tri.html",
+    "destination": "/tin-tuc/cic-trao-tang-ban-quyen-phan-mem-enjicad-cho-truong-dai-hoc-cong-nghiep-viet-tri",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-tham-gia-thuyet-trinh-tai-hoi-thao-bim-trong-hoat-dong-xay-dung-giai-doan-2022-2025.html",
+    "destination": "/tin-tuc/cic-tham-gia-thuyet-trinh-tai-hoi-thao-bim-trong-hoat-dong-xay-dung-giai-doan-2022-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-pix4dmatic-131-hoan-toan-moi-hieu-chinh-hinh-anh-nhanh-hon-cai-tien-luoi.html",
+    "destination": "/tin-tuc/phan-mem-pix4dmatic-131-hoan-toan-moi-hieu-chinh-hinh-anh-nhanh-hon-cai-tien-luoi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/pix4dsurvey-130-them-nhieu-cong-cu-ung-dung-cho-duong-va-ban-do-va-bo-sung-them-ngon-ngu.html",
+    "destination": "/tin-tuc/pix4dsurvey-130-them-nhieu-cong-cu-ung-dung-cho-duong-va-ban-do-va-bo-sung-them-ngon-ngu",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-phan-mem-ket-cau-prokon-ngay-11-thang-8-nam-2022.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-phan-mem-ket-cau-prokon-ngay-11-thang-8-nam-2022",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-case-study-thiet-ke-chan-cua-be-chua-hinh-cau-bang-thep-du-an-tai-canada.html",
+    "destination": "/tin-tuc/idea-statica-case-study-thiet-ke-chan-cua-be-chua-hinh-cau-bang-thep-du-an-tai-canada",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/3-goi-y-giup-tang-chat-luong-duong-net-cua-ban-ve-cad-cho-trai-nghiem-su-dung-tot-nhat.html",
+    "destination": "/tin-tuc/3-goi-y-giup-tang-chat-luong-duong-net-cua-ban-ve-cad-cho-trai-nghiem-su-dung-tot-nhat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-etabs-v2030.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-etabs-v2030",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hutech-ky-ket-hop-tac-voi-tong-hoi-xay-dung-viet-nam-ve-dao-tao.html",
+    "destination": "/tin-tuc/hutech-ky-ket-hop-tac-voi-tong-hoi-xay-dung-viet-nam-ve-dao-tao",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ecopark-ban-hoa-tau-giua-ky-thuat-xay-dung-va-cong-nghe-tien-phong.html",
+    "destination": "/tin-tuc/ecopark-ban-hoa-tau-giua-ky-thuat-xay-dung-va-cong-nghe-tien-phong",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hang-bentley-ngung-ho-tro-doi-voi-phien-ban-plaxis-cu-bao-gom-plaxis-2d-2019-plaxis-3d-2018-va-cac-phien-ban-cu-hon.html",
+    "destination": "/tin-tuc/hang-bentley-ngung-ho-tro-doi-voi-phien-ban-plaxis-cu-bao-gom-plaxis-2d-2019-plaxis-3d-2018-va-cac-phien-ban-cu-hon",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-csiplant-v720.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-csiplant-v720",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dai-dien-hang-phan-mem-allplan-va-cic-gap-go-lam-viec-cung-voi-truong-cd-xay-dung-tphcm.html",
+    "destination": "/tin-tuc/dai-dien-hang-phan-mem-allplan-va-cic-gap-go-lam-viec-cung-voi-truong-cd-xay-dung-tphcm",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/co-gi-moi-trong-idea-statica-221.html",
+    "destination": "/tin-tuc/co-gi-moi-trong-idea-statica-221",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-trong-csixrevit-2023-moi-phat-hanh.html",
+    "destination": "/tin-tuc/tinh-nang-trong-csixrevit-2023-moi-phat-hanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-sap2000-v2410-va-csibridge-v2410.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-sap2000-v2410-va-csibridge-v2410",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chay-ban-toan-phan-tich-theo-phuong-phap-can-bang-gioi-han-tu-plaxis-2d.html",
+    "destination": "/tin-tuc/chay-ban-toan-phan-tich-theo-phuong-phap-can-bang-gioi-han-tu-plaxis-2d",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-sap2000-v2420-va-csibridge-v2420.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-sap2000-v2420-va-csibridge-v2420",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-va-gsi-phoi-hop-to-chuc-hoi-thao-goc-nhin-moi-ve-cong-nghe-va-ky-thuat-trong-giai-doan-moi-cho-nganh-xay-dung.html",
+    "destination": "/tin-tuc/cic-va-gsi-phoi-hop-to-chuc-hoi-thao-goc-nhin-moi-ve-cong-nghe-va-ky-thuat-trong-giai-doan-moi-cho-nganh-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cong-ty-co-phan-co-khi-xay-dung-thuong-mai-dai-dung-tham-gia-lam-san-van-dong-phuc-vu-world-cup-2022.html",
+    "destination": "/tin-tuc/cong-ty-co-phan-co-khi-xay-dung-thuong-mai-dai-dung-tham-gia-lam-san-van-dong-phuc-vu-world-cup-2022",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-khuyen-mai-plaxis-openbridge-openroads-openrails-opensite-openflows-save-on-your-virtuosity-software-now.html",
+    "destination": "/tin-tuc/chuong-trinh-khuyen-mai-plaxis-openbridge-openroads-openrails-opensite-openflows-save-on-your-virtuosity-software-now",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/enjicad-2023-phat-hanh-version-moi.html",
+    "destination": "/tin-tuc/enjicad-2023-phat-hanh-version-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cong-dung-cua-lenh-regen-trong-cad.html",
+    "destination": "/tin-tuc/cong-dung-cua-lenh-regen-trong-cad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-adaptbuilder-version-22-chinh-thuc-phat-hanh.html",
+    "destination": "/tin-tuc/phan-mem-adaptbuilder-version-22-chinh-thuc-phat-hanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/giam-chi-phi-han-bang-cach-tang-cuong-che-tao-voi-idea-statica-221.html",
+    "destination": "/tin-tuc/giam-chi-phi-han-bang-cach-tang-cuong-che-tao-voi-idea-statica-221",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-goc-nhin-moi-ve-cong-nghe-va-ky-thuat-trong-giai-doan-moi-cho-nganh-xay-dung.html",
+    "destination": "/tin-tuc/hoi-thao-goc-nhin-moi-ve-cong-nghe-va-ky-thuat-trong-giai-doan-moi-cho-nganh-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/van-de-voi-tinh-tai-va-giai-phap-cua-idea-statica-detail.html",
+    "destination": "/tin-tuc/van-de-voi-tinh-tai-va-giai-phap-cua-idea-statica-detail",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/csiloadoptimizer-cong-cu-toi-uu-hoa-tai-trong-trong-sap2000-csibridge.html",
+    "destination": "/tin-tuc/csiloadoptimizer-cong-cu-toi-uu-hoa-tai-trong-trong-sap2000-csibridge",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/huong-dan-cac-phuong-phap-danh-so-thu-tu-tu-dong-trong-enjicad-nhanh-chong-va-tien-loi.html",
+    "destination": "/tin-tuc/huong-dan-cac-phuong-phap-danh-so-thu-tu-tu-dong-trong-enjicad-nhanh-chong-va-tien-loi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-tich-tac-dong-tai-trong-dong-dat-trong-va-do-ben-cua-ket-cau-voi-idea-statica-221.html",
+    "destination": "/tin-tuc/phan-tich-tac-dong-tai-trong-dong-dat-trong-va-do-ben-cua-ket-cau-voi-idea-statica-221",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-sap2000-v25.html",
+    "destination": "/tin-tuc/phan-mem-sap2000-v25",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-tinh-nang-moi-trong-phan-mem-csibridge-v25.html",
+    "destination": "/tin-tuc/gioi-thieu-tinh-nang-moi-trong-phan-mem-csibridge-v25",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-chinh-thuc-tro-thanh-nha-phan-phoi-uy-quyen-cua-cype-software.html",
+    "destination": "/tin-tuc/cic-chinh-thuc-tro-thanh-nha-phan-phoi-uy-quyen-cua-cype-software",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen--cype-giai-phap-bim-toan-dien-cho-xay-dung.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen--cype-giai-phap-bim-toan-dien-cho-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/aisc-358-prequalified-moment-connection-checks-are-here.html",
+    "destination": "/tin-tuc/aisc-358-prequalified-moment-connection-checks-are-here",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-bentley-phoi-hop-to-chuc-hoi-thao-ung-dung-phan-mem-plaxis-trong-tinh-toan-thi-cong-phan-ngam.html",
+    "destination": "/tin-tuc/cic-bentley-phoi-hop-to-chuc-hoi-thao-ung-dung-phan-mem-plaxis-trong-tinh-toan-thi-cong-phan-ngam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-va-hang-hexagon-to-chuc-su-kien-chuyen-doi-so-cho-nganh-cong-nghiep-va-ky-thuat-2023.html",
+    "destination": "/tin-tuc/cic-va-hang-hexagon-to-chuc-su-kien-chuyen-doi-so-cho-nganh-cong-nghiep-va-ky-thuat-2023",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-etabs-v2110-safe-v2110-va-link-download-etabs-v21-safe-v21-moi-nhat.html",
+    "destination": "/tin-tuc/tinh-nang-moi-etabs-v2110-safe-v2110-va-link-download-etabs-v21-safe-v21-moi-nhat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-steel-and-concrete-goi-san-pham-ly-tuong-cho-ket-cau.html",
+    "destination": "/tin-tuc/idea-statica-steel-and-concrete-goi-san-pham-ly-tuong-cho-ket-cau",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-bim-allplan-dung-bo-lo-su-kien-dac-biet-cua-thang-9-danh-cho-nganh-kien-truc-ky-thuat-va-xay-dung.html",
+    "destination": "/tin-tuc/hoi-thao-bim-allplan-dung-bo-lo-su-kien-dac-biet-cua-thang-9-danh-cho-nganh-kien-truc-ky-thuat-va-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/enjicad-phan-mem-cad-ban-quyen-vinh-vien-phat-hanh-version-moi-v2024.html",
+    "destination": "/tin-tuc/enjicad-phan-mem-cad-ban-quyen-vinh-vien-phat-hanh-version-moi-v2024",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-plaxis-20232-hoan-toan-moi.html",
+    "destination": "/tin-tuc/phat-hanh-plaxis-20232-hoan-toan-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-trong-du-an-the-queens-wharf-skydeck-brisbane-australia.html",
+    "destination": "/tin-tuc/idea-statica-trong-du-an-the-queens-wharf-skydeck-brisbane-australia",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/mo-hinh-thong-tin-cau-brim-la-gi.html",
+    "destination": "/tin-tuc/mo-hinh-thong-tin-cau-brim-la-gi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-idea-statica-v231.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-idea-statica-v231",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cac-giai-phap-cua-bentley-cho-nganh-nuoc.html",
+    "destination": "/tin-tuc/cac-giai-phap-cua-bentley-cho-nganh-nuoc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-tich-on-dinh-mai-doc-voi-geostudio-va-plaxis-version-2023.html",
+    "destination": "/tin-tuc/phan-tich-on-dinh-mai-doc-voi-geostudio-va-plaxis-version-2023",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ra-mat-khoa-hoc-etabs-nang-cao-duoc-uy-quyen-va-cap-phep-chinh-hang-tai-viet-nam.html",
+    "destination": "/tin-tuc/ra-mat-khoa-hoc-etabs-nang-cao-duoc-uy-quyen-va-cap-phep-chinh-hang-tai-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-etabs-v2120-va-safe-v2120.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-etabs-v2120-va-safe-v2120",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-ung-dung-plaxis-3d-va-sacs-cho-thiet-ke-ket-cau-mong-dien-gio-ngoai-khoi-fixed-offshore-structures-on-suction-bucket-type-foundation.html",
+    "destination": "/tin-tuc/webinar-ung-dung-plaxis-3d-va-sacs-cho-thiet-ke-ket-cau-mong-dien-gio-ngoai-khoi-fixed-offshore-structures-on-suction-bucket-type-foundation",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-phan-mem-geostudio-20221.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-phan-mem-geostudio-20221",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tai-lieu-huong-dan-ket-hop-plaxis-3d-va-sacs-ung-dung-thiet-ke-ket-cau-dien-gio-va-cong-trinh-ngoai-khoi.html",
+    "destination": "/tin-tuc/tai-lieu-huong-dan-ket-hop-plaxis-3d-va-sacs-ung-dung-thiet-ke-ket-cau-dien-gio-va-cong-trinh-ngoai-khoi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-plaxis-3d-20231.html",
+    "destination": "/tin-tuc/phat-hanh-plaxis-3d-20231",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-plaxis-2d-20231.html",
+    "destination": "/tin-tuc/phat-hanh-plaxis-2d-20231",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-plaxis-monopile-designer-20231.html",
+    "destination": "/tin-tuc/phat-hanh-plaxis-monopile-designer-20231",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-cach-khac-phuc-hieu-qua-loi-font-chu-trong-phan-mem-cad.html",
+    "destination": "/tin-tuc/nhung-cach-khac-phuc-hieu-qua-loi-font-chu-trong-phan-mem-cad",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/quy-trinh-lam-viec-voi-geostudio-moi.html",
+    "destination": "/tin-tuc/quy-trinh-lam-viec-voi-geostudio-moi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/openwindpower-giai-phap-ky-thuat-tien-tien-cua-cho-dien-gio-ngoai-khoi-offshore-wind.html",
+    "destination": "/tin-tuc/openwindpower-giai-phap-ky-thuat-tien-tien-cua-cho-dien-gio-ngoai-khoi-offshore-wind",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ban-phat-hanh-moi-geo5-2023.html",
+    "destination": "/tin-tuc/ban-phat-hanh-moi-geo5-2023",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tntech-hop-tac-cic-bat-nhip-xu-the-tuong-lai-nganh-xay-dung.html",
+    "destination": "/tin-tuc/tntech-hop-tac-cic-bat-nhip-xu-the-tuong-lai-nganh-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/thu-tuong-chinh-phu-ban-hanh-quyet-dinh-ve-lo-trinh-ap-dung-mo-hinh-thong-tin-cong-trinh-bim-trong-hoat-dong-xay-dung.html",
+    "destination": "/tin-tuc/thu-tuong-chinh-phu-ban-hanh-quyet-dinh-ve-lo-trinh-ap-dung-mo-hinh-thong-tin-cong-trinh-bim-trong-hoat-dong-xay-dung",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-ve-khai-thac-bim-de-thiet-ke-nha-may-xu-ly-nuoc-thai-tot-hon.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-ve-khai-thac-bim-de-thiet-ke-nha-may-xu-ly-nuoc-thai-tot-hon",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-csiplant-v800.html",
+    "destination": "/tin-tuc/phat-hanh-csiplant-v800",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-etabs-v2100.html",
+    "destination": "/tin-tuc/phat-hanh-etabs-v2100",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-phan-mem-safe-v2100.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-phan-mem-safe-v2100",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/thu-moi-tham-du-hoi-thao-chuyen-de-so-hoa-trong-xay-dung-tu-thiet-ke-den-thi-cong-va-quan-ly-du-an.html",
+    "destination": "/tin-tuc/thu-moi-tham-du-hoi-thao-chuyen-de-so-hoa-trong-xay-dung-tu-thiet-ke-den-thi-cong-va-quan-ly-du-an",
+    "permanent": true
+  },
+  {
+    "source": "/cac-hoat-dong-cua-cong-ty/gt-cic-to-chuc-thanh-cong-dai-hoi-co-dong-2023.html",
+    "destination": "/gioi-thieu/cic-to-chuc-thanh-cong-dai-hoi-co-dong-2023",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/csixrevit-v202310.html",
+    "destination": "/tin-tuc/csixrevit-v202310",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-230.html",
+    "destination": "/tin-tuc/idea-statica-230",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-geostudio-20231.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-geostudio-20231",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/video-webinar-trao-doi-chuyen-sau-ve-mong-dien-gio-co-dinh-dua-tren-nen-tang-suction-buckets.html",
+    "destination": "/tin-tuc/video-webinar-trao-doi-chuyen-sau-ve-mong-dien-gio-co-dinh-dua-tren-nen-tang-suction-buckets",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ket-noi-autodesk-revit-voi-phan-mem-phan-tu-huu-han-advance-design-cho-quy-trinh-bim.html",
+    "destination": "/tin-tuc/ket-noi-autodesk-revit-voi-phan-mem-phan-tu-huu-han-advance-design-cho-quy-trinh-bim",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-prokon-51.html",
+    "destination": "/tin-tuc/phat-hanh-prokon-51",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nguoi-chien-thang-giai-idea-statica-excellence-awards-2023.html",
+    "destination": "/tin-tuc/nguoi-chien-thang-giai-idea-statica-excellence-awards-2023",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/intergraph-smart-3d-giai-phap-ky-thuat-so-thuc-su-duy-tri-mo-hinh-3d.html",
+    "destination": "/tin-tuc/intergraph-smart-3d-giai-phap-ky-thuat-so-thuc-su-duy-tri-mo-hinh-3d",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-khuyen-mai-giam-gia-25-doi-voi-cac-san-pham-phan-mem-idea-statica.html",
+    "destination": "/tin-tuc/chuong-trinh-khuyen-mai-giam-gia-25-doi-voi-cac-san-pham-phan-mem-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-sap2000-v2510-va-csibridge-v2510.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-phan-mem-sap2000-v2510-va-csibridge-v2510",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/csi-gioi-thieu-ve-cloud-signin-licensing-quan-ly-license-sap2000-etabs-safe-csibridge.html",
+    "destination": "/tin-tuc/csi-gioi-thieu-ve-cloud-signin-licensing-quan-ly-license-sap2000-etabs-safe-csibridge",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tai-lieu-huong-dan-su-dung-phan-mem-idea-statica.html",
+    "destination": "/tin-tuc/tai-lieu-huong-dan-su-dung-phan-mem-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cap-nhat-moi-nhat-cua-geo5-2024.html",
+    "destination": "/tin-tuc/cap-nhat-moi-nhat-cua-geo5-2024",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/geo5-va-bim-bim-cho-dia-ky-thuat.html",
+    "destination": "/tin-tuc/geo5-va-bim-bim-cho-dia-ky-thuat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ky-niem-ngay-ky-thuat-toan-cau-voi-muc-giam-gia-20-cho-tat-ca-phan-mem-bentley-uu-dai-ket-thuc-vao-ngay-24-thang-5-2024.html",
+    "destination": "/tin-tuc/ky-niem-ngay-ky-thuat-toan-cau-voi-muc-giam-gia-20-cho-tat-ca-phan-mem-bentley-uu-dai-ket-thuc-vao-ngay-24-thang-5-2024",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/sap2000-v2530-mot-ban-cap-nhat-nho-tu-hang-csi.html",
+    "destination": "/tin-tuc/sap2000-v2530-mot-ban-cap-nhat-nho-tu-hang-csi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-etabs-v2200-voi-tai-trong-gio-theo-tcvn-27372023.html",
+    "destination": "/tin-tuc/phat-hanh-etabs-v2200-voi-tai-trong-gio-theo-tcvn-27372023",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-safe-v2200.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-safe-v2200",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-csibridge-v2530-mot-ban-cap-nhat-moi-cua-csibridge-v25.html",
+    "destination": "/tin-tuc/phat-hanh-csibridge-v2530-mot-ban-cap-nhat-moi-cua-csibridge-v25",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-thay-doi-quan-trong-doi-voi-cac-tuy-chon-cap-phep-phan-mem-csi-sap2000-etabs-safe.html",
+    "destination": "/tin-tuc/nhung-thay-doi-quan-trong-doi-voi-cac-tuy-chon-cap-phep-phan-mem-csi-sap2000-etabs-safe",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-csixrevit-2025.html",
+    "destination": "/tin-tuc/phat-hanh-csixrevit-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-va-tedi-to-chuc-hoi-thao-gioi-thieu-giai-phap-bim-bentley-ap-dung-tai-du-an-duong-sat-cao-toc.html",
+    "destination": "/tin-tuc/cic-va-tedi-to-chuc-hoi-thao-gioi-thieu-giai-phap-bim-bentley-ap-dung-tai-du-an-duong-sat-cao-toc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dam-noi-va-giai-phap-cua-idea-statica.html",
+    "destination": "/tin-tuc/dam-noi-va-giai-phap-cua-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-advance-design-2025.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-advance-design-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-safe-v2210-phien-ban-cap-nhat-moi-nhat-tu-csi.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-safe-v2210-phien-ban-cap-nhat-moi-nhat-tu-csi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nang-cap-phan-mem-etabs-phien-ban-moi-nhat-v2210.html",
+    "destination": "/tin-tuc/nang-cap-phan-mem-etabs-phien-ban-moi-nhat-v2210",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/lich-su-nganh-phan-tich-phan-phoi-nuoc-sach.html",
+    "destination": "/tin-tuc/lich-su-nganh-phan-tich-phan-phoi-nuoc-sach",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-gstarcad-2025.html",
+    "destination": "/tin-tuc/phat-hanh-gstarcad-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/dea-statica-sap2000-bim-link-cho-thiet-ke-ket-lien-ket-thep.html",
+    "destination": "/tin-tuc/dea-statica-sap2000-bim-link-cho-thiet-ke-ket-lien-ket-thep",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tai-sao-lai-can-dung-etabs-khi-co-the-dung-sap2000-cho-ket-cau.html",
+    "destination": "/tin-tuc/tai-sao-lai-can-dung-etabs-khi-co-the-dung-sap2000-cho-ket-cau",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-ve-phan-mem-cadworx-professional.html",
+    "destination": "/tin-tuc/gioi-thieu-ve-phan-mem-cadworx-professional",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-ve-giai-phap-quan-ly-tai-san-cua-hang-bentley-systems.html",
+    "destination": "/tin-tuc/gioi-thieu-ve-giai-phap-quan-ly-tai-san-cua-hang-bentley-systems",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-geostudio-2024.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-geostudio-2024",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-so-1-ung-dung-giai-phap-cua-bentley-openrail-trong-thiet-ke-duong-sat-cao-toc.html",
+    "destination": "/tin-tuc/webinar-so-1-ung-dung-giai-phap-cua-bentley-openrail-trong-thiet-ke-duong-sat-cao-toc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-quy-trinh-bim-cho-ket-cau-thep-va-be-tong-voi-giai-phap-cua-idea-statica.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-quy-trinh-bim-cho-ket-cau-thep-va-be-tong-voi-giai-phap-cua-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v26.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v26",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/thong-bao-phat-hanh-csibridge-v2600.html",
+    "destination": "/tin-tuc/thong-bao-phat-hanh-csibridge-v2600",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tu-thach-thuc-den-thanh-cong-bentley-microstation-giup-hien-thuc-hoa-nha-ga-duong-sat-ngam-o-dubai.html",
+    "destination": "/tin-tuc/tu-thach-thuc-den-thanh-cong-bentley-microstation-giup-hien-thuc-hoa-nha-ga-duong-sat-ngam-o-dubai",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/trung-quoc-ap-dung-quy-trinh-lam-viec-ky-thuat-so-bentley-digital-workflows-de-hoan-thanh-du-an-duong-sat-cao-toc-voi-mot-nua-thoi-gian.html",
+    "destination": "/tin-tuc/trung-quoc-ap-dung-quy-trinh-lam-viec-ky-thuat-so-bentley-digital-workflows-de-hoan-thanh-du-an-duong-sat-cao-toc-voi-mot-nua-thoi-gian",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ban-cap-nhat-etabs-v2220-va-safe-v2220.html",
+    "destination": "/tin-tuc/ban-cap-nhat-etabs-v2220-va-safe-v2220",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-csiplant-9.html",
+    "destination": "/tin-tuc/phat-hanh-csiplant-9",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chinh-thuc-phat-hanh-idea-statica-241.html",
+    "destination": "/tin-tuc/chinh-thuc-phat-hanh-idea-statica-241",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/thu-vien-ve-plaxis-tunnelling.html",
+    "destination": "/tin-tuc/thu-vien-ve-plaxis-tunnelling",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-projectwise-trong-du-an-shanghai-water-thiet-ke-tram-bom-moi-de-giam-lu-lut-tren-song-duong-tu.html",
+    "destination": "/tin-tuc/ung-dung-projectwise-trong-du-an-shanghai-water-thiet-ke-tram-bom-moi-de-giam-lu-lut-tren-song-duong-tu",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/openwindpower-giai-phap-dang-tin-cay-cua-nganh-cong-nghiep-dien-gio-ngoai-khoi.html",
+    "destination": "/tin-tuc/openwindpower-giai-phap-dang-tin-cay-cua-nganh-cong-nghiep-dien-gio-ngoai-khoi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-gioi-thieu-tinh-nang-moi-idea-statica-241-khu-vuc-chau-a-thai-binh-duong.html",
+    "destination": "/tin-tuc/webinar-gioi-thieu-tinh-nang-moi-idea-statica-241-khu-vuc-chau-a-thai-binh-duong",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-plaxis-3d-thiet-ke-toa-nha-tren-duong-ham-tau-dien-ngam-o-west-bucharest-1.html",
+    "destination": "/tin-tuc/ung-dung-plaxis-3d-thiet-ke-toa-nha-tren-duong-ham-tau-dien-ngam-o-west-bucharest-1",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-ban-khong-con-phai-vat-lon-voi-thiet-ke-neo-be-tong-nua.html",
+    "destination": "/tin-tuc/idea-statica-ban-khong-con-phai-vat-lon-voi-thiet-ke-neo-be-tong-nua",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-gioi-thieu-phan-mem-visicon-bim-giai-phap-kiem-tra-chat-luong-mo-hinh-bim.html",
+    "destination": "/tin-tuc/webinar-gioi-thieu-phan-mem-visicon-bim-giai-phap-kiem-tra-chat-luong-mo-hinh-bim",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-ung-dung-idea-statica-thiet-ke-lien-ket-thep-trong-cot-truyen-tai-dien.html",
+    "destination": "/tin-tuc/webinar-ung-dung-idea-statica-thiet-ke-lien-ket-thep-trong-cot-truyen-tai-dien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-truc-tuyen-visicon-giai-phap-kiem-tra-chat-luong-mo-hinh-bim.html",
+    "destination": "/tin-tuc/hoi-thao-truc-tuyen-visicon-giai-phap-kiem-tra-chat-luong-mo-hinh-bim",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phien-ban-moi-phan-mem-perform-3d-1000.html",
+    "destination": "/tin-tuc/phat-hanh-phien-ban-moi-phan-mem-perform-3d-1000",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-etabs-v2240.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-etabs-v2240",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-safe-v2240.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-safe-v2240",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nang-cao-hieu-qua-thiet-ke-phan-tich-va-dam-bao-an-toan-cho-du-an-nha-may-nang-luong-hat-nhan-voi-bo-doi-phan-mem-caesar-ii-pipestress.html",
+    "destination": "/tin-tuc/nang-cao-hieu-qua-thiet-ke-phan-tich-va-dam-bao-an-toan-cho-du-an-nha-may-nang-luong-hat-nhan-voi-bo-doi-phan-mem-caesar-ii-pipestress",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v2620.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v2620",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chinh-thuc-phat-hanh-phan-mem-pv-elite-v27.html",
+    "destination": "/tin-tuc/chinh-thuc-phat-hanh-phan-mem-pv-elite-v27",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/lam-chu-thiet-ke-tham-so-voi-khoa-hoc-campus-moi-cua-idea-statica.html",
+    "destination": "/tin-tuc/lam-chu-thiet-ke-tham-so-voi-khoa-hoc-campus-moi-cua-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cac-tieu-chuan-duoc-ho-tro-trong-idea-statica-steel.html",
+    "destination": "/tin-tuc/cac-tieu-chuan-duoc-ho-tro-trong-idea-statica-steel",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-etabs-2251-va-safe-2251.html",
+    "destination": "/tin-tuc/phat-hanh-etabs-2251-va-safe-2251",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/coffee-corner-phan-tich-dia-ky-thuat-phan-tich-on-dinh-xac-suat-3d-trong-geostudio.html",
+    "destination": "/tin-tuc/coffee-corner-phan-tich-dia-ky-thuat-phan-tich-on-dinh-xac-suat-3d-trong-geostudio",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ket-thuc-ho-tro-eos-con-duoc-goi-la-ket-thuc-vong-doi-eol-cac-phan-mem-csi.html",
+    "destination": "/tin-tuc/ket-thuc-ho-tro-eos-con-duoc-goi-la-ket-thuc-vong-doi-eol-cac-phan-mem-csi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-bentley-va-tedi-to-chuc-thanh-cong-hoi-thao-bimdigital-twin-duong-sat.html",
+    "destination": "/tin-tuc/cic-bentley-va-tedi-to-chuc-thanh-cong-hoi-thao-bimdigital-twin-duong-sat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-cung-cac-doi-tac-cong-nghe-quoc-te-tham-gia-trien-lam-geotec-hanoi-2026.html",
+    "destination": "/tin-tuc/cic-cung-cac-doi-tac-cong-nghe-quoc-te-tham-gia-trien-lam-geotec-hanoi-2026",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/lam-the-nao-de-thiet-ke-dai-coc-voi-idea-statica.html",
+    "destination": "/tin-tuc/lam-the-nao-de-thiet-ke-dai-coc-voi-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-gioi-thieu-tinh-nang-moi-idea-statica-251.html",
+    "destination": "/tin-tuc/webinar-gioi-thieu-tinh-nang-moi-idea-statica-251",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-idea-statica-dap-ung-yeu-cau-tinh-toan-lai-lien-ket-khi-co-su-thay-doi-tai-cong-truong.html",
+    "destination": "/tin-tuc/webinar-idea-statica-dap-ung-yeu-cau-tinh-toan-lai-lien-ket-khi-co-su-thay-doi-tai-cong-truong",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-geo5-2025.html",
+    "destination": "/tin-tuc/phat-hanh-geo5-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-idea-statica-v25.html",
+    "destination": "/tin-tuc/phat-hanh-idea-statica-v25",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-cac-giai-phap-plaxis-geostudio-leapfrog-openground-va-opentunnel-cua-bentley-trong-cac-du-an-duong-ham-mang-tam-voc-ky-quan-tren-the-gioi.html",
+    "destination": "/tin-tuc/ung-dung-cac-giai-phap-plaxis-geostudio-leapfrog-openground-va-opentunnel-cua-bentley-trong-cac-du-an-duong-ham-mang-tam-voc-ky-quan-tren-the-gioi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/toi-uu-hoa-du-an-ha-tang-bang-leapfrog-works-plaxis-va-projectwise-cau-chuyen-thanh-cong-tu-north-east-link.html",
+    "destination": "/tin-tuc/toi-uu-hoa-du-an-ha-tang-bang-leapfrog-works-plaxis-va-projectwise-cau-chuyen-thanh-cong-tu-north-east-link",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/so-sanh-synchro-4d-va-navisworks-phan-mem-4d-nao-toi-uu-cho-lap-ke-hoach-thi-cong.html",
+    "destination": "/tin-tuc/so-sanh-synchro-4d-va-navisworks-phan-mem-4d-nao-toi-uu-cho-lap-ke-hoach-thi-cong",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-giai-phap-hieu-qua-kien-tao-cung-dien-hai-vuong-tai-phu-quoc.html",
+    "destination": "/tin-tuc/idea-statica-giai-phap-hieu-qua-kien-tao-cung-dien-hai-vuong-tai-phu-quoc",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-cung-cap-phan-mem-mo-phong-dia-ky-thuat-plaxis-3d-worksuite-va-geostudio-cho-truong-dai-hoc-bach-khoa-tp-ho-chi-minh.html",
+    "destination": "/tin-tuc/cic-cung-cap-phan-mem-mo-phong-dia-ky-thuat-plaxis-3d-worksuite-va-geostudio-cho-truong-dai-hoc-bach-khoa-tp-ho-chi-minh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-idea-statica-v25-tu-dong-hoa-toi-uu-tinh-toan-chiu-lua-cho-lien-ket-ket-cau-thep.html",
+    "destination": "/tin-tuc/webinar-idea-statica-v25-tu-dong-hoa-toi-uu-tinh-toan-chiu-lua-cho-lien-ket-ket-cau-thep",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/co-gi-moi-trong-etabs-v2260-safe-v2260-moi-phat-hanh.html",
+    "destination": "/tin-tuc/co-gi-moi-trong-etabs-v2260-safe-v2260-moi-phat-hanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/doan-cic-lam-viec-tai-hang-phan-mem-csi-hoa-ky-va-tham-du-le-ky-niem-50-nam-thanh-lap-csi.html",
+    "destination": "/tin-tuc/doan-cic-lam-viec-tai-hang-phan-mem-csi-hoa-ky-va-tham-du-le-ky-niem-50-nam-thanh-lap-csi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-to-chuc-thanh-cong-hoi-thao-chuyen-de-giai-phap-so-cua-bentley-cho-nganh-duong-sat-ha-tang-va-cong-trinh-ngam-nen-tang-tich-hop-tu-thiet-ke-den-van-hanh.html",
+    "destination": "/tin-tuc/cic-to-chuc-thanh-cong-hoi-thao-chuyen-de-giai-phap-so-cua-bentley-cho-nganh-duong-sat-ha-tang-va-cong-trinh-ngam-nen-tang-tich-hop-tu-thiet-ke-den-van-hanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-cach-ket-hop-tekla-structures-va-sap2000-de-thiet-ke-lien-ket-thep.html",
+    "destination": "/tin-tuc/idea-statica-cach-ket-hop-tekla-structures-va-sap2000-de-thiet-ke-lien-ket-thep",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/du-an-duong-sat-cao-toc-jakarta-–-bandung-buoc-dot-pha-ha-tang-78-ty-usd-cua-indonesia.html",
+    "destination": "/tin-tuc/du-an-duong-sat-cao-toc-jakarta-–-bandung-buoc-dot-pha-ha-tang-78-ty-usd-cua-indonesia",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/openspace-quan-ly-ghi-chu-hien-truong-tich-hop-autodesk-integrated-field-notes.html",
+    "destination": "/tin-tuc/openspace-quan-ly-ghi-chu-hien-truong-tich-hop-autodesk-integrated-field-notes",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/co-hoi-so-huu-phien-ban-moi-nhat-idea-statica-v25-voi-uu-dai-doc-quyen-thang-6.html",
+    "destination": "/tin-tuc/co-hoi-so-huu-phien-ban-moi-nhat-idea-statica-v25-voi-uu-dai-doc-quyen-thang-6",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-cypecad-mep-mo-phong-chay-su-dung-fire-dynamics-simulator-fds.html",
+    "destination": "/tin-tuc/phan-mem-cypecad-mep-mo-phong-chay-su-dung-fire-dynamics-simulator-fds",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/load-optimizer-cong-cu-toi-uu-hoa-tai-trong-trong-sap2000-csi-bridge.html",
+    "destination": "/tin-tuc/load-optimizer-cong-cu-toi-uu-hoa-tai-trong-trong-sap2000-csi-bridge",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-series-ung-dung-geostudio-2d-va-3d-phan-tich-do-on-dinh-cua-mai-doc-trong-dat-khong-bao-hoa.html",
+    "destination": "/tin-tuc/webinar-series-ung-dung-geostudio-2d-va-3d-phan-tich-do-on-dinh-cua-mai-doc-trong-dat-khong-bao-hoa",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-sap2000-v2630-va-csibridge-v2630.html",
+    "destination": "/tin-tuc/phat-hanh-sap2000-v2630-va-csibridge-v2630",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/enjicad-chinh-thuc-phat-hanh-ban-update-sp4-cai-thien-hieu-nang-va-khac-phuc-loi.html",
+    "destination": "/tin-tuc/enjicad-chinh-thuc-phat-hanh-ban-update-sp4-cai-thien-hieu-nang-va-khac-phuc-loi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuoi-hoi-thao-mien-phi-ung-dung-giai-phap-cong-nghe-cua-bentley-day-nhanh-chuyen-doi-so-trong-nganh-dien.html",
+    "destination": "/tin-tuc/chuoi-hoi-thao-mien-phi-ung-dung-giai-phap-cong-nghe-cua-bentley-day-nhanh-chuyen-doi-so-trong-nganh-dien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-tich-chinh-xac-on-dinh-mai-doc-trong-cung-mot-quy-trinh-lam-viec-ket-hop-leapfrog-works-va-geostudio.html",
+    "destination": "/tin-tuc/phan-tich-chinh-xac-on-dinh-mai-doc-trong-cung-mot-quy-trinh-lam-viec-ket-hop-leapfrog-works-va-geostudio",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-etabs-v2270-va-safe-v2270.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-etabs-v2270-va-safe-v2270",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/kham-pha-cac-tinh-nang-moi-trong-advance-design-2026-moi-phat-hanh.html",
+    "destination": "/tin-tuc/kham-pha-cac-tinh-nang-moi-trong-advance-design-2026-moi-phat-hanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-plaxis-va-geostudio-giai-quyet-cac-thach-thuc-thiet-ke-dia-ky-thuat-phuc-tap-cho-con-dap-dai-nhat-dong-nam-a.html",
+    "destination": "/tin-tuc/ung-dung-plaxis-va-geostudio-giai-quyet-cac-thach-thuc-thiet-ke-dia-ky-thuat-phuc-tap-cho-con-dap-dai-nhat-dong-nam-a",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-thiet-ke-lien-ket-nhanh-hon-voi-templates-va-company-sets.html",
+    "destination": "/tin-tuc/idea-statica-thiet-ke-lien-ket-nhanh-hon-voi-templates-va-company-sets",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-phan-mem-easypower-power-system-cua-bentley-giai-phap-toan-dien-cho-he-thong-dien.html",
+    "destination": "/tin-tuc/gioi-thieu-phan-mem-easypower-power-system-cua-bentley-giai-phap-toan-dien-cho-he-thong-dien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/gioi-thieu-goi-phan-mem-sacs-wind-turbine-cua-bentley-systems.html",
+    "destination": "/tin-tuc/gioi-thieu-goi-phan-mem-sacs-wind-turbine-cua-bentley-systems",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/khai-thac-toi-da-suc-manh-hinh-anh-loi-khoan-voi-leapfrog-geo-2025.html",
+    "destination": "/tin-tuc/khai-thac-toi-da-suc-manh-hinh-anh-loi-khoan-voi-leapfrog-geo-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ban-co-biet-hop-nhat-giay-phep-maxsurf-va-multiframe-trong-thuong-hieu-bentley-moses.html",
+    "destination": "/tin-tuc/ban-co-biet-hop-nhat-giay-phep-maxsurf-va-multiframe-trong-thuong-hieu-bentley-moses",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-thong-bao-ve-cac-san-pham-se-bi-loai-bo-vao-cuoi-nam-2025.html",
+    "destination": "/tin-tuc/idea-statica-thong-bao-ve-cac-san-pham-se-bi-loai-bo-vao-cuoi-nam-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/nhung-diem-moi-trong-csixrevit-v202600.html",
+    "destination": "/tin-tuc/nhung-diem-moi-trong-csixrevit-v202600",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-geostudio-20251.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-geostudio-20251",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/etabs-v2300-va-safe-v2300-chinh-thuc-phat-hanh-voi-tcvn-55742018.html",
+    "destination": "/tin-tuc/etabs-v2300-va-safe-v2300-chinh-thuc-phat-hanh-voi-tcvn-55742018",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tu-dong-hoa-thiet-ke-etabs-v23-chinh-thuc-tich-hop-tcvn-55742018.html",
+    "destination": "/tin-tuc/tu-dong-hoa-thiet-ke-etabs-v23-chinh-thuc-tich-hop-tcvn-55742018",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-geo5-2026.html",
+    "destination": "/tin-tuc/phat-hanh-geo5-2026",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-idea-statica-251-quy-trinh-lam-viec-mo-rong-cho-neo-be-tong-cac-nhom-lien-ket-cai-tao-be-tong-va-phan-tich-tuong-chiu-cat.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-idea-statica-251-quy-trinh-lam-viec-mo-rong-cho-neo-be-tong-cac-nhom-lien-ket-cai-tao-be-tong-va-phan-tich-tuong-chiu-cat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chi-mat-20-giay-de-chuyen-du-lieu-tu-sap2000-etabs-sang-idea-statica.html",
+    "destination": "/tin-tuc/chi-mat-20-giay-de-chuyen-du-lieu-tu-sap2000-etabs-sang-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/giay-phep-vinh-vien-graitec-advance-design-se-khong-con-kha-dung-sau-ngay-31-thang-12-nam-2025.html",
+    "destination": "/tin-tuc/giay-phep-vinh-vien-graitec-advance-design-se-khong-con-kha-dung-sau-ngay-31-thang-12-nam-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-thiet-ke-tuong-chuyen-wall-transfer-tu-etabs-sang-idea-statica.html",
+    "destination": "/tin-tuc/webinar-thiet-ke-tuong-chuyen-wall-transfer-tu-etabs-sang-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/so-sanh-synchro-4d-va-navisworks-phan-mem-4d-nao-toi-uu-cho-lap-ke-hoach-thi-cong-1.html",
+    "destination": "/tin-tuc/so-sanh-synchro-4d-va-navisworks-phan-mem-4d-nao-toi-uu-cho-lap-ke-hoach-thi-cong-1",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/coffee-corner-nhung-tinh-nang-moi-trong-openroads-designer-2025.html",
+    "destination": "/tin-tuc/coffee-corner-nhung-tinh-nang-moi-trong-openroads-designer-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/coffee-corner-tinh-nang-moi-trong-openbridge-2025-va-opentunnel-2025.html",
+    "destination": "/tin-tuc/coffee-corner-tinh-nang-moi-trong-openbridge-2025-va-opentunnel-2025",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cap-nhat-tinh-nang-moi-trong-phan-mem-maxsurf.html",
+    "destination": "/tin-tuc/cap-nhat-tinh-nang-moi-trong-phan-mem-maxsurf",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-35-nam-nhip-buoc-cung-cong-nghe-kien-tao-tuong-lai-xanh.html",
+    "destination": "/tin-tuc/cic-35-nam-nhip-buoc-cung-cong-nghe-kien-tao-tuong-lai-xanh",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tong-hop-cac-tinh-nang-moi-va-cai-tien-cua-phan-mem-perform3d.html",
+    "destination": "/tin-tuc/tong-hop-cac-tinh-nang-moi-va-cai-tien-cua-phan-mem-perform3d",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tong-hop-cac-thay-doi-va-tinh-nang-moi-cua-phan-mem-etabs.html",
+    "destination": "/tin-tuc/tong-hop-cac-thay-doi-va-tinh-nang-moi-cua-phan-mem-etabs",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/geo5-2026-phien-ban-moi-mang-den-cac-cong-cu-hien-dai-va-nang-suat-cao-hon.html",
+    "destination": "/tin-tuc/geo5-2026-phien-ban-moi-mang-den-cac-cong-cu-hien-dai-va-nang-suat-cao-hon",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tong-hop-cac-cai-tien-va-cap-nhat-cua-phan-mem-csicol.html",
+    "destination": "/tin-tuc/tong-hop-cac-cai-tien-va-cap-nhat-cua-phan-mem-csicol",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-etabs-va-idea-statica-thiet-ke-tuong-chuyen-tang-ngam-underground-transfer-wall.html",
+    "destination": "/tin-tuc/ung-dung-etabs-va-idea-statica-thiet-ke-tuong-chuyen-tang-ngam-underground-transfer-wall",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-ban-cap-nhat-etabs-v2320-va-safe-v2320-tai-ban-cap-nhat-moi-va-kham-pha-cac-tinh-nang.html",
+    "destination": "/tin-tuc/phat-hanh-ban-cap-nhat-etabs-v2320-va-safe-v2320-tai-ban-cap-nhat-moi-va-kham-pha-cac-tinh-nang",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phat-hanh-phan-mem-csiplant-v1000.html",
+    "destination": "/tin-tuc/phat-hanh-phan-mem-csiplant-v1000",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/microstation-2026-giai-phap-cad-thong-minh-danh-cho-nganh-ky-thuat-co-so-ha-tang.html",
+    "destination": "/tin-tuc/microstation-2026-giai-phap-cad-thong-minh-danh-cho-nganh-ky-thuat-co-so-ha-tang",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/co-gi-moi-trong-idea-statica-261-dang-ky-webinar-idea-statica-apac-cung-cic.html",
+    "destination": "/tin-tuc/co-gi-moi-trong-idea-statica-261-dang-ky-webinar-idea-statica-apac-cung-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/tinh-nang-moi-trong-idea-statica-260.html",
+    "destination": "/tin-tuc/tinh-nang-moi-trong-idea-statica-260",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/webinar-gioi-thieu-dea-statica-260-tang-kha-nang-tuong-tac-bim-va-ai-cho-thiet-ke.html",
+    "destination": "/tin-tuc/webinar-gioi-thieu-dea-statica-260-tang-kha-nang-tuong-tac-bim-va-ai-cho-thiet-ke",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/toi-uu-hoa-xay-dung-voi-openspace-nen-tang-du-lieu-truc-quan-cong-truong-360-do.html",
+    "destination": "/tin-tuc/toi-uu-hoa-xay-dung-voi-openspace-nen-tang-du-lieu-truc-quan-cong-truong-360-do",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/etabs-v2330-chinh-thuc-phat-hanh-phan-phoi-ban-quyen-boi-cic-viet-nam.html",
+    "destination": "/tin-tuc/etabs-v2330-chinh-thuc-phat-hanh-phan-phoi-ban-quyen-boi-cic-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/safe-v2330-chinh-thuc-phat-hanh-ban-quyen-tu-dai-ly-chinh-thuc-cic-tai-viet-nam.html",
+    "destination": "/tin-tuc/safe-v2330-chinh-thuc-phat-hanh-ban-quyen-tu-dai-ly-chinh-thuc-cic-tai-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/mua-phan-mem-gia-re-tren-mang-co-vi-pham-ban-quyen.html",
+    "destination": "/tin-tuc/mua-phan-mem-gia-re-tren-mang-co-vi-pham-ban-quyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cic-dai-dien-phan-phoi-chinh-thuc-va-doi-tac-chien-luoc-cua-cac-hang-phan-mem-ky-thuat-hang-dau-the-gioi.html",
+    "destination": "/tin-tuc/cic-dai-dien-phan-phoi-chinh-thuc-va-doi-tac-chien-luoc-cua-cac-hang-phan-mem-ky-thuat-hang-dau-the-gioi",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ap-dung-idea-statica-vao-thiet-ke-nha-may-khi-tu-nhien-da-giup-tiet-kiem-900-gio-cong-trong-mot-du-an.html",
+    "destination": "/tin-tuc/ap-dung-idea-statica-vao-thiet-ke-nha-may-khi-tu-nhien-da-giup-tiet-kiem-900-gio-cong-trong-mot-du-an",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-phan-mem-idea-statica-cho-cau-duong-sat-bac-qua-song-vltava-cong-hoa-sec.html",
+    "destination": "/tin-tuc/ung-dung-phan-mem-idea-statica-cho-cau-duong-sat-bac-qua-song-vltava-cong-hoa-sec",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-bentley-thuc-day-phat-trien-ha-tang-duong-sat-viet-nam-voi-cong-nghe-so-va-bim.html",
+    "destination": "/tin-tuc/hoi-thao-bentley-thuc-day-phat-trien-ha-tang-duong-sat-viet-nam-voi-cong-nghe-so-va-bim",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/bentley-sacs-2026-version-v260000-chinh-thuc-phat-hanh-phan-phoi-ban-quyen-boi-cic.html",
+    "destination": "/tin-tuc/bentley-sacs-2026-version-v260000-chinh-thuc-phat-hanh-phan-phoi-ban-quyen-boi-cic",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/cai-tien-trong-ban-cap-nhat-etabs-v2332-safe-v2332-csicol-v1210-va-csixrevit-2027.html",
+    "destination": "/tin-tuc/cai-tien-trong-ban-cap-nhat-etabs-v2332-safe-v2332-csicol-v1210-va-csixrevit-2027",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/hoi-thao-nang-cao-hieu-qua-thiet-ke-ket-cau-thep-va-be-tong-voi-idea-statica.html",
+    "destination": "/tin-tuc/hoi-thao-nang-cao-hieu-qua-thiet-ke-ket-cau-thep-va-be-tong-voi-idea-statica",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/phan-mem-prokon-54-tinh-nang-moi-cai-tien-bao-gia-ban-quyen.html",
+    "destination": "/tin-tuc/phan-mem-prokon-54-tinh-nang-moi-cai-tien-bao-gia-ban-quyen",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/giai-phap-bentley-cho-ha-tang-giao-thong-duong-bo-cau-duong-sat-san-bay-cang-bien.html",
+    "destination": "/tin-tuc/giai-phap-bentley-cho-ha-tang-giao-thong-duong-bo-cau-duong-sat-san-bay-cang-bien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/giai-phap-bentley-cho-nganh-nang-luong-tai-tao-dau-khi-luoi-dien.html",
+    "destination": "/tin-tuc/giai-phap-bentley-cho-nganh-nang-luong-tai-tao-dau-khi-luoi-dien",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/idea-statica-vinh-danh-envico-consultants-giai-phap-cho-cau-nhip-lon.html",
+    "destination": "/tin-tuc/idea-statica-vinh-danh-envico-consultants-giai-phap-cho-cau-nhip-lon",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/black-friday-2026-giam-ngay-25-ban-quyen-phan-mem-cadprofi-chinh-hang.html",
+    "destination": "/tin-tuc/black-friday-2026-giam-ngay-25-ban-quyen-phan-mem-cadprofi-chinh-hang",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/opentrack-phan-mem-mo-phong-quy-hoach-dieu-do-van-hanh-duong-sat.html",
+    "destination": "/tin-tuc/opentrack-phan-mem-mo-phong-quy-hoach-dieu-do-van-hanh-duong-sat",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/canh-bao-phap-ly-giam-doc-dau-tien-tai-viet-nam-bi-xet-xu-vi-phan-mem-lau.html",
+    "destination": "/tin-tuc/canh-bao-phap-ly-giam-doc-dau-tien-tai-viet-nam-bi-xet-xu-vi-phan-mem-lau",
+    "permanent": true
+  },
+  {
+    "source": "/cac-hoat-dong-cua-cong-ty/gt-cic-gan-ket-tap-the-qua-hanh-trinh-trai-nghiem-van-hoa-bac-kinh-2026.html",
+    "destination": "/gioi-thieu/cic-gan-ket-tap-the-qua-hanh-trinh-trai-nghiem-van-hoa-bac-kinh-2026",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/chuong-trinh-khuyen-mai-giang-sinh-2026-idea-statica-tai-viet-nam.html",
+    "destination": "/tin-tuc/chuong-trinh-khuyen-mai-giang-sinh-2026-idea-statica-tai-viet-nam",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/etabs-v2400-chinh-thuc-phat-hanh-tinh-nang-moi-nang-cap-dot-pha.html",
+    "destination": "/tin-tuc/etabs-v2400-chinh-thuc-phat-hanh-tinh-nang-moi-nang-cap-dot-pha",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/safe-v2400-chinh-thuc-phat-hanh-tinh-nang-moi-nang-cap-dot-pha.html",
+    "destination": "/tin-tuc/safe-v2400-chinh-thuc-phat-hanh-tinh-nang-moi-nang-cap-dot-pha",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/ung-dung-mo-hinh-gian-ao-strutandtie-voi-deepbeamfem-tren-etabs-v2400.html",
+    "destination": "/tin-tuc/ung-dung-mo-hinh-gian-ao-strutandtie-voi-deepbeamfem-tren-etabs-v2400",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/autodesk-dieu-chinh-tang-gia-ban-quyen-phan-mem-tu-ngay-07012027.html",
+    "destination": "/tin-tuc/autodesk-dieu-chinh-tang-gia-ban-quyen-phan-mem-tu-ngay-07012027",
+    "permanent": true
+  },
+  {
+    "source": "/tin-tuc/geo5-2027-chinh-thuc-phat-hanh-14-tinh-nang-moi-cai-tien-dot-pha.html",
+    "destination": "/tin-tuc/geo5-2027-chinh-thuc-phat-hanh-14-tinh-nang-moi-cai-tien-dot-pha",
+    "permanent": true
+  }
+]

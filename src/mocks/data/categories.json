@@ -1,0 +1,2012 @@
+[
+  {
+    "id": "214",
+    "legacyId": 214,
+    "parentId": "243",
+    "slug": "csi",
+    "name": "CSI",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/26974_dai_dien.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm SAP2000, ETABS SAFE, CSiBridge, CSiCol, CSiPlant... bản quyền",
+      "description": "Được thành lập vào năm 1975, Computers and Structures, Inc. (CSI) được công nhận trên toàn cầu là công ty tiên phong dẫn đầu về các công cụ phần mềm cho kỹ thuật kết cấu và động đất. Sản phẩm chính: SAP2000, ETABS, SAFE, CSiCol, CSiBridge, CSiPlant...",
+      "keywords": "CSI"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "CSI",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Computers and Structures, Inc.: Structural Software - CSI Technical for a better world",
+        "description": "Founded in 1975, Computers and Structures, Inc. (CSI) is recognized globally as the pioneering leader in software tools for structural and earthquake engineering. Software from CSI is used by thousands of engineering firms in over 160 countries.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "215",
+    "legacyId": 215,
+    "parentId": "247",
+    "slug": "plaxis",
+    "name": "PLAXIS",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/28325_webp.netresizeimfsdfdfdfage.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 7,
+    "status": "draft",
+    "seo": {
+      "title": "PLAXIS - 2D & 3D phần mềm phần tử hữu hạn phân tích ổn định và biến dạng kết cấu đất đá trong địa kỹ thuật. bản quyền vĩnh viên, chi phí giá thành đầu tư hợp lý cho các doanh nghiệp",
+      "description": "PLAXIS - 2D & 3D phần mềm phần tử hữu hạn phân tích ổn định và biến dạng kết cấu đất đá trong địa kỹ thuật.",
+      "keywords": "PLAXIS"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "PLAXIS",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "PLAXIS - Essential for geotechnical professionals. 2D & 3D finite element software for geotechnical analysis of deformation and stability of soil structures.",
+        "description": "PLAXIS - Essential for geotechnical professionals. 2D & 3D finite element software for geotechnical analysis of deformation and stability of soil structures.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "216",
+    "legacyId": 216,
+    "parentId": "243",
+    "slug": "adapt",
+    "name": "ADAPT",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/24394_dai_dien.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "draft",
+    "seo": {
+      "title": "Phần mềm phân tích thế kế kết cấu bê tông dự ứng lực trong nhà cao tầng và cầu – Adapt Floor Pro, Adapt PT, Adapt Builder, Adapt ABI bản quyền",
+      "description": "ADAPT phần mềm nổi tiếng trong ứng dụng phân tích thế kế kết cấu bê tông dự ứng lực trong nhà cao tầng và cầu",
+      "keywords": "ADAPT"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "ADAPT",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Post-Tensioning and Reinforced Concrete Structural Analysis Software for Building and Bridge Design – ADAPT Corporation",
+        "description": "Adapt: Post-Tensioning and Reinforced Concrete Structural Analysis Software for Building and Bridge Design – Risa Tech Company",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "218",
+    "legacyId": 218,
+    "parentId": null,
+    "slug": "cad-cam",
+    "name": "CAD-CAM",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/21737_banner2.jpg",
+    "showProductsInMenu": false,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Giải pháp BIM-CAD-CAM, AutoCAD giá rẻ, bản quyền vĩnh viễn, chi phí giá thành đầu tư hợp lý cho các doanh nghiệp",
+      "description": "CAD-CAM",
+      "keywords": "CAD-CAM"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "CAD-CAM",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "BIM-CAD-CAM Solutions, Giải pháp BIM-CAD-CAM, AutoCAD giá rẻ, bản quyền vĩnh viễn, chi phí giá thành đầu tư hợp lý cho các doanh nghiệp",
+        "description": "CAD-CAM",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "219",
+    "legacyId": 219,
+    "parentId": null,
+    "slug": "sp-khac",
+    "name": "SP khác",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/6039_san_pham_khac.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "Sản phẩm khác",
+      "description": "Sản phẩm khác",
+      "keywords": "Sản phẩm khác"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Other products",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "OTHER PRODUCT",
+        "description": "Sản phẩm khác",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "230",
+    "legacyId": 230,
+    "parentId": null,
+    "slug": "solutions",
+    "name": "Solutions",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/4107_solutions.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Các giải pháp IDEA StatiCa, Glondon, Cubicost, Prokon...",
+      "description": "Danh mục.... sản phẩm công nghệ mới",
+      "keywords": "Các giải pháp"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Solutions",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Solutions of IDEA StatiCa, Glondon, Cubicost, Prokon...",
+        "description": "The Category..... new products.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "231",
+    "legacyId": 231,
+    "parentId": "214",
+    "slug": "test",
+    "name": "test",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 0,
+    "status": "draft",
+    "seo": {
+      "title": "test",
+      "description": "test 12 234",
+      "keywords": "123"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "test",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "test",
+        "description": "test 12 234",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "239",
+    "legacyId": 239,
+    "parentId": "214",
+    "slug": "abc",
+    "name": "ABC",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "draft",
+    "seo": {
+      "title": "ABC",
+      "description": "ABC",
+      "keywords": "ABC"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "ABC",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "ABC",
+        "description": "ABC",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "251",
+    "legacyId": 251,
+    "parentId": "219",
+    "slug": "dien-luc--nang-luong",
+    "name": "Điện lực & năng lượng",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Power industry",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "250",
+    "legacyId": 250,
+    "parentId": "219",
+    "slug": "phan-mem-van-phong",
+    "name": "Phần mềm văn phòng",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Office utilities",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "242",
+    "legacyId": 242,
+    "parentId": null,
+    "slug": "bim-tools",
+    "name": "BIM Tools",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "BIM Tools",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "243",
+    "legacyId": 243,
+    "parentId": null,
+    "slug": "pm-ket-cau",
+    "name": "PM Kết cấu",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/1197_imgs_hm_revit_main.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm tính toán kết cấu tổng hợp, kết cấu bê tông cốt thép, kết cấu bê tông dự ứng lực, kết cấu thép...",
+      "description": "Phần mềm tính toán kết cấu tổng hợp, kết cấu bê tông cốt thép, kết cấu bê tông dự ứng lực, kết cấu thép...",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Structural Soft",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "244",
+    "legacyId": 244,
+    "parentId": "243",
+    "slug": "idea-statica",
+    "name": "IDEA StatiCa",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/28704_idea_statica_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "IDEA StatiCa- Phần mềm tính toán liên kết thép và cấu kiện bê tông",
+      "description": "IDEA StatiCa- Phần mềm tính toán liên kết thép và cấu kiện bê tông",
+      "keywords": "IDEA StatiCa- Phần mềm tính toán liên kết thép và cấu kiện bê tông"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "IDEA StatiCa",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "IDEA StatiCa - Structural Design Software for Steel and Concrete | IDEA StatiCa",
+        "description": "IDEA StatiCa - Structural Design Software for Steel and Concrete | IDEA StatiCa",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "245",
+    "legacyId": 245,
+    "parentId": "243",
+    "slug": "graitec",
+    "name": "GRAITEC",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/10836_graitec_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm thiết kế kỹ thuật xây dựng của hãng GRAITEC",
+      "description": "Phần mềm thiết kế kỹ thuật xây dựng của hãng GRAITEC",
+      "keywords": "Phần mềm thiết kế kỹ thuật xây dựng của hãng GRAITEC"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "GRAITEC",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Engineering, Construction & Manufacturing Software  - GRAITEC",
+        "description": "Engineering, Construction & Manufacturing Software  - GRAITEC",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "246",
+    "legacyId": 246,
+    "parentId": "218",
+    "slug": "autodesk",
+    "name": "Autodesk",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Autodesk",
+      "description": "Autodesk",
+      "keywords": "Autodesk"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Autodesk",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Autodesk",
+        "description": "Autodesk",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "247",
+    "legacyId": 247,
+    "parentId": null,
+    "slug": "bentley",
+    "name": "Bentley",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/17168_bentley_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm và dịch vụ cơ sở hạ tầng kỹ thuật của hãng Bentley Systems",
+      "description": "Phần mềm và dịch vụ cơ sở hạ tầng kỹ thuật của hãng Bentley Systems",
+      "keywords": "Phần mềm và dịch vụ cơ sở hạ tầng kỹ thuật của hãng Bentley Systems"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Bentley",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley Systems  - Infrastructure Engineering Software",
+        "description": "Bentley Systems  - Infrastructure Engineering Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "283",
+    "legacyId": 283,
+    "parentId": "247",
+    "slug": "structural-analysis",
+    "name": "Structural Analysis",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/26444_bentleys_structural_analysis_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 9,
+    "status": "published",
+    "seo": {
+      "title": "Structural Analysis -  Giải pháp phần mềm RAM, STAAD,Structural WorkSuite của hãng Bentley",
+      "description": "Giải pháp phần mềm RAM, STAAD,Structural WorkSuite của hãng Bentley",
+      "keywords": "Structural Analysis -  Giải pháp phần mềm RAM, STAAD,Structural WorkSuite của hãng Bentley"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Structural Analysis",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Structural Analysis -  RAM, STAAD,Structural WorkSuite of Bentley",
+        "description": "Structural Analysis -  RAM, STAAD,Structural WorkSuite of Bentley",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "248",
+    "legacyId": 248,
+    "parentId": "247",
+    "slug": "open",
+    "name": "OPEN",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/3496_hero_istock_000045880626_xxxlarge_open_bridge_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 8,
+    "status": "draft",
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "OPEN",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "249",
+    "legacyId": 249,
+    "parentId": "247",
+    "slug": "sacs",
+    "name": "SACS",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/24405_sacs_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "draft",
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "SACS",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "258",
+    "legacyId": 258,
+    "parentId": "219",
+    "slug": "dau-khi--hang-hai",
+    "name": "Dầu khí & Hàng hải",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/3981_dnv_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm trong lĩnh vực dầu khí, hàng hải và môi trường như: Maros, Synergi Plant, SynerGEE Gas, Synergi Water,Synergi Life,Safeti Offshore,LEAK, Phast Software, Phần mềm Safeti, DNV GL Software, Maros, OilMap",
+      "description": "Phần mềm trong lĩnh vực dầu khí, hàng hải và môi trường như: Maros, Synergi Plant, SynerGEE Gas, Synergi Water,Synergi Life,Safeti Offshore,LEAK, Phast Software, Phần mềm Safeti, DNV GL Software, Maros, OilMap",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Oil & Gas + Maritime",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Maros, Synergi Plant, SynerGEE Gas, Synergi Water,Synergi Life,Safeti Offshore,LEAK, Phast Software, Phần mềm Safeti, DNV GL Software, Maros, OilMap",
+        "description": "Maros, Synergi Plant, SynerGEE Gas, Synergi Water,Synergi Life,Safeti Offshore,LEAK, Phast Software, Phần mềm Safeti, DNV GL Software, Maros, OilMap",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "252",
+    "legacyId": 252,
+    "parentId": "219",
+    "slug": "xay-dung--giao-thong",
+    "name": "Xây dựng & Giao thông",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "",
+      "description": "",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Construction",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "253",
+    "legacyId": 253,
+    "parentId": "218",
+    "slug": "gstarsoft",
+    "name": "Gstarsoft",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "draft",
+    "seo": {
+      "title": "GstarCAD | DWG FastView | 20 Million Users Worldwide",
+      "description": "GstarCAD | DWG FastView | 20 Million Users Worldwide",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Gstarsoft",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "GstarCAD | DWG FastView | 20 Million Users Worldwide",
+        "description": "GstarCAD | DWG FastView | 20 Million Users Worldwide",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "254",
+    "legacyId": 254,
+    "parentId": "242",
+    "slug": "autodesk-1",
+    "name": "Autodesk",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Autodesk - Công cụ triển khai BIM của Autodesk",
+      "description": "Autodesk - Công cụ triển khai BIM của Autodesk",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Autodesk",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Autodesk - BIM Tools",
+        "description": "Autodesk - BIM Tools",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "255",
+    "legacyId": 255,
+    "parentId": "242",
+    "slug": "glodon",
+    "name": "Glodon",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Cubicost - giải pháp BIM 5D cho bóc tác khối lượng và đấu thầu",
+      "description": "Cubicost - giải pháp BIM 5D cho bóc tác khối lượng và đấu thầu",
+      "keywords": "Cubicost - giải pháp BIM 5D cho bóc tác khối lượng và đấu thầu"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Glodon",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Cubicost – Enable every construction project to succeed",
+        "description": "Cubicost – Enable every construction project to succeed",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "303",
+    "legacyId": 303,
+    "parentId": "247",
+    "slug": "bentley-education",
+    "name": "Bentley Education",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/1161613511_bentley_cic_eduhero2026.jpeg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 0,
+    "status": "published",
+    "seo": {
+      "title": "Bentley Education: Phần Mềm Kỹ Thuật Miễn Phí Cho Sinh Viên & Giảng Viên",
+      "description": "Khám phá Bentley Education: Truy cập miễn phí hơn 50 phần mềm xây dựng, giao thông, kết cấu, địa kỹ thuật cùng khóa học cho sinh viên và giảng viên.",
+      "keywords": "bentley education, phần mềm bentley sinh viên, bản quyền học thuật bentley, plaxis geostudio openbridge microstation staad openroads miễn phí, cic bentley"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Bentley Education",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley Education: Free Engineering Software for Students & Educators",
+        "description": "Explore Bentley Education: Free access to 50+ civil, CAD, structural, and geotechnical software tools plus learning resources for students and educators.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "269",
+    "legacyId": 269,
+    "parentId": "242",
+    "slug": "idea-statica-bim-links",
+    "name": "IDEA StatiCa BIM links",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/25362_idea_statica_connection_bim_links.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "draft",
+    "seo": {
+      "title": "BIM Links - Xuất và đồng bộ liên kết và các cấu kiện kết cấu với phần mềm 3D phần tử hữu hạn FEA hoặc phần mềm CAD",
+      "description": "BIM Links - Xuất và đồng bộ liên kết và các cấu kiện kết cấu với phần mềm 3D phần tử hữu hạn FEA hoặc phần mềm CAD",
+      "keywords": "BIM Links - Xuất và đồng bộ liên kết và các cấu kiện kết cấu với phần mềm 3D phần tử hữu hạn FEA hoặc phần mềm CAD"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "IDEA StatiCa BIM links",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "BIM Links - Export and synchronize connections and members from your FEA or CAD software.",
+        "description": "BIM Links - Export and synchronize connections and members from your FEA or CAD software.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "257",
+    "legacyId": 257,
+    "parentId": "247",
+    "slug": "soilvision",
+    "name": "SOILVISION",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/32257_svslope_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 10,
+    "status": "draft",
+    "seo": {
+      "title": "SOILVISION - Geotechnical Engineering  - các giải pháp phần mềm địa kỹ thuật của hãng Bentley",
+      "description": "Geotechnical Engineering  - các giải pháp phần mềm địa kỹ thuật của hãng Bentley",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "SOILVISION",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "",
+        "description": "Geotechnical Engineering  - Geotechnical Engineering Software from Bentley",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "259",
+    "legacyId": 259,
+    "parentId": "242",
+    "slug": "trimble",
+    "name": "Trimble",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/9554_logo_trimble_tekla.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Trimble - Tekla Cung cấp công cụ BIM cho kết cấu thép & bê tông",
+      "description": "Trimble - Tekla Cung cấp công cụ BIM cho kết cấu thép & bê tông",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Trimble",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "BIM Software products | Tekla",
+        "description": "BIM Software products | Tekla",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "267",
+    "legacyId": 267,
+    "parentId": "230",
+    "slug": "procore",
+    "name": "PROCORE",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/13329_phan_mem_procore_baner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm quản lý dự án Procore",
+      "description": "Phần mềm quản lý dự án Procore",
+      "keywords": "Phần mềm quản lý dự án Procore"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "PROCORE",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Frictionless Construction at Your Fingertips | Procore Platform",
+        "description": "Frictionless Construction at Your Fingertips | Procore Platform",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "268",
+    "legacyId": 268,
+    "parentId": "247",
+    "slug": "seequent",
+    "name": "SEEQUENT",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/10424_seequent_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 9,
+    "status": "draft",
+    "seo": {
+      "title": "Seequent - Giải pháp phần mềm cho ngành mỏ, hạ tầng, môi trường và năng lượng",
+      "description": "Seequent - Giải pháp phần mềm cho ngành mỏ, hạ tầng, môi trường và năng lượng",
+      "keywords": "Seequent - Giải pháp phần mềm cho ngành mỏ, hạ tầng, môi trường và năng lượng"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "SEEQUENT",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Seequent - Solutions for the mining, civil, environmental & energy industries",
+        "description": "Seequent - Solutions for the mining, civil, environmental & energy industries",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "261",
+    "legacyId": 261,
+    "parentId": "218",
+    "slug": "alma",
+    "name": "Alma",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/13143_alma_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Almacam - Các giải pháp CAD/CAM tối ưu hóa cắt, gia công kim loại tấm và robotics",
+      "description": "Almacam - Các giải pháp CAD/CAM tối ưu hóa cắt, gia công kim loại tấm và robotics",
+      "keywords": "Almacam - Các giải pháp CAD/CAM tối ưu hóa cắt, gia công kim loại tấm và robotics"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Alma",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "CAD/CAM solutions for cutting, sheet metal working and robotics.",
+        "description": "CAD/CAM solutions for cutting, sheet metal working and robotics.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "262",
+    "legacyId": 262,
+    "parentId": "247",
+    "slug": "offshore",
+    "name": "OFFSHORE",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/25063_herosoftwarecategoryoffshorestructuralanalysisdesign2000px.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm phân tích tính toán kết cấu ngoài khơi của hãng Bentley Systems (SACS, MOSES, MAXSURF, SACS Wind Turbine, MOSES Wind Turbine)",
+      "description": "Phần mềm phân tích tính toán kết cấu ngoài khơi của hãng Bentley Systems (SACS, MOSES, MAXSURF, SACS Wind Turbine, MOSES Wind Turbine)",
+      "keywords": "Phần mềm phân tích tính toán kết cấu ngoài khơi của hãng Bentley Systems (SACS, MOSES, MAXSURF, SACS Wind Turbine, MOSES Wind Turbine)"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "OFFSHORE",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Offshore Structural Analysis Software - Bentley Systems (SACS, MOSES, MAXSURF, SACS Wind Turbine, MOSES Wind Turbine)",
+        "description": "Offshore Structural Analysis Software - Bentley Systems (SACS, MOSES, MAXSURF, SACS Wind Turbine, MOSES Wind Turbine)",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "263",
+    "legacyId": 263,
+    "parentId": "242",
+    "slug": "allplan",
+    "name": "Allplan",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/1592_allplan_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "draft",
+    "seo": {
+      "title": "Giải pháp phần mềm của Allplan ứng dụng cho BIM - CAD - 3D Software",
+      "description": "Giải pháp phần mềm của Allplan ứng dụng cho BIM - CAD - 3D Software",
+      "keywords": "Giải pháp phần mềm của Allplan ứng dụng cho BIM - CAD - 3D Software"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Allplan",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Allplan - BIM - CAD - 3D Software",
+        "description": "Allplan - BIM - CAD - 3D Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "264",
+    "legacyId": 264,
+    "parentId": "242",
+    "slug": "gstarsoft-1",
+    "name": "Gstarsoft",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/280_gstarbim_banner_1.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "GstarBIM – Giải pháp BIM tối ưu chi phí, thay thế hoàn hảo cho Autodesk Revit",
+      "description": "GstarBIM – Giải pháp BIM tối ưu chi phí, thay thế hoàn hảo cho Autodesk Revit",
+      "keywords": "GstarBIM – Giải pháp BIM tối ưu chi phí, thay thế hoàn hảo cho Autodesk Revit"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Gstarsoft",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "GstarBIM – Cost-effective BIM solution, the ideal alternative to Autodesk Revit",
+        "description": "GstarBIM – Cost-effective BIM solution, the ideal alternative to Autodesk Revit",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "265",
+    "legacyId": 265,
+    "parentId": "243",
+    "slug": "risa-tech",
+    "name": "RISA Tech",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/13767_risa_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm phân tích thiết kế xây dựng của hãng RISA Tech, Inc.",
+      "description": "Phần mềm phân tích thiết kế xây dựng của hãng RISA Tech, Inc.",
+      "keywords": "Phần mềm phân tích thiết kế xây dựng của hãng RISA Tech, Inc."
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "RISA Tech",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "RISA Tech, Inc. - Structural Engineering Software for Analysis & Design",
+        "description": "RISA Tech, Inc. - Structural Engineering Software for Analysis & Design",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "266",
+    "legacyId": 266,
+    "parentId": "242",
+    "slug": "visicon",
+    "name": "Visicon",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": false,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "draft",
+    "seo": {
+      "title": "Công cụ view, kiểm xoát và so sánh mô hình BIM - cho Revit, IFC, ETABS, ADAPT và các phần mềm khác",
+      "description": "Công cụ view, kiểm xoát và so sánh mô hình BIM - cho Revit, IFC, ETABS, ADAPT và các phần mềm khác",
+      "keywords": "Công cụ view, kiểm xoát và so sánh mô hình BIM - cho Revit, IFC, ETABS, ADAPT và các phần mềm khác"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Visicon",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "The fastest way to view, query and compare models - For Revit, IFC, ETABS, ADAPT and more",
+        "description": "The fastest way to view, query and compare models - For Revit, IFC, ETABS, ADAPT and more",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "270",
+    "legacyId": 270,
+    "parentId": "247",
+    "slug": "adina",
+    "name": "ADINA",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/10907_adina_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 10,
+    "status": "draft",
+    "seo": {
+      "title": "ADINA - finite element analysis",
+      "description": "ADINA - phần mềm phân tích phần tử hữu hạn cho các ngành công nghiệp hàng không vũ trụ, ô tô, y sinh, xây dựng, quốc phòng, công nghệ cao, cơ khí, hạt nhân và dầu khí, cũng như nhiều trường đại học và viện nghiên cứu",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "ADINA",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "ADINA - finite element analysis",
+        "description": "ADINA - finite element analysis for aerospace, automotive, biomedical, construction, defense, forming, high tech, mechanical, nuclear and oil & gas industries, as well as many universities and research institutes",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "271",
+    "legacyId": 271,
+    "parentId": "242",
+    "slug": "pix4d",
+    "name": "Pix4D",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/1009_pix4d_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "PIX4D - Phần mềm lập bản đồ bằng máy bay không người lái và đo đạc ảnh chuyên nghiệp",
+      "description": "PIX4D - Phần mềm lập bản đồ bằng máy bay không người lái và đo đạc ảnh chuyên nghiệp",
+      "keywords": "PIX4D - Phần mềm lập bản đồ bằng máy bay không người lái và đo đạc ảnh chuyên nghiệp"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Pix4D",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "PIX4D - Professional photogrammetry and drone mapping software",
+        "description": "PIX4D - Professional photogrammetry and drone mapping software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "272",
+    "legacyId": 272,
+    "parentId": "247",
+    "slug": "digital-twins",
+    "name": "Digital Twins",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/20662_value_across_lifecycle.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "Digital Twins - Kết nối thế giới thực và ảo",
+      "description": "Digital Twins - Kết nối thế giới thực và ảo",
+      "keywords": "Digital Twins - Kết nối thế giới thực và ảo"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Digital Twins",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Digital Twins - Connect the Physical and Virtual World",
+        "description": "Digital Twins - Connect the Physical and Virtual World",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "289",
+    "legacyId": 289,
+    "parentId": "219",
+    "slug": "sofistik",
+    "name": "SOFiSTiK",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/31450_sofistik_version2025_header_website_2200x550_ohnelogo.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 7,
+    "status": "published",
+    "seo": {
+      "title": "SOFiSTiK phần mềm phân tích phần tử hữu hạn FEM, BIM và CAD cho kết cấu xây dựng",
+      "description": "SOFiSTiK phần mềm phân tích phần tử hữu hạn FEM, BIM và CAD cho kết cấu xây dựng",
+      "keywords": "SOFiSTiK phần mềm phân tích phần tử hữu hạn FEM, BIM và CAD cho kết cấu xây dựng"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "SOFiSTiK",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "SOFiSTiK FEM, BIM and CAD Software for Structural Engineers",
+        "description": "SOFiSTiK FEM, BIM and CAD Software for Structural Engineers",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "273",
+    "legacyId": 273,
+    "parentId": "219",
+    "slug": "precast-computing",
+    "name": "Precast Computing",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/18011_precast_computing_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "Precast Computing Inc. - Phần mềm thiết kế bê tông đúc sẵn",
+      "description": "Precast Computing Inc. - Phần mềm thiết kế bê tông đúc sẵn",
+      "keywords": "Precast Computing Inc. - Phần mềm thiết kế bê tông đúc sẵn"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Precast Computing",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Precast Computing Inc. - Precast Concrete Design Software",
+        "description": "Precast Computing Inc. - Precast Concrete Design Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "274",
+    "legacyId": 274,
+    "parentId": "218",
+    "slug": "altium",
+    "name": "Altium",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/20988_pcb_design_software_tools_altium_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm và công cụ thiết kế bảng mạch điện tử PCB - - Altium",
+      "description": "Phần mềm và công cụ thiết kế bảng mạch điện tử PCB - - Altium",
+      "keywords": "Phần mềm và công cụ thiết kế bảng mạch điện tử PCB - - Altium"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Altium",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "PCB Design Software & Tools - Altium",
+        "description": "PCB Design Software & Tools - Altium",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "275",
+    "legacyId": 275,
+    "parentId": "247",
+    "slug": "geoslope",
+    "name": "GEOSLOPE",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/7669_geoslope_geostudio_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 7,
+    "status": "draft",
+    "seo": {
+      "title": "GEOSLOPE - GeoStudio giải pháp phần mềm địa kỹ thuật công trình",
+      "description": "GEOSLOPE - GeoStudio giải pháp phần mềm địa kỹ thuật công trình",
+      "keywords": "GEOSLOPE - GeoStudio giải pháp phần mềm địa kỹ thuật công trình"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "GEOSLOPE",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "GEOSLOPE - GeoStudio geotechnical analysis with the new multiple section workflow.",
+        "description": "GEOSLOPE - GeoStudio geotechnical analysis with the new multiple section workflow.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "282",
+    "legacyId": 282,
+    "parentId": "247",
+    "slug": "utilities--communication",
+    "name": "Utilities & Communication",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/21554_utilities_communication_networks_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 10,
+    "status": "published",
+    "seo": {
+      "title": "Bentley's Utilities & Communication Networks Software",
+      "description": "Bentley's Utilities & Communication Networks Software",
+      "keywords": "Bentley's Utilities & Communication Networks Software"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Utilities & Communication",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley's Utilities & Communication Networks Software",
+        "description": "Bentley's Utilities & Communication Networks Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "276",
+    "legacyId": 276,
+    "parentId": "247",
+    "slug": "reality--spatial-modeling",
+    "name": "Reality & Spatial Modeling",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/22266_reality_spatial_modeling_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Reality and Spatial Modeling - Mang dữ liệu thực tế trong thế giới thực vào dự án của bạn",
+      "description": "Reality and Spatial Modeling - Mang dữ liệu thực tế trong thế giới thực vào dự án của bạn",
+      "keywords": "Reality and Spatial Modeling - Mang dữ liệu thực tế trong thế giới thực vào dự án của bạn"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Reality & Spatial Modeling",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Reality and Spatial Modeling - Bring Real-World Reality Data To Your Project",
+        "description": "Reality and Spatial Modeling - Bring Real-World Reality Data To Your Project",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "280",
+    "legacyId": 280,
+    "parentId": "247",
+    "slug": "geotechnical-engineering",
+    "name": "Geotechnical Engineering",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/644_bentley_geotechnical_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Giải pháp phần mềm địa kỹ thuật công trình của Bentley (PLAXIS, GeoStudio, gINT, OpenGround , Application Bundles)",
+      "description": "Giải pháp phần mềm địa kỹ thuật công trình của Bentley (PLAXIS, GeoStudio, gINT, OpenGround , Application Bundles)",
+      "keywords": "Giải pháp phần mềm địa kỹ thuật công trình của Bentley (PLAXIS, GeoStudio, gINT, OpenGround , Application Bundles)"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Geotechnical Engineering",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley Geotechnical Engineering & Analysis Software (PLAXIS, GeoStudio, gINT, OpenGround , Application Bundles)",
+        "description": "Bentley Geotechnical Engineering & Analysis Software (PLAXIS, GeoStudio, gINT, OpenGround , Application Bundles)",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "277",
+    "legacyId": 277,
+    "parentId": "218",
+    "slug": "hexagon",
+    "name": "Hexagon",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/19333_1_intergraphsmart3d_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Hexagon - Cung cấp các giải pháp công nghệ nhằm tự chủ cho một tương lai bền vững",
+      "description": "Hexagon - Cung cấp các giải pháp công nghệ nhằm tự chủ cho một tương lai bền vững",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Hexagon",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Hexagon - Empowering an autonomous, sustainable future | Hexagon",
+        "description": "Hexagon - Empowering an autonomous, sustainable future | Hexagon",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "278",
+    "legacyId": 278,
+    "parentId": "218",
+    "slug": "aveva",
+    "name": "AVEVA",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/16369_aveva_logo.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "AVEVA - Hãng phần mềm hàng đầu cho các ngành công nghiệp",
+      "description": "AVEVA - Hãng phần mềm hàng đầu cho các ngành công nghiệp",
+      "keywords": "AVEVA - Hãng phần mềm hàng đầu cho các ngành công nghiệp"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "AVEVA",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "AVEVA - Global Leader in Industrial Software",
+        "description": "AVEVA - Global Leader in Industrial Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "279",
+    "legacyId": 279,
+    "parentId": "247",
+    "slug": "cad--visualization",
+    "name": "CAD & Visualization",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/12989_bentley_microstation_cad_solutions.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "Giải pháp CAD & Visualization của hãng Bentley",
+      "description": "Giải pháp CAD & Visualization của hãng Bentley",
+      "keywords": "Giải pháp CAD & Visualization của hãng Bentley"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "CAD & Visualization",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley Solutions's CAD & Visualization",
+        "description": "Bentley Solutions's CAD & Visualization",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "281",
+    "legacyId": 281,
+    "parentId": "247",
+    "slug": "civil--bridge-design",
+    "name": "Civil & Bridge Design",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/31036_bentleys_bridge_civil_design_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm thiết kế cầu và cơ sở hạ tầng giao thông của Bentley",
+      "description": "Phần mềm thiết kế cầu và cơ sở hạ tầng giao thông của Bentley",
+      "keywords": "Phần mềm thiết kế cầu và cơ sở hạ tầng giao thông của Bentley"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Civil & Bridge Design",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley's Civil & Bridge Design and Analysis Software",
+        "description": "Bentley's Civil & Bridge Design and Analysis Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "284",
+    "legacyId": 284,
+    "parentId": "247",
+    "slug": "building--plant-design",
+    "name": "Building & Plant Design",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/31963_openground_banner_1.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 8,
+    "status": "published",
+    "seo": {
+      "title": "Building & Plant Design - Phần mềm thiết kế nhà và nhà máy của hãng Bentley",
+      "description": "Building & Plant Design - Phần mềm thiết kế nhà và nhà máy của hãng Bentley",
+      "keywords": "Building & Plant Design - Phần mềm thiết kế nhà và nhà máy của hãng Bentley"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Building & Plant Design",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Building and Plant Design Software Solutions",
+        "description": "Building and Plant Design Software Solutions",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "285",
+    "legacyId": 285,
+    "parentId": "247",
+    "slug": "hydraulics--hydrology",
+    "name": "Hydraulics & Hydrology",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/26576_hydraulics_hydrology_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Các giải pháp phần mềm cho cấp & thoát nước của hãng Bentley",
+      "description": "Các giải pháp phần mềm cho cấp & thoát nước của hãng Bentley",
+      "keywords": "Các giải pháp phần mềm cho cấp & thoát nước của hãng Bentley"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Hydraulics & Hydrology",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Deliver high-quality water, wastewater, and stormwater projects",
+        "description": "Deliver high-quality water, wastewater, and stormwater projects",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "286",
+    "legacyId": 286,
+    "parentId": "219",
+    "slug": "cype",
+    "name": "CYPE",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/26575_cype_banner_2023.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "CYPE Structures giải pháp phần mềm cho các chuyên gia kết cấu",
+      "description": "CYPE Structures giải pháp phần mềm cho các chuyên gia kết cấu",
+      "keywords": "CYPE Structures giải pháp phần mềm cho các chuyên gia kết cấu"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "CYPE",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "CYPE Structures Solutions FOR PROFESSIONALS",
+        "description": "CYPE Structures Solutions FOR PROFESSIONALS",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "287",
+    "legacyId": 287,
+    "parentId": "219",
+    "slug": "phan-mem-mo-phong",
+    "name": "Phần mềm mô phỏng",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/17667_phan_mem_mo_phong_banner.png",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm mô phỏng",
+      "description": "Phần mềm mô phỏng",
+      "keywords": "Phần mềm mô phỏng"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Simulation software",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Simulation software",
+        "description": "Simulation software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "288",
+    "legacyId": 288,
+    "parentId": "247",
+    "slug": "asset-performance",
+    "name": "Asset Performance",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/6251_ebookmeetassetwiseen.pdf",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 10,
+    "status": "published",
+    "seo": {
+      "title": "Asset Performance - Phần mềm tăng hiệu suất tài sản",
+      "description": "Asset Performance - Phần mềm tăng hiệu suất tài sản",
+      "keywords": "Asset Performance - Phần mềm tăng hiệu suất tài sản"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Asset Performance",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Asset Performance - asset performance software",
+        "description": "Asset Performance - asset performance software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "290",
+    "legacyId": 290,
+    "parentId": "230",
+    "slug": "bentley-solutions",
+    "name": "Bentley Solutions",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/14796_footersolutionairportcoordination.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Bentley Solutions for Cities, Campuses & Airports, Electric Utilities, Energy Production, Mining, Rail & Transit, Roads & Bridges, Water Utilities",
+      "description": "Các giải pháp của Bentley cho thành phố thông minh, ngành điện, xây dựng, năng lượng, sân bay, cầu đường, đập và khai khoáng",
+      "keywords": ""
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Bentley Solutions",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Bentley Solutions for Cities, Campuses & Airports, Electric Utilities, Energy Production, Mining, Rail & Transit, Roads & Bridges, Water Utilities",
+        "description": "Bentley Solutions for Cities, Campuses & Airports, Electric Utilities, Energy Production, Mining, Rail & Transit, Roads & Bridges, Water Utilities",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "291",
+    "legacyId": 291,
+    "parentId": "219",
+    "slug": "midas",
+    "name": "MIDAS",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/25702_midas_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 8,
+    "status": "published",
+    "seo": {
+      "title": "Phần mềm MIDAS cho ngành cầu, xây dựng, địa kỹ thuật và cơ khí",
+      "description": "Phần mềm MIDAS cho ngành cầu, xây dựng, địa kỹ thuật và cơ khí",
+      "keywords": "Phần mềm MIDAS cho ngành cầu, xây dựng, địa kỹ thuật và cơ khí"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "MIDAS",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "MIDAS Software for bridge, building, geotechnical and mechanical industry",
+        "description": "MIDAS Software for bridge, building, geotechnical and mechanical industry",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "292",
+    "legacyId": 292,
+    "parentId": "242",
+    "slug": "bimcollab",
+    "name": "BIMcollab",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/27137_bimcollab_zoom_baner.jpeg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "BIMcollab dẫn đầu trong ngành thúc đẩy sự hợp tác BIM trong suốt vòng đời của các dự án tòa nhà hoặc cơ sở hạ tầng",
+      "description": "BIMcollab dẫn đầu trong ngành thúc đẩy sự hợp tác BIM trong suốt vòng đời của các dự án tòa nhà hoặc cơ sở hạ tầng",
+      "keywords": "BIMcollab dẫn đầu trong ngành thúc đẩy sự hợp tác BIM trong suốt vòng đời của các dự án tòa nhà hoặc cơ sở hạ tầng"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "BIMcollab",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "BIMcollab is the industry leader in driving BIM collaboration throughout the lifecycle of buildings or infrastructure",
+        "description": "BIMcollab is the industry leader in driving BIM collaboration throughout the lifecycle of buildings or infrastructure",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "293",
+    "legacyId": 293,
+    "parentId": "230",
+    "slug": "ekahau",
+    "name": "Ekahau",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 6,
+    "status": "published",
+    "seo": {
+      "title": "Ekahau - Thiết kế, Tối ưu hóa, Phân tích phổ và Xử lý sự cố Wi-Fi trong công trình",
+      "description": "Ekahau - Thiết kế, Tối ưu hóa, Phân tích phổ và Xử lý sự cố Wi-Fi trong công trình",
+      "keywords": "Ekahau - Thiết kế, Tối ưu hóa, Phân tích phổ và Xử lý sự cố Wi-Fi trong công trình"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Ekahau",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Ekahau - Wi-Fi Design, Optimization, Spectrum Analysis & Troubleshooting for Building",
+        "description": "Ekahau - Wi-Fi Design, Optimization, Spectrum Analysis & Troubleshooting for Building",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "294",
+    "legacyId": 294,
+    "parentId": "219",
+    "slug": "seequent-1",
+    "name": "Seequent",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Seequent - Giải pháp cho ngành khai thác mỏ, dân dụng, môi trường và năng lượng",
+      "description": "Seequent - Giải pháp cho ngành khai thác mỏ, dân dụng, môi trường và năng lượng",
+      "keywords": "Seequent - Giải pháp cho ngành khai thác mỏ, dân dụng, môi trường và năng lượng"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Seequent",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Seequent - Solutions for the mining, civil, environmental & energy industries",
+        "description": "Seequent - Solutions for the mining, civil, environmental & energy industries",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "295",
+    "legacyId": 295,
+    "parentId": "218",
+    "slug": "cad",
+    "name": "CAD",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Các giải pháp phần mềm CAD",
+      "description": "Các giải pháp phần mềm CAD",
+      "keywords": "Các giải pháp phần mềm CAD"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "CAD",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "CAD software solutions",
+        "description": "CAD software solutions",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "296",
+    "legacyId": 296,
+    "parentId": "230",
+    "slug": "railway-solutions",
+    "name": "Railway solutions",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/32696_high_speed_rails.jpeg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Các giải pháp cho đường sắt tốc độ cao và tàu điện ngầm",
+      "description": "Các giải pháp cho đường sắt tốc độ cao và tàu điện ngầm",
+      "keywords": "Các giải pháp cho đường sắt tốc độ cao và tàu điện ngầm"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Railway solutions",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Technological solutions for high speed railways and metro",
+        "description": "Technological solutions for high speed railways and metro",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "297",
+    "legacyId": 297,
+    "parentId": "243",
+    "slug": "prokon",
+    "name": "Prokon",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Prokon - Phần mềm phân tích và thiết kế kỹ thuật kết cấu",
+      "description": "Prokon - Phần mềm phân tích và thiết kế kỹ thuật kết cấu",
+      "keywords": "Prokon - Phần mềm phân tích và thiết kế kỹ thuật kết cấu"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Prokon",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Prokon - Structural Engineering Analysis and Design Software",
+        "description": "Prokon - Structural Engineering Analysis and Design Software",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "298",
+    "legacyId": 298,
+    "parentId": "242",
+    "slug": "nemetschek",
+    "name": "Nemetschek",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/22444_the_nemetschek_banner.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Nemetschek Group là tập đoàn phần mềm hàng đầu của Đức, chuyên cung cấp các giải pháp kỹ thuật số cho ngành kiến trúc, kỹ thuật xây dựng (AEC/O) và ngành công nghiệp truyền thông, giải trí.",
+      "description": "Nemetschek Group là tập đoàn phần mềm hàng đầu của Đức, chuyên cung cấp các giải pháp kỹ thuật số cho ngành kiến trúc, kỹ thuật xây dựng (AEC/O) và ngành công nghiệp truyền thông, giải trí.",
+      "keywords": "Nemetschek Group là tập đoàn phần mềm hàng đầu của Đức, chuyên cung cấp các giải pháp kỹ thuật số cho ngành kiến trúc, kỹ thuật xây dựng (AEC/O) và ngành công nghiệp truyền thông, giải trí."
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Nemetschek",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "The Nemetschek Group has been successfully driving the digitalization of the AEC/O and media industry for over half a century.",
+        "description": "The Nemetschek Group has been successfully driving the digitalization of the AEC/O and media industry for over half a century.",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "299",
+    "legacyId": 299,
+    "parentId": "230",
+    "slug": "ai-solutions",
+    "name": "AI Solutions",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/13886_aitrongxaydung_copy.jpg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Giải pháp AI cho ngành công nghiệp và xây dựng",
+      "description": "Giải pháp AI cho ngành công nghiệp và xây dựng",
+      "keywords": "Giải pháp AI cho ngành công nghiệp và xây dựng"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "AI Solutions",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "AI Solutions for Construction",
+        "description": "AI Solutions for Construction",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "301",
+    "legacyId": 301,
+    "parentId": "218",
+    "slug": "cadprofi",
+    "name": "CADprofi",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "/uploads/products/1494367455_cadprofi_2027_animated.jpeg",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "CADprofi giải pháp ứng dụng CAD hoạt động trên nền tảng AutoCAD, BricsCAD, GstarCAD, progeCAD, ZWCAD và các phần mềm khác.",
+      "description": "CADprofi giải pháp ứng dụng CAD hoạt động trên nền tảng AutoCAD, BricsCAD, GstarCAD, progeCAD, ZWCAD và các phần mềm khác.",
+      "keywords": "CADprofi giải pháp ứng dụng CAD hoạt động trên nền tảng AutoCAD, BricsCAD, GstarCAD, progeCAD, ZWCAD và các phần mềm khác."
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "CADprofi",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "CADprofi CAD applications working in the AutoCAD, BricsCAD, GstarCAD, progeCAD, ZWCAD and others",
+        "description": "CADprofi CAD applications working in the AutoCAD, BricsCAD, GstarCAD, progeCAD, ZWCAD and others",
+        "keywords": ""
+      }
+    }
+  },
+  {
+    "id": "302",
+    "legacyId": 302,
+    "parentId": "230",
+    "slug": "common-data-environment-cde",
+    "name": "Common Data Environment (CDE)",
+    "summary": "",
+    "descriptionHtml": "",
+    "bannerUrl": "",
+    "showProductsInMenu": true,
+    "showHome": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Giải pháp Common Data Environment (CDE)",
+      "description": "Common Data Environment (CDE) là một nền tảng hoặc cơ chế lưu trữ tập trung dùng để thu thập, quản lý, phân phối và chia sẻ tất cả dữ liệu, tài liệu, mô hình BIM của một dự án xây dựng",
+      "keywords": "Giải pháp Common Data Environment (CDE)"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Common Data Environment (CDE)",
+      "summary": "",
+      "descriptionHtml": "",
+      "seo": {
+        "title": "Common Data Environment (CDE) Solutions",
+        "description": "A Common Data Environment (CDE) is a centralized platform or storage mechanism used to collect, manage, distribute, and share all data, documents, and BIM models for a construction project.",
+        "keywords": ""
+      }
+    }
+  }
+]

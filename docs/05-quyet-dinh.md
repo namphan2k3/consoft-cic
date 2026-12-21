@@ -30,3 +30,7 @@
 ## ADR-007: Kế Thừa Nhận Diện Cấu Trúc `consoft.vn` & Kiểm Duyệt Đối Chiếu Chrome DevTools MCP
 - **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
 - **Quyết định:** Mục tiêu chuyển đổi là nâng cấp tech stack + đổi logo **CIC Since 1990** + đổi tông màu theo `cic-web` (`#EA580C` / `#0B1B36`), **giữ nguyên bố cục nhận diện đặc trưng** để khách hàng nhận ra ngay website `consoft.vn` (Header 2 tầng, menu dính 3 cấp, Hero slider 8 slide, lưới SP nổi bật 3×2, chi tiết SP **7 tab** kèm scrollspy & sub-tab ảnh, marquee Khách hàng, Footer 4 cột HN+HCM, Drawer `HOTLINE <<` bên phải). Sửa dứt điểm các lỗi cũ đã phát hiện (WOW.js ẩn row 2, menu đè chữ, map Lê Đại Hành sai, link `hinh-anh.html` rỗng, duplicate insert ở `download()`, PureChat script, XSS/CAPTCHA cũ). Mọi mẫu trang bắt buộc so sánh song song với `https://consoft.vn` qua Chrome DevTools MCP.
+
+## ADR-008: Proxy Media Di Sản Chỉ Đọc (`/uploads/[...path]`) & Cached FS Mock Loader
+- **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
+- **Quyết định:** Trong Phase 2 (`DATA_SOURCE=mock`), ảnh/PDF cũ `/uploads/**` được phục vụ chỉ đọc từ `${LEGACY_DATA_ROOT}/httpdocs/uploads` qua Route Handler `src/app/uploads/[...path]/route.ts` (có chặn traversal và file thực thi) thay vì nhân bản 2,3 GB vào `public/`. Các `mock.repo.ts` dùng `src/lib/mock-loader.ts` (`fs.readFileSync` + cache bộ nhớ) để tránh làm phình Webpack bundle.

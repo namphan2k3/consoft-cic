@@ -1,0 +1,35 @@
+{
+  "siteName": "Công ty cổ phần Công nghệ và Tư vấn CIC",
+  "siteNameEn": "CIC Technology and Consultancy JSC",
+  "seoTitle": "Công ty Cổ phần Công nghệ và Tư vấn CIC - Nhịp bước cùng công nghệ",
+  "seoTitleEn": "CIC Technology and Consultancy JSC​ - Keeping pace with technology",
+  "seoDescription": "Cung cấp các phần mềm CSI(SAP2000, ETABS, SAFE...), Bentley(PLAXIS, SACS, MOSES, GeoStudio, OpenRail, OpenBridge, OpenRoads, iTwin..), IDEA StatiCa, enjiCAD, Graitec, Shipma...",
+  "seoDescriptionEn": "Provide software of CSI(SAP2000, ETABS, SAFE...), Bentley(PLAXIS, SACS, MOSES, GeoStudio, OpenRail, OpenBridge, OpenRoads, iTwin..), IDEA StatiCa, enjiCAD, Graitec, Shipma...",
+  "seoKeywords": "CSI(SAP2000, ETABS, SAFE...), Bentley(PLAXIS, SACS, MOSES, GeoStudio, OpenRail, OpenBridge, OpenRoads, iTwin..), IDEA StatiCa, enjiCAD, Graitec, Shipma",
+  "seoKeywordsEn": "CSI(SAP2000, ETABS, SAFE...), Bentley(PLAXIS, SACS, MOSES, GeoStudio, OpenRail, OpenBridge, OpenRoads, iTwin..), IDEA StatiCa, enjiCAD, Graitec, Shipma",
+  "hotline": "085 999 9698",
+  "hotlineSecondary": "+84 88 691 6666",
+  "telephone": "+84 243974 6798",
+  "email": "cic.dcs@cic.com.vn",
+  "facebookUrl": "https://www.facebook.com/CICTechnologyandConsultancyVN/",
+  "youtubeUrl": "https://www.youtube.com/channel/UCVrD2Lw1V96ggdwQNs87qEQ",
+  "zaloUrl": "https://zalo.me/0859999698",
+  "hnOffice": {
+    "title": "CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ TƯ VẤN CIC",
+    "titleEn": "CIC TECHNOLOGY & CONSULTANCY JSC",
+    "address": "VG Building, 235 Nguyễn Trãi, Khương Đình, Hà Nội",
+    "addressEn": "VG Building, 235 Nguyen Trai, Khuong Dinh Ward, Hanoi City",
+    "telephone": "+84 243974 6798",
+    "hotline": "085 999 9698",
+    "email": "cic.dcs@cic.com.vn"
+  },
+  "hcmOffice": {
+    "title": "Chi nhánh Thành phố Hồ Chí Minh",
+    "titleEn": "Ho Chi Minh Branch",
+    "address": "36 Nguyễn Huy Lượng, P. Bình Thạnh, Tp HCM",
+    "addressEn": "36 Nguyen Huy Luong, Binh Thanh Ward, Ho Chi Minh City",
+    "telephone": "+84 28 6289 9022",
+    "fax": "+84 28 6289 9033",
+    "email": "cichcm@cic.com.vn"
+  }
+}

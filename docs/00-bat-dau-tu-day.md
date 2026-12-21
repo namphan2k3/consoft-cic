@@ -24,7 +24,8 @@ Giao diện (Server/Client)  →  service.ts  →  repository.ts  →  mock.repo
 | Kiến trúc 3 lớp `UI → service → repository` | `03-kien-truc.md` |
 | Bảng tiến độ 5 Phase (Phase 0..4) | `04-task-board.md` |
 | Hồ sơ quyết định kiến trúc & phạm vi (ADRs) | `05-quyet-dinh.md` |
-| Đặc tả chức năng Storefront | `06-chuc-nang-he-thong.md` & `features/01..04.md` |
+| Đặc tả chức năng Storefront & từng module | `06-chuc-nang-he-thong.md` & `features/01..04.md` |
+| Tài liệu module ETL & Dữ liệu di sản (`ADR-008`) | `features/01-etl-va-du-lieu-di-san.md` |
 | **Nhật ký phiên làm việc bắt buộc** | `07-nhat-ky-lam-viec.md` |
 | Lộ trình Bảo mật Zero-Trust & SEO 3 cấp | `08-security-and-seo-roadmap.md` |
 | **Nhật ký Update Production (`consoft_web`)** | `11-nhat-ky-update-production.md` |

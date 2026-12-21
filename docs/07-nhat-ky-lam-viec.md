@@ -15,6 +15,21 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 14:45] – Phase 2A (Task 2.1 & 2.2): ETL Dữ Liệu Thật, Media Proxy & 9 Module 3 Lớp
+- **Phạm vi thay đổi:**
+  - Hoàn tất `scripts/etl-legacy-to-mock.py` (parse SQL + byte-accurate PHP `unserialize()` + sanitize HTML + bỏ secrets). Xuất 12 file JSON (43,99 MB UTF-8 sạch, lọc 211 spam `contacts`, giữ 2.509 clean leads, 677 redirects `.html`, `0` thẻ `<script>`, đánh dấu `test`/`abc` là `draft`, sửa dấu backtick thừa ở SEO title SAP2000).
+  - Thêm `src/lib/sanitize-html.ts`, `src/lib/i18n.ts`, `src/lib/mock-loader.ts`, và proxy media chỉ đọc `src/app/uploads/[...path]/route.ts` (ADR-008).
+  - Triển khai đủ 5 file kiến trúc 3 lớp cho 9 thực thể (`categories`, `products`, `articles`, `pages`, `banners`, `partners`, `supports`, `settings`, `leads`), đăng ký vào `src/lib/repo-factory.ts`, và thêm `POST /api/leads`.
+  - Tạo module doc `docs/features/01-etl-va-du-lieu-di-san.md`, thêm ADR-008, cập nhật `docs/00`, `04`, `11`.
+  - Viết unit test `tests/unit/etl-and-services.test.ts`.
+- **Kết quả kiểm thử:**
+  - `npm run security:secrets`: PASSED (126 file trong Git, 0 secrets).
+  - `npm run typecheck`: PASSED (0 lỗi).
+  - `npm run lint`: PASSED (`No ESLint warnings or errors`).
+  - `npm test`: PASSED (`2/2` file, `18/18` tests — gồm `governance.test.ts` + `etl-and-services.test.ts`).
+  - `npm run build`: PASSED (Next.js 14.2.35 compiled successfully, routes `/`, `/_not-found`, `/api/leads`, `/uploads/[...path]`, `D:` còn trống 1.48 GB).
+- **Việc tiếp theo:** Triển khai Phase 2B (Global Shell đúng nhận diện `consoft.vn` + Storefront `T01..T09` VI/EN + đối chiếu song song bằng Chrome DevTools MCP).
+
 ## [2026-12-21 14:25] – Phân Tích Chức Năng Thực Tế `consoft.vn` (Code + Live MCP) & Khóa Rule Kế Thừa Nhận Diện
 - **Phạm vi thay đổi:**
   - Đọc toàn bộ frontend controllers/views PHP thực tế (`header.php`, `slider.php`, `home.php`, `footer.php`, `indexcontroller.php`, `products.php`, `products/detail.php`, `productfromcategory.php`, `products_by_categories.php`, `news/listnews.php`, `contact.php`, `vote.php`).

@@ -5,6 +5,10 @@
 
 ---
 
+## [2026-12-21] – Wave 2A: Thêm ETL Pipeline, Route `/uploads/[...path]` & `POST /api/leads`
+- **Phạm vi:** Thêm `scripts/etl-legacy-to-mock.py` (chỉ đọc `D:\Workspace\consoft\db\consoft_db.sql`), Route Handler `src/app/uploads/[...path]/route.ts` (chặn traversal & file thực thi, `ADR-008`), và `POST /api/leads` (Zod validation + honeypot anti-spam).
+- **Tác động Production DB:** Chưa tác động Production DB (`DATA_SOURCE=mock`). Lưu ý khi lên Phase 3: đổi `/uploads/[...path]` sang Storage `consoft-media` và nối `dbLeadRepo` + rate-limit/Turnstile + SMTP mới.
+
 ## [2026-12-21] – Khởi tạo cấu hình môi trường & Quy hoạch schema cô lập `consoft_web`
 - **Phạm vi:** Thiết lập `.env.example` (khai báo `SUPABASE_DB_SCHEMA=consoft_web`, `SUPABASE_STORAGE_BUCKET=consoft-media`, `LEGACY_DATA_ROOT=D:/Workspace/consoft`), Production Env Guard (`src/lib/env.ts`) và quy ước migration tại `supabase/migrations/0000_readme.md`.
 - **Tác động Production DB:** Chưa có migration SQL nào được chạy; Production `consoft.vn` hiện tại hoàn toàn không bị tác động.

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "1",
+    "legacyId": 1,
+    "fullName": "Mr. Trần Tuấn",
+    "region": "north",
+    "phone": "085 999 9698",
+    "phoneHref": "tel:0859999698",
+    "email": "tuandinh@cic.com.vn",
+    "zalo": "https://zalo.me/0859999698",
+    "sortOrder": 1,
+    "status": "published"
+  },
+  {
+    "id": "16",
+    "legacyId": 16,
+    "fullName": "Ms. Hiền Phạm",
+    "region": "north",
+    "phone": "0949 249 315",
+    "phoneHref": "tel:0949249315",
+    "email": "hien.pham@cic.com.vn",
+    "zalo": "https://zalo.me/0949249315",
+    "sortOrder": 2,
+    "status": "published"
+  },
+  {
+    "id": "14",
+    "legacyId": 14,
+    "fullName": "Mr. Trần Tuấn",
+    "region": "south",
+    "phone": "085 999 9698",
+    "phoneHref": "tel:0859999698",
+    "email": "tuandinh@cic.com.vn",
+    "zalo": "https://zalo.me/0859999698",
+    "sortOrder": 3,
+    "status": "draft"
+  },
+  {
+    "id": "17",
+    "legacyId": 17,
+    "fullName": "Mr. Chí Chung",
+    "region": "south",
+    "phone": "0945 285 978",
+    "phoneHref": "tel:0945285978",
+    "email": "chungnc@cic.com.vn",
+    "zalo": "https://zalo.me/0945285978",
+    "sortOrder": 4,
+    "status": "published"
+  },
+  {
+    "id": "20",
+    "legacyId": 20,
+    "fullName": "Mr. Anh Tuấn",
+    "region": "north",
+    "phone": "0913 347 960",
+    "phoneHref": "tel:0913347960",
+    "email": "",
+    "zalo": "https://zalo.me/0913347960",
+    "sortOrder": 5,
+    "status": "published"
+  },
+  {
+    "id": "19",
+    "legacyId": 19,
+    "fullName": "Mr.Huỳnh Thái",
+    "region": "south",
+    "phone": "0909 361 463",
+    "phoneHref": "tel:0909361463",
+    "email": "huynhthai@cic.com.vn",
+    "zalo": "https://zalo.me/0909361463",
+    "sortOrder": 6,
+    "status": "published"
+  },
+  {
+    "id": "22",
+    "legacyId": 22,
+    "fullName": "Mrs. Hoàng Yến",
+    "region": "north",
+    "phone": "0934 045 088",
+    "phoneHref": "tel:0934045088",
+    "email": "yennth@cic.com.vn",
+    "zalo": "https://zalo.me/0934045088",
+    "sortOrder": 7,
+    "status": "published"
+  }
+]

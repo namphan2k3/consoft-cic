@@ -1,0 +1,146 @@
+[
+  {
+    "id": "1",
+    "legacyId": 1,
+    "parentId": null,
+    "slug": "tin-tuc",
+    "name": "Tin tức",
+    "isNewsRoot": true,
+    "sortOrder": 0,
+    "status": "published",
+    "seo": {
+      "title": "Tin tức",
+      "description": "Tin tức",
+      "keywords": "Tin tức"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "News",
+      "seo": {
+        "title": "News",
+        "description": "News",
+        "keywords": "News"
+      }
+    }
+  },
+  {
+    "id": "42",
+    "legacyId": 42,
+    "parentId": null,
+    "slug": "gioi-thieu",
+    "name": "Giới thiệu",
+    "isNewsRoot": false,
+    "sortOrder": 1,
+    "status": "published",
+    "seo": {
+      "title": "Giới thiệu",
+      "description": "Giới thiệu",
+      "keywords": "Giới thiệu"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "About us",
+      "seo": {
+        "title": "0",
+        "description": "",
+        "keywords": "About us"
+      }
+    }
+  },
+  {
+    "id": "43",
+    "legacyId": 43,
+    "parentId": null,
+    "slug": "co-cau-to-chuc",
+    "name": "Cơ cấu - Tổ chức",
+    "isNewsRoot": false,
+    "sortOrder": 2,
+    "status": "published",
+    "seo": {
+      "title": "Cơ cấu - Tổ chức",
+      "description": "Cơ cấu - Tổ chức",
+      "keywords": "Cơ cấu - Tổ chức"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Organization Structure",
+      "seo": {
+        "title": "Organization Structure",
+        "description": "Organization Structure",
+        "keywords": "Organization Structure"
+      }
+    }
+  },
+  {
+    "id": "44",
+    "legacyId": 44,
+    "parentId": null,
+    "slug": "nang-luc-kinh-nghiem",
+    "name": "Năng lực - Kinh nghiệm",
+    "isNewsRoot": false,
+    "sortOrder": 3,
+    "status": "published",
+    "seo": {
+      "title": "Năng lực - Kinh nghiệm",
+      "description": "Năng lực - Kinh nghiệm",
+      "keywords": "Năng lực - Kinh nghiệm"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Competence and Experience",
+      "seo": {
+        "title": "Competence and Experience",
+        "description": "Competence and Experience",
+        "keywords": "Competence and Experience"
+      }
+    }
+  },
+  {
+    "id": "45",
+    "legacyId": 45,
+    "parentId": null,
+    "slug": "cac-thanh-tuu-dat-duoc",
+    "name": "Các thành tựu đạt được",
+    "isNewsRoot": false,
+    "sortOrder": 4,
+    "status": "published",
+    "seo": {
+      "title": "Các thành tựu đạt được",
+      "description": "Các thành tựu đạt được",
+      "keywords": "Các thành tựu đạt được"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "Some achievements",
+      "seo": {
+        "title": "Some achievements",
+        "description": "Some achievements",
+        "keywords": "Some achievements"
+      }
+    }
+  },
+  {
+    "id": "46",
+    "legacyId": 46,
+    "parentId": null,
+    "slug": "cac-hoat-dong-cua-cong-ty",
+    "name": "Các hoạt động của công ty",
+    "isNewsRoot": false,
+    "sortOrder": 5,
+    "status": "published",
+    "seo": {
+      "title": "Các hoạt động của công ty",
+      "description": "Các hoạt động của công ty",
+      "keywords": "Các hoạt động của công ty"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "name": "The company's operations",
+      "seo": {
+        "title": "The company's operations",
+        "description": "The company's operations",
+        "keywords": "The company's operations"
+      }
+    }
+  }
+]

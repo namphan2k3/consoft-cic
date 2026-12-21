@@ -27,8 +27,8 @@
 
 ## Phase 2: ETL Mock JSON & Storefront Động Song Ngữ (`DATA_SOURCE=mock`)
 *(Kế hoạch chi tiết: `docs/superpowers/plans/2026-12-21-phase-2-storefront-mockup-plan.md`)*
-- [ ] ⬜ Task 2.1: Viết script ETL (`scripts/etl-legacy-to-mock.py`) xuất dữ liệu thật sạch VN/EN từ `D:\Workspace\consoft\db\consoft_db.sql` vào `src/mocks/data/*.json` (sanitize HTML, giải mã PHP `serialize` của `configs`, lọc spam `contacts`, loại `<script>` PureChat).
-- [ ] ⬜ Task 2.2: Xây dựng đủ 5 file kiến trúc 3 lớp cho các thực thể (`categories`, `products`, `articles`, `pages`, `banners`, `partners`, `supports`, `settings`, `leads`).
+- [x] ✅ Task 2.1: Viết script ETL (`scripts/etl-legacy-to-mock.py`) xuất dữ liệu thật sạch VN/EN từ `D:\Workspace\consoft\db\consoft_db.sql` vào `src/mocks/data/*.json` (sanitize HTML, giải mã PHP `serialize` của `configs`/`products`/`factories`, lọc 211 spam `contacts`, loại `<script>` PureChat, `0` leak script). Docs: `docs/features/01-etl-va-du-lieu-di-san.md`.
+- [x] ✅ Task 2.2: Xây dựng đủ 5 file kiến trúc 3 lớp cho 9 thực thể (`categories`, `products`, `articles`, `pages`, `banners`, `partners`, `supports`, `settings`, `leads`), proxy media `/uploads/[...path]`, `POST /api/leads`, `src/lib/sanitize-html.ts`, `src/lib/i18n.ts` và unit test (`tests/unit/etl-and-services.test.ts`).
 - [ ] ⬜ Task 2.3: Dựng Layout & UI Components dùng chung (Header 3 chế độ + bộ chuyển ngôn ngữ `VI/EN`, Mega-menu danh mục phần mềm, Footer CIC Since 1990, Widget hỗ trợ Bắc/Nam).
 - [ ] ⬜ Task 2.4: Dựng đầy đủ trang Storefront VI (`/`) & EN (`/en`) theo ma trận `T01..T10`.
 - [ ] ⬜ Task 2.5: Hoàn thiện toàn bộ 301 Redirects `.html` động, SEO metadata (`hreflang`), `sitemap.ts`, `robots.ts` & Visual Audit Desktop/Mobile.

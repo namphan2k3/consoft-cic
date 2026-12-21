@@ -1,0 +1,89 @@
+[
+  {
+    "id": "45",
+    "legacyId": 45,
+    "slug": "footer",
+    "title": "Thông tin footer - liên hệ",
+    "contentHtml": "",
+    "extraJson": {
+      "hnHtml": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">C&Ocirc;NG TY CỔ PHẦN C&Ocirc;NG NGHỆ V&Agrave; TƯ VẤN CIC</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Địa chỉ: VG Building, 235 Nguyễn Tr&atilde;i, Khương Đ&igrave;nh, H&agrave; Nội</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Điện thoại: +84 243974 6798 - Hotline: <a href=\"Tel: 085 999 9698\">085 999 9698</a>&nbsp;</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Email: cic.dcs@cic.com.vn<br />\r\n\tWebsite: www.cic.com.vn | www.consoft.vn</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Bản quyền C&ocirc;ng ty CP C&ocirc;ng nghệ v&agrave; Tư vấn CIC</span></span></div>",
+      "hnHtmlEn": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">CIC TECHNOLOGY &amp; CONSULTANCY JSC</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Add:&nbsp;VG Building, 235 Nguyen Trai, Khuong Dinh Ward, Hanoi City</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Tel:&nbsp;</span></span><span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">+84 243974 6798</span><span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">&nbsp;- Hotline +84 85 999 9698&nbsp;</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Email: cic.dcs@cic.com.vn</span></span><br />\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Website: www.cic.com.vn | www.consoft.vn</span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Copyright by CIC&nbsp;</span></span></div>",
+      "hcmHtml": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Chi nh&aacute;nh Th&agrave;nh phố Hồ Ch&iacute; Minh</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">36 Nguyễn Huy Lượng , P.B&igrave;nh Thạnh, Tp HCM</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Điện thoại: +84 28 6289 9022</span></span><br />\r\n\t<div>\r\n\t\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Fax: +84 28 6289 9033 Email: cichcm@cic.com.vn</span></span></div>\r\n</div>\r\n<div>\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Website: www.cic.com.vn | www.consoft.vn</span></div>",
+      "hcmHtmlEn": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Ho Chi Minh Branch</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">36 Nguyen Huy Luong - Binh Thanh Ward - Ho Chi Minh City</span></span></div>\r\n<div>\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Điện thoại: +84 28 6289 9022</span></div>\r\n<div>\r\n\t<div>\r\n\t\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Fax: +84 28 6289 9033</span><span style=\"font-size: 14px;\"><span style=\"font-family: arial, helvetica, sans-serif;\">&nbsp;Email: cichcm@cic.com.vn</span></span></div>\r\n</div>\r\n<div>\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Website: www.cic.com.vn | www.consoft.vn</span></div>"
+    },
+    "status": "published",
+    "seo": {
+      "title": "Thông tin footer",
+      "description": "Thông tin footer",
+      "keywords": "Thông tin footer"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "title": "Contacts",
+      "contentHtml": "",
+      "seo": {
+        "title": "Contacts",
+        "description": "Information ...",
+        "keywords": "Contacts"
+      }
+    }
+  },
+  {
+    "id": "47",
+    "legacyId": 47,
+    "slug": "hotline",
+    "title": "Hotline",
+    "contentHtml": "<table border=\"0\" cellpadding=\"5\" cellspacing=\"0\">\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center; vertical-align: top;\">\r\n\t\t\t\t<div>\r\n\t\t\t\t\t<span style=\"font-size:18px;\"><span style=\"font-family:arial,helvetica,sans-serif;\"><span font-size:=\"\" helvetica=\"\" letter-spacing:=\"\" lucida=\"\" microsoft=\"\" san=\"\" sans=\"\" segoe=\"\" white-space-collapse:=\"\">+<span style=\"letter-spacing: 0.2px; white-space-collapse: preserve;\">84 859999698</span><br />\r\n\t\t\t\t\t+84 886916666</span></span></span></div>\r\n\t\t\t</td>\r\n\t\t\t<td>\r\n\t\t\t\t<span style=\"font-size:22px;\"><a href=\"https://zalo.me/0859999698\"><img alt=\"\" src=\"/uploads/lien he zalo.jpeg\" style=\"width: 45px; height: 45px; margin-left: 10px; margin-right: 10px;\" /></a></span></td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>",
+    "extraJson": {
+      "hnHtml": "",
+      "hnHtmlEn": "",
+      "hcmHtml": "",
+      "hcmHtmlEn": ""
+    },
+    "status": "published",
+    "seo": {
+      "title": "Hotline",
+      "description": "Hotline",
+      "keywords": "Hotline"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "title": "Hotline",
+      "contentHtml": "<table border=\"0\" cellpadding=\"5\" cellspacing=\"0\">\r\n\t<tbody>\r\n\t\t<tr>\r\n\t\t\t<td style=\"text-align: center; vertical-align: top;\">\r\n\t\t\t\t<div>\r\n\t\t\t\t\t<span style=\"font-size:18px;\"><span style=\"font-family:arial,helvetica,sans-serif;\"><span font-size:=\"\" helvetica=\"\" letter-spacing:=\"\" lucida=\"\" microsoft=\"\" san=\"\" sans=\"\" segoe=\"\" white-space-collapse:=\"\">+<span style=\"letter-spacing: 0.2px; white-space-collapse: preserve;\">84 859999698</span><br />\r\n\t\t\t\t\t+84 886916666</span></span></span></div>\r\n\t\t\t</td>\r\n\t\t\t<td>\r\n\t\t\t\t<span style=\"font-size:22px;\"><a href=\"https://zalo.me/0859999698\"><img alt=\"\" src=\"/uploads/lien he zalo.jpeg\" style=\"width: 45px; height: 45px; margin-left: 10px; margin-right: 10px;\" /></a></span></td>\r\n\t\t</tr>\r\n\t</tbody>\r\n</table>",
+      "seo": {
+        "title": "Hotline",
+        "description": "Hotline",
+        "keywords": "Hotline"
+      }
+    }
+  },
+  {
+    "id": "48",
+    "legacyId": 48,
+    "slug": "contact",
+    "title": "Liên hệ",
+    "contentHtml": "",
+    "extraJson": {
+      "hnHtml": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">C&Ocirc;NG TY CỔ PHẦN C&Ocirc;NG NGHỆ V&Agrave; TƯ VẤN CIC</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Địa chỉ: VG Building, 235 Nguyễn Tr&atilde;i, Khương Đ&igrave;nh, H&agrave; Nội</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Điện thoại: +84 243974 6798 - Hotline: <a href=\"Tel: 085 999 9698\">085 999 9698</a>&nbsp;</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Email: cic.dcs@cic.com.vn<br />\r\n\tWebsite: www.cic.com.vn | www.consoft.vn</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Bản quyền C&ocirc;ng ty CP C&ocirc;ng nghệ v&agrave; Tư vấn CIC</span></span></div>",
+      "hnHtmlEn": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">CIC TECHNOLOGY &amp; CONSULTANCY JSC</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Add:&nbsp;VG Building, 235 Nguyen Trai, Khuong Dinh Ward, Hanoi City</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Tel:&nbsp;</span></span><span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">+84 243974 6798</span><span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">&nbsp;- Hotline +84 85 999 9698&nbsp;</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Email: cic.dcs@cic.com.vn</span></span><br />\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Website: www.cic.com.vn | www.consoft.vn</span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Copyright by CIC&nbsp;</span></span></div>",
+      "hcmHtml": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Chi nh&aacute;nh Th&agrave;nh phố Hồ Ch&iacute; Minh</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">36 Nguyễn Huy Lượng , P.B&igrave;nh Thạnh, Tp HCM</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Điện thoại: +84 28 6289 9022</span></span><br />\r\n\t<div>\r\n\t\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Fax: +84 28 6289 9033 Email: cichcm@cic.com.vn</span></span></div>\r\n</div>\r\n<div>\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Website: www.cic.com.vn | www.consoft.vn</span></div>",
+      "hcmHtmlEn": "<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">Ho Chi Minh Branch</span></span></div>\r\n<div>\r\n\t<span style=\"font-size:14px;\"><span style=\"font-family:arial,helvetica,sans-serif;\">36 Nguyen Huy Luong - Binh Thanh Ward - Ho Chi Minh City</span></span></div>\r\n<div>\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Điện thoại: +84 28 6289 9022</span></div>\r\n<div>\r\n\t<div>\r\n\t\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Fax: +84 28 6289 9033</span><span style=\"font-size: 14px;\"><span style=\"font-family: arial, helvetica, sans-serif;\">&nbsp;Email: cichcm@cic.com.vn</span></span></div>\r\n</div>\r\n<div>\r\n\t<span style=\"font-family: arial, helvetica, sans-serif; font-size: 14px;\">Website: www.cic.com.vn | www.consoft.vn</span></div>"
+    },
+    "status": "published",
+    "seo": {
+      "title": "Liên hệ - Công ty Cổ phần Công nghệ và Tư vấn CIC",
+      "description": "Thông tin liên hệ Công ty Cổ phần Công nghệ và Tư vấn CIC - Cung cấp giải pháp phần mềm bản quyền kết cấu và xây dựng.",
+      "keywords": "liên hệ cic, contact cic, consoft"
+    },
+    "enStatus": "legacy_import",
+    "enData": {
+      "title": "Contact",
+      "contentHtml": "",
+      "seo": {
+        "title": "Contact - CIC Technology and Consultancy JSC",
+        "description": "Contact information for CIC Technology and Consultancy JSC.",
+        "keywords": "contact cic, consoft"
+      }
+    }
+  }
+]
