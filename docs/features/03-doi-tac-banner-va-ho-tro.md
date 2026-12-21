@@ -1,7 +1,6 @@
-# Feature 03 – Banner, Đối Tác & Hỗ Trợ Kinh Doanh
+# Feature 03 – Hero Slider, Khách Hàng Marquee & Drawer Hotline Bắc/Nam
 
-- **Nguồn dữ liệu di sản:** `ads_groups` (4), `ads` (20), `partners` (45), `supports` (7).
-- **Nghiệp vụ chính:**
-  - **Banners:** Slide trang chủ (`hero_slide`) và banner trang trong (`inner_banner`) đọc động từ `banners`, hỗ trợ ảnh/video và link điều hướng VN/EN.
-  - **Đối tác (`partners`):** Lưới logo 45 hãng công nghệ/đối tác trên trang chủ & trang giới thiệu.
-  - **Hỗ trợ kinh doanh (`supports`):** Hiển thị theo 2 vùng miền Bắc (`north`) / Nam (`south`). Bỏ hoàn toàn biểu tượng/liên kết Skype & Yahoo cũ, thay bằng nút gọi điện (`tel:`), Email (`mailto:`) và Zalo.
+- **Nguồn dữ liệu thật:** `ads` (`gid=2`: 8 slide, `gid=8`: banner trang trong), `partners` (45 logo), `supports` (7 chuyên viên).
+- **Hero Slider trang chủ:** Full-width 8 slide, ảnh nền + tiêu đề/mô tả + nút `Xem chi tiết` cam CIC `#EA580C` + dots + prev/next + hỗ trợ bàn phím.
+- **Dải `KHÁCH HÀNG CỦA CHÚNG TÔI`:** Marquee chạy ngang liên tục 45 logo đối tác (`partners`), hover để dừng, tương thích `prefers-reduced-motion`.
+- **Drawer `HOTLINE <<` nổi bên mép phải:** Tab cam CIC `#EA580C` bấm mở danh sách hỗ trợ **Miền Bắc** (`region="north"`) và **Miền Nam** (`region="south"`). Thay icon Skype cũ bằng **Điện thoại / Zalo / Email**.

@@ -1,11 +1,14 @@
-# Feature 01 – Sản Phẩm & Danh Mục Phần Mềm
+# Feature 01 – Sản Phẩm, Danh Mục Đa Cấp & Trang Chi Tiết 7 Tab
 
-- **Nguồn dữ liệu di sản:** `product_categories` (67), `products` (284), `factories` (518 → `product_tabs`), `categories_factory` (80), `product_vote` (17).
-- **Nghiệp vụ chính:**
-  - Cây danh mục đa cấp `parentId` (lọc bỏ/đánh dấu nháp các danh mục test như `test`, `ABC` sau khi xác nhận với người dùng).
-  - Bộ lọc kết hợp thời gian thực: tìm kiếm tiếng Việt bỏ dấu, chọn danh mục con, sắp xếp 3 tầng (`sortOrder`, `updatedAt`, `createdAt`).
-  - Trang chi tiết sản phẩm (`/san-pham/[category]/[slug]` & `/en/products/[category]/[slug]`):
-    - Hiển thị thông tin tổng quan, mã phần mềm, video YouTube nhúng, nút **Yêu cầu báo giá / tư vấn** tự truyền `?interest=<slug>`.
-    - Các tab chi tiết/tính năng lấy từ `product_tabs` (`factories`), render qua sanitizer an toàn `.legacy-html-content`.
-    - Đánh giá sản phẩm (1–5 sao) không cần đăng nhập (giới hạn tần suất).
-  - Song ngữ đầy đủ VN / EN từ `vn_*` & `en_*`.
+- **Nguồn dữ liệu thật:** `product_categories` (67 → menu chính 3 cấp), `products` (284), `factories` (518 → **tính năng + sub-tab ảnh**).
+- **Trang chủ (`SẢN PHẨM NỔI BẬT`):** 6 SP có `home = 1` xếp lưới **3×2**, hiện `avatar` + `name - dacdiem`. Sửa lỗi WOW.js ẩn hàng 2.
+- **Trang Danh mục (`/san-pham/[category]`):** Banner ngang (`category.avatar` fallback `inner_banner`), tiêu đề, lưới 3 cột sản phẩm (gồm cả danh mục con). Thêm tìm kiếm/lọc bỏ dấu gọn gàng.
+- **Trang Chi tiết Sản phẩm (`/san-pham/[category]/[slug]`) — BẮT BUỘC giữ đủ 7 Tab dính cố định:**
+  1. **Tổng quan (`#details`):** Nội dung `descriptionHtml` (sanitized).
+  2. **Tính năng (`#feature`):** Danh sách mục từ `product_features` (`factories`), thanh pill mục lục con sticky + scrollspy, mỗi mục có nội dung HTML + **sub-tab ảnh/chú thích** (`subTabsJson` từ `unserialize(factories.properties)`).
+  3. **Tài liệu (`#compare`):** Danh sách PDF/ảnh từ `products.documentsJson` (`properties.vn_files`/`en_files`).
+  4. **Video (`#watch`):** Nhúng YouTube responsive từ `videoEmbedHtml` (`linkyoutube`).
+  5. **Cấu hình (`#config`):** Yêu cầu hệ thống từ `systemConfigHtml` (`vn_feature`/`en_feature`).
+  6. **Dùng thử (`#try`):** Form đăng ký bản dùng thử → `POST /api/leads` (`leadType="trial"`), sửa lỗi insert trùng 2 lần.
+  7. **Báo giá (`#pricing`):** Form yêu cầu báo giá → `POST /api/leads` (`leadType="pricing"`), sửa lỗi typo `type="sublit"`.
+- *Loại bỏ:* template `products_by_categories.php` (Lioa cũ), giỏ hàng `shopping.php`, `vote.php` ghi file tĩnh.

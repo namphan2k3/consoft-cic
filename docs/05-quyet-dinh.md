@@ -26,3 +26,7 @@
 ## ADR-006: Bảo Toàn SEO Bằng 301 Redirects & Làm Sạch HTML Di Sản
 - **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
 - **Quyết định:** Ánh xạ 301 toàn bộ URL `.html` sống từ 2017 sang route App Router sạch. Mọi HTML CKEditor cũ (đặc biệt `<script>` PureChat ở `static_pages` id=45) phải qua sanitizer trước khi render hoặc lưu DB.
+
+## ADR-007: Kế Thừa Nhận Diện Cấu Trúc `consoft.vn` & Kiểm Duyệt Đối Chiếu Chrome DevTools MCP
+- **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
+- **Quyết định:** Mục tiêu chuyển đổi là nâng cấp tech stack + đổi logo **CIC Since 1990** + đổi tông màu theo `cic-web` (`#EA580C` / `#0B1B36`), **giữ nguyên bố cục nhận diện đặc trưng** để khách hàng nhận ra ngay website `consoft.vn` (Header 2 tầng, menu dính 3 cấp, Hero slider 8 slide, lưới SP nổi bật 3×2, chi tiết SP **7 tab** kèm scrollspy & sub-tab ảnh, marquee Khách hàng, Footer 4 cột HN+HCM, Drawer `HOTLINE <<` bên phải). Sửa dứt điểm các lỗi cũ đã phát hiện (WOW.js ẩn row 2, menu đè chữ, map Lê Đại Hành sai, link `hinh-anh.html` rỗng, duplicate insert ở `download()`, PureChat script, XSS/CAPTCHA cũ). Mọi mẫu trang bắt buộc so sánh song song với `https://consoft.vn` qua Chrome DevTools MCP.

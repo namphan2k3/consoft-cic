@@ -1,9 +1,13 @@
-# Feature 04 – Giới Thiệu, Trang Tĩnh & Form Liên Hệ
+# Feature 04 – Liên Hệ (HN + TP.HCM), Form Tư Vấn & Chân Trang 4 Cột
 
-- **Nguồn dữ liệu di sản:** `static_pages` (3), `configs` (3), `contacts` (2.720 → lọc spam nạp `leads`).
-- **Nghiệp vụ chính:**
-  - Trang tĩnh động (`/gioi-thieu/[slug]`, `/en/about/[slug]`): Tuyển dụng, Dịch vụ bảo trì, Chính sách bảo mật... **Bắt buộc gỡ bỏ `<script>` PureChat** nhúng sẵn trong `static_pages.id=45`.
-  - Trang Liên hệ (`/lien-he`, `/en/contact`): Thông tin pháp nhân CIC từ `siteConfig` / `settingsService`, bản đồ VG Building, danh sách chuyên viên Bắc/Nam.
-  - Form yêu cầu tư vấn/báo giá:
-    - Phase 2 (`mock`): Validate Zod, hiển thị xem trước và tùy chọn tải file tóm tắt `.txt`.
-    - Phase 3 (`db`): `POST /api/leads` chống spam honeypot/Turnstile/rate-limit, lưu `consoft_web.leads` và gửi email SMTP mới.
+- **Nguồn dữ liệu thật:** `static_pages` (`footer` HN/HCM, `hotline`, `contact`), `configs.general`, `contacts` (2.720 → lọc spam nạp `leads`).
+- **Trang Liên hệ (`/lien-he`, `/en/contact`):**
+  - Banner ngang + Form liên hệ (Họ tên, SĐT, Email, Địa chỉ, Nội dung) gửi `POST /api/leads` (`leadType="contact"`).
+  - **2 cột văn phòng:** Trụ sở **Hà Nội** (`VG Building, 235 Nguyễn Trãi, Khương Đình`) & **Chi nhánh TP.HCM** (`36 Nguyễn Huy Lượng, P. Bình Thạnh`).
+  - **Sửa lỗi bản đồ Hà Nội:** Đổi từ địa chỉ cũ `37 Phố Lê Đại Hành` sang đúng `VG Building, 235 Nguyễn Trãi`.
+- **Footer 4 cột trên nền `brand-footer` (`#060F20`):**
+  1. `Giới thiệu` (5 mục từ `article_categories`, bỏ link rỗng `hinh-anh.html`).
+  2. `Danh mục` (6 danh mục gốc, **sửa lỗi `href=""`** trên web cũ).
+  3. `Liên hệ — Trụ sở Hà Nội` (đọc từ `siteConfig` / `settingsService`).
+  4. `Chi nhánh TP.HCM` (đọc từ `siteConfig.contact.hcmBranch` / `settingsService`).
+- **Bảo mật:** Gỡ bỏ hoàn toàn `<script>` PureChat ở `static_pages.id=45`, bỏ `define.php`, bỏ SMTP cũ `email_acount`, bỏ Facebook/Twitter/G+ script 2016.

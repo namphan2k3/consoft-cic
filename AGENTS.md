@@ -49,10 +49,19 @@ File này được nạp tự động vào ngữ cảnh ở **mọi lượt làm
 - **Font cục bộ duy nhất:** `Noto Sans` (`src/app/fonts/NotoSans-Regular.ttf`, `NotoSans-Bold.ttf`).
 - **4 Cấp Nút Bấm Chuẩn:** `.btn-cic`, `.btn-cic-secondary`, `.btn-cic-white`, `.btn-cic-outline-white`.
 
-### 3.2. Đồng Bộ 3 Chế Độ Header
-1. **`transparent`:** Trang chủ (`/`), trang Hub Sản phẩm có banner tối.
-2. **`navy` (`bg-brand-navy`):** Trang Hub Tin tức (`/tin-tuc`), Đào tạo (`/dao-tao`).
-3. **`light` (`bg-white` + `border-b border-line`):** Chi tiết sản phẩm, chi tiết bài viết, Liên hệ, Giới thiệu tĩnh, `not-found.tsx`, `error.tsx`.
+### 3.2. Đồng Bộ Chế Độ Thanh Điều Hướng
+1. **Top Utility Bar (nền trắng `bg-white`):** Logo **CIC Since 1990** + Tên công ty + 2 Hotline + Zalo + Ô tìm kiếm + Icon Facebook/YouTube.
+2. **Sticky Navigation Bar (`bg-brand-navy` `#0B1B36` chữ trắng, active/hover nhấn `bg-brand-primary` `#EA580C`):** Icon Trang chủ + Tin tức + 6 danh mục gốc từ `categories` (`PM Kết cấu`, `Bentley`, `CAD-CAM`, `BIM Tools`, `Solutions`, `SP khác`) có menu đa cấp 3 tầng + Liên hệ + Bộ chuyển ngôn ngữ **VI / EN**.
+
+### 3.3. Nguyên Tắc Kế Thừa Nhận Diện `consoft.vn` (Visual Identity Continuity — BẮT BUỘC)
+- **Mục tiêu dự án:** Chuyển đổi tech stack sang Next.js 14 / TypeScript / PostgreSQL, thay đổi **logo sang CIC Since 1990** và **tông màu sang chuẩn CIC (`#EA580C` / `#0B1B36`)**, đồng thời sửa lỗi & làm sạch giao diện hiện đại hơn — **NHƯNG người dùng quen thuộc phải nhận ra ngay đây chính là website `consoft.vn`**.
+- **Bắt buộc giữ nguyên cấu trúc nhận diện cốt lõi:**
+  1. **Header 2 tầng** (Utility bar trắng + Sticky menu ngang màu `brand-navy` có dropdown 3 cấp sạch, không chồng lấp).
+  2. **Trang chủ (`/`):** Full-width **Hero Slider** (8 slide: ảnh + tiêu đề + mô tả + nút `Xem chi tiết` cam CIC + dots + prev/next) → Khối **SẢN PHẨM NỔI BẬT** (*"Công nghệ cho một thế giới tốt đẹp hơn"*, lưới **3 cột × 2 hàng** gồm 6 sản phẩm, sửa triệt để lỗi WOW.js ẩn hàng 2) → Dải **KHÁCH HÀNG CỦA CHÚNG TÔI** (logo marquee chạy ngang mượt).
+  3. **Trang Chi tiết Sản phẩm:** Banner ngang đầu trang → **Thanh 7 Tab dính cố định (Sticky)**: `Tổng quan | Tính năng | Tài liệu | Video | Cấu hình | Dùng thử | Báo giá`. Bên trong tab `Tính năng` giữ cơ chế thanh pill mục lục con sticky + scrollspy + **sub-tab ảnh/chú thích** từ `factories.properties`.
+  4. **Footer 4 cột** trên nền `brand-footer` (`#060F20`): `Giới thiệu` (5 mục thật, bỏ link rỗng `hinh-anh.html`), `Danh mục` (6 danh mục gốc), `Liên hệ — Trụ sở Hà Nội` (`VG Building, 235 Nguyễn Trãi`), `Chi nhánh TP.HCM` (`36 Nguyễn Huy Lượng, P. Bình Thạnh`).
+  5. **Drawer `HOTLINE <<` nổi bên mép phải màn hình:** Mở danh sách hỗ trợ kinh doanh 2 miền Bắc/Nam (thay Skype cũ bằng SĐT / Zalo / Email).
+- **Cấm:** Tự ý biến `consoft.vn` thành layout landing page hoàn toàn xa lạ (vd bỏ Hero Slider, bỏ lưới 3×2 Sản phẩm nổi bật, gộp/bỏ 7 tab chi tiết sản phẩm, bỏ dải Khách hàng hoặc bỏ cột Chi nhánh TP.HCM ở Footer).
 
 ---
 
@@ -67,6 +76,6 @@ File này được nạp tự động vào ngữ cảnh ở **mọi lượt làm
 
 ## 5. Cổng Nghiệm Thu (`/before-commit`)
 1. Chạy `npm run ci:gate` (`security:secrets` + `typecheck` + `lint --max-warnings=0` + `vitest run`) đạt **0 lỗi, 0 cảnh báo**.
-2. Khi làm giao diện (Phase 2 & Phase 4): Chạy **Visual Audit bằng Chrome DevTools MCP** ở cả Desktop (`1440x900`) và Mobile (`375x812`) cho cả `/...` (VI) và `/en/...` (EN).
+2. Khi làm giao diện (Phase 2 & Phase 4): **BẮT BUỘC dùng Chrome DevTools MCP** mở đối chiếu song song `https://consoft.vn` và `http://localhost:3030` ở cả Desktop (`1440x900`) và Mobile (`375x812`) cho từng mẫu trang chính (Trang chủ, Danh mục, Chi tiết SP 7 Tab, Tin tức, Liên hệ), cả VI và EN, đảm bảo giữ nguyên cấu trúc nhận diện và hết lỗi cũ.
 3. Cập nhật `docs/04-task-board.md` và ghi phiên làm việc vào `docs/07-nhat-ky-lam-viec.md` (kèm `docs/11-nhat-ky-update-production.md` nếu chạm DB/Env/Deploy).
 4. **Git Commit Message:** Tiếng Anh theo chuẩn Conventional Commits (`feat(...)`, `fix(...)`, `docs(...)`, `refactor(...)`, `test(...)`, `chore(...)`).

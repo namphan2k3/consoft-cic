@@ -15,6 +15,16 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 14:25] – Phân Tích Chức Năng Thực Tế `consoft.vn` (Code + Live MCP) & Khóa Rule Kế Thừa Nhận Diện
+- **Phạm vi thay đổi:**
+  - Đọc toàn bộ frontend controllers/views PHP thực tế (`header.php`, `slider.php`, `home.php`, `footer.php`, `indexcontroller.php`, `products.php`, `products/detail.php`, `productfromcategory.php`, `products_by_categories.php`, `news/listnews.php`, `contact.php`, `vote.php`).
+  - Dùng **Chrome DevTools MCP** mở và chụp screenshot trực tiếp `https://consoft.vn/`, `/csi/sap2000.html`, `/pm-ket-cau.html`, `/tin-tuc.html`, `/hinh-anh.html` ở `1440×900`.
+  - Cập nhật `src/config/site.ts` (bổ sung Hotline 2, Zalo, đầy đủ Chi nhánh TP.HCM `36 Nguyễn Huy Lượng`).
+  - Khóa chặt rule **Visual Identity Continuity** + **so sánh song song bằng Chrome DevTools MCP** vào `AGENTS.md`, `.agent/rules/{01,03,04}.md`, `.agent/workflows/visual-audit.md`, `docs/05-quyet-dinh.md` (ADR-007).
+  - Cập nhật chính xác toàn bộ phân tích chức năng, cấu trúc 7 tab SP, menu thực tế từ `product_categories`, danh sách 10 lỗi cũ cần sửa và code chết loại bỏ vào `docs/{01,02,06}.md`, `docs/features/01..04.md`, `docs/templates/ui-templates-matrix.md` và Plan Phase 2.
+- **Kết quả kiểm thử:** Chạy `npm run ci:gate` ngay sau khi cập nhật.
+- **Việc tiếp theo:** Chờ người dùng duyệt báo cáo phân tích chức năng rồi triển khai Phase 2 (Task 2.1 ETL → Task 2.5 MCP Visual Audit đối chiếu song song).
+
 ## [2026-12-21 14:15] – Phase 0 & Phase 1: Khởi tạo Base Next.js, Design Tokens CIC, Rules, Docs & Governance Gate
 - **Phạm vi thay đổi:**
   - Hoàn tất Phase 0 (kiểm toán 32 bảng MySQL cũ, `routes.php`, chốt 6 ADRs trong `docs/05-quyet-dinh.md`).

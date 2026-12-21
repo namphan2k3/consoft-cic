@@ -1,16 +1,23 @@
-# Ma Trận Template Giao Diện (`T01..T10`)
+# Ma Trận Template Giao Diện `consoft-web` (Đối Chiếu 1:1 `consoft.vn`)
 
-Mọi template áp dụng bố cục sắc cạnh (`rounded-none`), khung `.wrap` (`1280px`), font `Noto Sans`, bảng màu CIC (`#EA580C` / `#0B1B36`) và logo **CIC Since 1990**.
+> Giữ nguyên cấu trúc nhận diện để khách quen nhận ra ngay `consoft.vn`. Chỉ nâng cấp tech stack, sửa lỗi UX/responsive và áp dụng **bảng màu CIC (`#EA580C` / `#0B1B36` / `#060F20`) + logo CIC Since 1990**.
 
-| Mã | Route VI / EN | Header Variant | Cấu trúc chính |
+## Khung Dùng Chung Mọi Trang (Global Shell)
+1. **Top Utility Bar (trắng):** Logo **CIC Since 1990** + Tên công ty (`#0B1B36`) + 2 Hotline (`+84 859999698`, `+84 886916666`) + Zalo + Ô tìm kiếm + Icon Facebook/YouTube.
+2. **Sticky Nav Bar (`bg-brand-navy` `#0B1B36`, hover/active `bg-brand-primary` `#EA580C`):** Home + Tin tức + 6 danh mục gốc (`PM Kết cấu`, `Bentley`, `CAD-CAM`, `BIM Tools`, `Solutions`, `SP khác`) dropdown 3 cấp sạch (không đè chữ) + Liên hệ + cờ **VI / EN**.
+3. **Dải `KHÁCH HÀNG CỦA CHÚNG TÔI`:** Marquee ngang 45 logo `partners`.
+4. **Footer 4 cột (`bg-brand-footer` `#060F20`):** Giới thiệu (5 mục) | Danh mục (6 mục có link thật) | Trụ sở Hà Nội | Chi nhánh TP.HCM.
+5. **Drawer `HOTLINE <<` nổi bên mép phải (`bg-brand-primary`):** Mở danh sách chuyên viên Bắc/Nam (Điện thoại / Zalo / Email).
+
+## Danh Sách Template Trang (`T01..T09`)
+| Mã | Route VI / EN | Chuẩn đối chiếu `consoft.vn` | Cấu trúc chính |
 | :--- | :--- | :--- | :--- |
-| T01 | `/` · `/en` | `transparent` | Hero Slider, Lưới danh mục phần mềm cốt lõi, Sản phẩm nổi bật, Tin tức mới, Lưới đối tác, Contact Band |
-| T02 | `/san-pham` · `/en/products` | `transparent` | Banner tối, Lưới danh mục gốc & con nổi bật, thanh tìm kiếm nhanh |
-| T03 | `/san-pham/[category]` · `/en/products/[category]` | `transparent` | Sidebar cây danh mục đa cấp + lọc/tìm kiếm bỏ dấu + lưới sản phẩm |
-| T04 | `/san-pham/[category]/[slug]` · `/en/products/[category]/[slug]` | `light` | Breadcrumb, Tổng quan + CTA báo giá, Hệ thống Tab tính năng (`product_tabs`), Video, Vote, SP liên quan |
-| T05 | `/tin-tuc` · `/en/news` | `navy` | Masthead Navy `#0B1B36`, lọc chuyên mục, tìm kiếm live, Editorial Top + lưới bài viết |
-| T06 | `/tin-tuc/[slug]` · `/en/news/[slug]` | `light` | Breadcrumb, bài đọc `max-w-[780px]`, HTML sanitize, bài viết liên quan |
-| T07 | `/dao-tao` · `/en/training` | `navy` | Masthead Navy, danh sách khóa đào tạo/dịch vụ |
-| T08 | `/gioi-thieu/[slug]` · `/en/about/[slug]` | `light` | Breadcrumb, nội dung trang tĩnh HTML sanitize |
-| T09 | `/lien-he` · `/en/contact` | `light` | Thông tin VG Building, bản đồ, Hotline Bắc/Nam, Form yêu cầu tư vấn |
-| T10 | `/tim-kiem` · `/en/search` | `light` | Kết quả hợp nhất sản phẩm + bài viết theo từ khóa bỏ dấu |
+| T01 | `/` · `/en` | `https://consoft.vn/` | Hero Slider 8 slide → `SẢN PHẨM NỔI BẬT` (lưới 3×2 hiện ngay đủ 6 SP) |
+| T02 | `/san-pham` · `/en/products` | `/du-an.html` | Hub toàn bộ danh mục phần mềm |
+| T03 | `/san-pham/[category]` · `/en/products/[category]` | `/pm-ket-cau.html` | Banner ngang → Tiêu đề danh mục → Lưới 3 cột SP (+ lọc nhanh bỏ dấu) |
+| T04 | `/san-pham/[category]/[slug]` · `/en/products/[category]/[slug]` | `/csi/sap2000.html` | Banner SP → **7 Tab Sticky** (`Tổng quan \| Tính năng \| Tài liệu \| Video \| Cấu hình \| Dùng thử \| Báo giá`) + pill scrollspy & sub-tab ảnh |
+| T05 | `/tin-tuc` · `/en/news` | `/tin-tuc.html` | Banner ngang → Tiêu đề → Lưới 3 cột bài viết + phân trang (+ tìm kiếm bỏ dấu) |
+| T06 | `/tin-tuc/[slug]` · `/en/news/[slug]` | `/tin-tuc/*.html` | Banner → Chi tiết bài viết `max-w-[780px]` + HTML sanitize + bài liên quan |
+| T07 | `/gioi-thieu/[slug]` · `/en/about/[slug]` | `/*/gt-*.html` | 5 mục Giới thiệu từ Footer & trang tĩnh |
+| T08 | `/lien-he` · `/en/contact` | `/lien-he.html` | Banner → Form Liên hệ → 2 cột **Hà Nội + TP.HCM** kèm **2 bản đồ đúng địa chỉ** |
+| T09 | `/tim-kiem` · `/en/search` | `/tim-kiem.html` | Kết quả hợp nhất sản phẩm + bài viết bỏ dấu (VN/EN) |
