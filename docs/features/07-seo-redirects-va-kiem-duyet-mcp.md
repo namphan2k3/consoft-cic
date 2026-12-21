@@ -48,5 +48,14 @@
   - `/tin-tuc` (`overflowX=false`): hiển thị đúng dãy nút số **tròn** (`border-radius: 9999px`) **`1` `2` `3` `4` `5` `6` `Sau` `Cuối`** (`/tin-tuc?page=32`), và khi sang `/tin-tuc?page=2` có đủ `Đầu` / `Trước` / `1` / **`2`** / `3..6` / `Sau` / `Cuối`.
   - `/` (`overflowX=false`): thanh **`Hỗ trợ trực tuyến`** góc dưới phải (`269×39px`, 3 icon `Chat` / `Email` / `Phone`, `overlaps=false` với `HOTLINE <<` ở `y=307`); mở khung hiển thị rõ Hotline, Zalo, Email và form gửi thẳng vào `POST /api/leads`, đóng bằng `Escape`.
 
-## 7. Ghi Chú Tinh Chỉnh Sau Audit
+## 7. Kiểm Duyệt Tọa Độ `HOTLINE <<`, Chống Đè Widget & Tỷ Lệ Banner (2026-12-21)
+- Đối chiếu song song `https://consoft.vn` vs `http://localhost:3030` (`vw=1444`, `vh=732`):
+  - `HOTLINE <<`: `w=56px`, `h=55px`, **`distanceFromBottom=100px`** (khớp `55px` & `bottom: 100px` của `consoft.vn`); không che mũi tên Hero (`y=316..356`) và cách thanh `Hỗ trợ trực tuyến` (`y=693..732`) `61px`.
+  - Cơ chế tự đóng chéo `cic:floating-open`: bấm `Hỗ trợ trực tuyến` khi `HOTLINE <<` đang mở → `hotlineAutoClosed=true`, `supportOpened=true`.
+  - Hero Slider: `h=420px` khớp bản gốc, khử lặp `title === description`.
+  - Ô search TopBar: placeholder `"Tìm kiếm..."` hiển thị đầy đủ không cắt cụt.
+  - Banner riêng `/san-pham/pm-ket-cau`: `1920×500` → `1429×372` (`ratioMatch=true`, không cắt mép).
+  - Footer cột Chi nhánh TP.HCM: đã bổ sung dòng Website `www.cic.com.vn | www.consoft.vn` (`hcmHasWebsite=true`).
+
+## 8. Ghi Chú Tinh Chỉnh Sau Audit
 - Có thể đổi `loading="eager"` cho logo đầu tiên của `PartnerMarquee` và iframe Google Maps trên `/lien-he` nếu muốn chụp fullPage hiện ngay tức thì (hiện đang tối ưu hiệu năng bằng `loading="lazy"` mặc định).

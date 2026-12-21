@@ -7,8 +7,24 @@ interface PageBannerProps {
 }
 
 export function PageBanner({ imageUrl, title, showTitle = true }: PageBannerProps) {
+  if (!showTitle && imageUrl) {
+    return (
+      <div className="w-full overflow-hidden bg-brand-navy">
+        <Image
+          src={imageUrl}
+          alt={title}
+          width={1600}
+          height={380}
+          unoptimized
+          priority
+          className="h-auto max-h-[420px] w-full object-cover"
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="relative h-[200px] w-full overflow-hidden bg-brand-navy sm:h-[260px] md:h-[300px]">
+    <div className="relative h-[200px] w-full overflow-hidden bg-brand-navy sm:h-[260px] md:h-[280px]">
       {imageUrl && (
         <Image
           src={imageUrl}

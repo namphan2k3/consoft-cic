@@ -158,6 +158,10 @@ export function SiteFooter({
                   {hcm.email}
                 </a>
               </p>
+              <p className="flex items-center gap-2">
+                <Globe className="h-4 w-4 shrink-0 text-brand-primary-border" />
+                <span>www.cic.com.vn | www.consoft.vn</span>
+              </p>
             </div>
           </div>
         </div>

@@ -15,6 +15,21 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 16:31] – Sửa Tọa Độ `HOTLINE <<`, Chống Đè Widget & Khớp Tỷ Lệ `consoft.vn`
+- **Phạm vi thay đổi:**
+  - `src/components/layout/hotline-drawer.tsx`: đưa từ `top-[42%] z-40` về đúng **`bottom-[100px] right-0 z-[45] w-[56px]`** khớp `consoft.vn`, giới hạn `max-h-[calc(100vh-190px)]`, thêm tự đóng chéo qua sự kiện `cic:floating-open`.
+  - `src/components/layout/online-support-widget.tsx`: thêm tự đóng chéo qua `cic:floating-open`, `z-[46]` và `max-h-[calc(100vh-80px)] overflow-y-auto` khi mở rộng.
+  - `src/components/sections/hero-slider.tsx`: khớp chiều cao `md:h-[420px]`, khử lặp dòng mô tả khi trùng `title`.
+  - `src/components/ui/page-banner.tsx`: banner riêng (`!showTitle`) giữ nguyên tỷ lệ `h-auto max-h-[420px] w-full` không cắt mép.
+  - `src/components/layout/site-top-bar.tsx`: nới ô search `w-48 xl:w-52`, placeholder gọn `"Tìm kiếm..."` / `"Search..."`.
+  - `src/components/layout/site-footer.tsx`: bổ sung dòng Website `www.cic.com.vn | www.consoft.vn` ở cột Chi nhánh TP.HCM.
+  - Cập nhật `docs/features/{02,03,04,07}*.md` và `CHANGELOG.md`.
+- **Kết quả kiểm thử:**
+  - `npm run ci:gate`: PASSED (0 secret, 0 lỗi TS, 0 cảnh báo ESLint, **22/22 tests**).
+  - `npm run build`: PASSED (23 routes compiled sạch, `/` `2.18 kB / 112 kB FLJS`).
+  - Chrome DevTools MCP (`http://localhost:3030` vs `https://consoft.vn`): xác nhận `distanceFromBottom=100`, `hotlineBtn=56×55`, `heroRect.h=420`, `hotlineAutoClosed=true`, `searchPlaceholder="Tìm kiếm..."`, `hcmHasWebsite=true`, banner `/san-pham/pm-ket-cau` `ratioMatch=true`.
+  - Server local đang chạy sẵn tại `http://localhost:3030/` (`NODE_OPTIONS=--max-old-space-size=512`).
+
 ## [2026-12-21 15:59] – Phân Trang Số Tròn `consoft.vn` & Thanh "Hỗ Trợ Trực Tuyến" Góc Dưới Phải
 - **Phạm vi thay đổi:**
   - Tạo `src/components/ui/pagination-bar.tsx` (dãy số trang tròn `1..6` + `Đầu` / `Trước` / `Sau` / `Cuối` kèm icon `lucide-react`) và thay vào `src/components/pages/news-list-view.tsx`.

@@ -7,8 +7,8 @@
   - `src/components/layout/site-nav-bar.tsx` (Sticky `bg-brand-navy`, Home icon, 6 danh mục gốc, dropdown 3 cấp sạch **không chồng lấp**, **icon quốc kỳ VN/UK thay chữ `VI`/`EN`** giữ nguyên ngữ cảnh trang, Mobile drawer có icon `Home`/`Newspaper`/`PhoneCall`, đóng bằng `Escape`)
   - `src/components/layout/partner-marquee.tsx` (`KHÁCH HÀNG CỦA CHÚNG TÔI`, CSS infinite marquee pause on hover, hỗ trợ `prefers-reduced-motion`)
   - `src/components/layout/site-footer.tsx` (4 cột nền `brand-footer` `#060F20`: Giới thiệu 5 mục, Danh mục 6 link thật kèm `ChevronRight`, Trụ sở HN & Chi nhánh TP.HCM kèm icon `MapPin`, `Phone`, `Printer`, `Mail`, `Globe`)
-  - `src/components/layout/hotline-drawer.tsx` (Tab cam CIC `HOTLINE <<` dính mép phải, nút đóng `ChevronsRight`, tiêu đề `PhoneCall`, Bắc/Nam: `Phone` SĐT / **icon `ZaloIcon` không chữ** / `Mail`)
-  - `src/components/layout/online-support-widget.tsx` (Thanh ngang **`Hỗ trợ trực tuyến`** cố định góc dưới phải kèm 3 icon nhanh `MessageSquare` / `Mail` / `PhoneCall`, mở khung gửi tin nhắn vào `POST /api/leads` + kênh Hotline/Zalo/Email — thay thế an toàn cho PureChat `<script>` cũ)
+  - `src/components/layout/hotline-drawer.tsx` (Tab cam CIC `HOTLINE <<` gọn `w-[56px]` dính **`bottom-[100px] right-0 z-[45]`** khớp `consoft.vn`, nút đóng `ChevronsRight`, tiêu đề `PhoneCall`, Bắc/Nam: `Phone` SĐT / **icon `ZaloIcon` không chữ** / `Mail`, tự đóng khi mở widget khác qua sự kiện `cic:floating-open`)
+  - `src/components/layout/online-support-widget.tsx` (Thanh ngang **`Hỗ trợ trực tuyến`** cố định góc dưới phải `bottom-0`, kèm 3 icon nhanh `MessageSquare` / `Mail` / `PhoneCall`, mở khung gửi tin nhắn vào `POST /api/leads` + kênh Hotline/Zalo/Email — thay thế an toàn cho PureChat `<script>` cũ, tự đóng khi mở `HOTLINE <<`)
 - **Lỗi cũ đã sửa:**
   - Dropdown 3 cấp trong suốt/đè chữ lên nhau & đè Hero Slider.
   - Link cột `Danh mục` ở Footer để rỗng (`href=""`) và link `hinh-anh.html` trả trang trắng.

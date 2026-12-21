@@ -5,6 +5,13 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị nạp dữ liệu vào DB sống (`DATABASE_URL` / `SUPABASE_URL`) và triển khai Phase 4 (CMS `/admin` Zero-Trust).
 
+## [0.3.3] - 2026-12-21
+### Fixed
+- Đưa `HOTLINE <<` về đúng tọa độ `bottom-[100px] right-0` (`w-[56px]`, `z-[45]`) khớp `consoft.vn`, không còn che nội dung giữa trang hay mũi tên Hero; thêm cơ chế tự đóng chéo (`cic:floating-open`) giữa `HOTLINE <<` và thanh `Hỗ trợ trực tuyến`.
+- Khớp chiều cao Hero Slider `420px` và khử lặp tiêu đề/mô tả trên slide.
+- Giữ nguyên tỷ lệ ảnh ở `PageBanner` khi hiển thị banner riêng của danh mục/sản phẩm (`1920×500` không bị cắt mép).
+- Nới ô tìm kiếm TopBar (`w-48 xl:w-52`) + placeholder gọn `"Tìm kiếm..."`; bổ sung dòng Website cột Chi nhánh TP.HCM ở Footer.
+
 ## [0.3.2] - 2026-12-21
 ### Added
 - `src/components/ui/pagination-bar.tsx`: phân trang số **tròn** (`1` `2` `3` `4` `5` `6` + `Đầu` / `Trước` / `Sau` / `Cuối`) khớp nhận diện `https://consoft.vn/tin-tuc.html`.

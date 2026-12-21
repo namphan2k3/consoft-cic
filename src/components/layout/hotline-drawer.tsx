@@ -62,17 +62,30 @@ export function HotlineDrawer({ locale, north, south }: HotlineDrawerProps) {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    const onFloatingOpen = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail !== "hotline") setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("cic:floating-open", onFloatingOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("cic:floating-open", onFloatingOpen);
+    };
   }, []);
 
+  const handleOpen = () => {
+    window.dispatchEvent(new CustomEvent("cic:floating-open", { detail: "hotline" }));
+    setOpen(true);
+  };
+
   return (
-    <div className="fixed right-0 top-[42%] z-40">
+    <div className="fixed bottom-[100px] right-0 z-[45]">
       {!open ? (
         <button
           type="button"
-          onClick={() => setOpen(true)}
-          className="flex flex-col items-center gap-1 bg-brand-primary px-2.5 py-3 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-card transition-all duration-150 hover:-translate-x-0.5 hover:bg-brand-primary-hover"
+          onClick={handleOpen}
+          className="flex w-[56px] flex-col items-center gap-0.5 bg-brand-primary px-1.5 py-2.5 text-[10px] font-bold uppercase tracking-[0.04em] text-white shadow-card transition-all duration-150 hover:-translate-x-0.5 hover:bg-brand-primary-hover"
           aria-expanded={open}
         >
           <span>{t.hotlineTitle}</span>
@@ -95,7 +108,7 @@ export function HotlineDrawer({ locale, north, south }: HotlineDrawerProps) {
               <ChevronsRight className="h-4 w-4" />
             </button>
           </div>
-          <div className="max-h-[65vh] overflow-y-auto p-3.5">
+          <div className="max-h-[calc(100vh-190px)] overflow-y-auto p-3.5">
             {north.length > 0 && (
               <div className="mb-3">
                 <h4 className="mb-1 text-[12px] font-bold uppercase text-brand-primary">

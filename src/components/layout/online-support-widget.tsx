@@ -48,6 +48,15 @@ export function OnlineSupportWidget({
   } | null>(null);
 
   useEffect(() => {
+    const onFloatingOpen = (e: Event) => {
+      const detail = (e as CustomEvent<string>).detail;
+      if (detail !== "support") setOpen(false);
+    };
+    window.addEventListener("cic:floating-open", onFloatingOpen);
+    return () => window.removeEventListener("cic:floating-open", onFloatingOpen);
+  }, []);
+
+  useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -55,6 +64,11 @@ export function OnlineSupportWidget({
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  const handleOpen = () => {
+    window.dispatchEvent(new CustomEvent("cic:floating-open", { detail: "support" }));
+    setOpen(true);
+  };
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -112,7 +126,7 @@ export function OnlineSupportWidget({
       <div className="fixed bottom-0 right-3 z-40 flex items-stretch overflow-hidden rounded-t-md border border-b-0 border-t-2 border-brand-navy-light border-t-brand-primary bg-brand-navy text-white shadow-card sm:right-6">
         <button
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={handleOpen}
           aria-expanded={false}
           className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold transition-colors hover:bg-brand-navy-light"
         >
@@ -124,7 +138,7 @@ export function OnlineSupportWidget({
         <div className="flex items-stretch divide-x divide-white/15 border-l border-white/15">
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={handleOpen}
             aria-label={isEn ? "Open support chat" : "Mở khung hỗ trợ trực tuyến"}
             title={isEn ? "Chat with CIC" : "Nhắn tin hỗ trợ"}
             className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary"
@@ -156,7 +170,7 @@ export function OnlineSupportWidget({
     <div
       role="region"
       aria-label={isEn ? "Online Support" : "Hỗ trợ trực tuyến"}
-      className="animate-fade-in fixed bottom-0 right-3 z-40 w-[calc(100vw-24px)] max-w-[330px] overflow-hidden rounded-t-md border border-b-0 border-t-[3px] border-line border-t-brand-primary bg-white shadow-2xl sm:right-6"
+      className="animate-fade-in fixed bottom-0 right-3 z-[46] max-h-[calc(100vh-80px)] w-[calc(100vw-24px)] max-w-[330px] overflow-y-auto rounded-t-md border border-b-0 border-t-[3px] border-line border-t-brand-primary bg-white shadow-2xl sm:right-6"
     >
       <div className="flex items-center justify-between bg-brand-navy px-4 py-2.5 text-white">
         <span className="inline-flex items-center gap-2 text-[13.5px] font-bold">

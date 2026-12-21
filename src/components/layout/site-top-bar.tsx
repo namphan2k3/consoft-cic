@@ -86,9 +86,9 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
             <input
               type="search"
               name="q"
-              placeholder={t.searchPlaceholder}
+              placeholder={locale === "en" ? "Search..." : "Tìm kiếm..."}
               aria-label={t.search}
-              className="h-full w-44 bg-transparent px-3 text-[13px] text-ink-primary placeholder:text-ink-subtle focus:outline-none"
+              className="h-full w-48 bg-transparent px-3 text-[13px] text-ink-primary placeholder:text-ink-subtle focus:outline-none xl:w-52"
             />
             <button
               type="submit"

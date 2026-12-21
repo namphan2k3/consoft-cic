@@ -44,6 +44,9 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
   const cleanDesc = rawDesc.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const title =
     locale === "en" && current.enData.title ? current.enData.title : current.title;
+  const showDesc =
+    Boolean(cleanDesc) &&
+    cleanDesc.toLowerCase() !== title.trim().toLowerCase();
   const href = normalizeSlideLink(current.linkUrl, locale);
 
   const goPrev = () => setIndex((prev) => (prev - 1 + slides.length) % slides.length);
@@ -53,7 +56,7 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
     <section
       aria-roledescription="carousel"
       aria-label="Featured banners"
-      className="relative h-[340px] w-full overflow-hidden bg-brand-navy sm:h-[420px] md:h-[480px]"
+      className="relative h-[320px] w-full overflow-hidden bg-brand-navy sm:h-[380px] md:h-[420px]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onKeyDown={(e) => {
@@ -108,7 +111,7 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
               {title}
             </h2>
           )}
-          {cleanDesc && (
+          {showDesc && (
             <p className="mb-6 text-[15px] leading-relaxed text-white/95 sm:text-[18px]">
               {cleanDesc}
             </p>
