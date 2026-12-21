@@ -1,0 +1,91 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Locale } from "@/lib/types";
+import { getProductDetailWithFeatures } from "@/features/products/service";
+import { getInnerBanner } from "@/features/banners/service";
+import { StorefrontShell } from "@/components/layout/storefront-shell";
+import { PageBanner } from "@/components/ui/page-banner";
+import { ProductDetailTabs } from "@/components/sections/product-detail-tabs";
+
+export async function ProductDetailView({
+  locale,
+  slug,
+}: {
+  locale: Locale;
+  slug: string;
+}) {
+  const [detail, innerBanner] = await Promise.all([
+    getProductDetailWithFeatures(slug),
+    getInnerBanner(),
+  ]);
+  if (!detail) notFound();
+
+  const { product, features, related } = detail;
+  const name =
+    locale === "en" && product.enData.name ? product.enData.name : product.name;
+  const productsBase = locale === "en" ? "/en/products" : "/san-pham";
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name,
+    applicationCategory: "EngineeringSoftware",
+    description: product.seo.description || product.shortFeature,
+  };
+
+  return (
+    <StorefrontShell locale={locale}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <PageBanner
+        imageUrl={product.bannerUrl || innerBanner?.imageUrl || ""}
+        title={name}
+        showTitle={!product.bannerUrl}
+      />
+
+      <ProductDetailTabs locale={locale} product={product} features={features} />
+
+      {related.length > 0 && (
+        <section className="border-t border-line bg-surface-soft py-12">
+          <div className="wrap">
+            <h2 className="mb-8 border-l-4 border-brand-primary pl-3 text-[22px] font-bold uppercase text-brand-navy">
+              {locale === "en" ? "Related Products" : "Sản phẩm cùng danh mục"}
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {related.map((item) => {
+                const itemName =
+                  locale === "en" && item.enData.name ? item.enData.name : item.name;
+                const href = `${productsBase}/${item.categorySlug}/${item.slug}`;
+                return (
+                  <Link
+                    key={item.id}
+                    href={href}
+                    className="group border border-t-[3px] border-line border-t-transparent bg-white p-4 transition-all hover:border-t-brand-primary hover:shadow-card"
+                  >
+                    <div className="relative flex h-[150px] items-center justify-center bg-white">
+                      {item.imageUrl && (
+                        <Image
+                          src={item.imageUrl}
+                          alt={itemName}
+                          fill
+                          unoptimized
+                          className="object-contain"
+                        />
+                      )}
+                    </div>
+                    <p className="mt-3 text-center text-[14px] font-bold text-brand-navy group-hover:text-brand-primary">
+                      {itemName}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+    </StorefrontShell>
+  );
+}

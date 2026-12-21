@@ -3,7 +3,26 @@
 Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn Keep a Changelog.
 
 ## [Unreleased]
-- Chuẩn bị Phase 2: ETL trích xuất JSON sạch song ngữ VN/EN từ `D:\Workspace\consoft\db\consoft_db.sql` và dựng Storefront động (`DATA_SOURCE=mock`).
+- Chuẩn bị Phase 3: Thiết kế SQL Migrations `0001..0006` trong schema PostgreSQL cô lập `consoft_web`, đồng bộ media lên `consoft-media`, hoàn thiện `db.repo.ts` và chuyển sang `DATA_SOURCE=db`.
+
+## [0.2.0] - 2026-12-21
+### Added
+- **Phase 2A – ETL, Media Proxy & 3-Layer Feature Modules:**
+  - Script `scripts/etl-legacy-to-mock.py` (chỉ đọc `D:\Workspace\consoft\db\consoft_db.sql`, giải mã PHP `unserialize()` chính xác theo byte, sanitize HTML, lọc bỏ 211 spam `contacts`, loại bỏ `<script>` PureChat và secrets) sinh 12 file JSON sạch (43,99 MB UTF-8) trong `src/mocks/data/`.
+  - Proxy media chỉ đọc `src/app/uploads/[...path]/route.ts` (**ADR-008**) bảo vệ chống path traversal và chặn đuôi file thực thi; endpoint `POST /api/leads` (Zod + honeypot).
+  - Đủ 5 file kiến trúc 3 lớp (`schema`, `repository`, `mock.repo`, `db.repo`, `service`) cho 9 thực thể (`categories`, `products`, `articles`, `pages`, `banners`, `partners`, `supports`, `settings`, `leads`) cùng helper `src/lib/{sanitize-html,i18n,mock-loader}.ts` và unit test `tests/unit/etl-and-services.test.ts` (18/18 tests).
+- **Phase 2B – Bilingual Storefront (`VI`/`EN`), 7-Tab Detail, Redirects & MCP Visual Audit:**
+  - Global Shell chuẩn nhận diện `consoft.vn` với bộ màu CIC (`#EA580C` / `#0B1B36` / `#060F20`) và logo **CIC Since 1990**: `SiteTopBar`, `SiteNavBar` (dropdown 3 cấp sạch, đổi ngôn ngữ giữ route, mobile drawer), `PartnerMarquee`, `SiteFooter` (4 cột HN + TP.HCM), `HotlineDrawer` (Bắc/Nam), `PageBanner`, `SafeHtml`, `LeadForm`.
+  - Đầy đủ 23 routes song ngữ VI (`/`) & EN (`/en`) theo ma trận `T01..T09`: Trang chủ (Hero Slider 8 slide + 6/6 SP nổi bật hiển thị ngay), Hub SP, Danh mục (lọc bỏ dấu), Chi tiết SP 7 Tab sticky (`Tổng quan | Tính năng` với 12 pill scrollspy & sub-tabs ảnh `| Tài liệu | Video | Cấu hình | Dùng thử | Báo giá` + JSON-LD `SoftwareApplication`), Tin tức (373 bài), Giới thiệu (5 mục Footer), Liên hệ (2 bản đồ sửa đúng địa chỉ HN `VG Building, 235 Nguyễn Trãi` & HCM `36 Nguyễn Huy Lượng`), Tìm kiếm toàn site.
+  - SEO & Legacy Redirects: `src/app/robots.ts`, `src/app/sitemap.ts`, 17 static 301/308 redirects trong `next.config.mjs` (kèm `workerThreads: false, cpus: 1`) và catch-all O(1) `src/app/[...legacy]/page.tsx` cho 677+ URL `.html` di sản.
+  - Bộ 7 tài liệu module riêng biệt `docs/features/01..07*.md` và kết quả đối chiếu song song với `https://consoft.vn` bằng Chrome DevTools MCP (Desktop/Mobile `overflowX=false`).
+
+### Removed
+- Gỡ bỏ 4 file stub tài liệu Phase 1 cũ (`01-san-pham-va-danh-muc.md`, `02-tin-tuc-va-dao-tao.md`, `03-doi-tac-banner-va-ho-tro.md`, `04-gioi-thieu-va-lien-he.md`), thay thế hoàn toàn bằng `docs/features/01..07*.md`.
+
+### Fixed
+- Khắc phục 10 lỗi thực tế từ `consoft.vn` cũ (6/6 SP nổi bật không bị ẩn bởi WOW.js, dropdown 3 cấp không chồng lấn, form dùng thử không trùng `addData()`/sửa lỗi `type="sublit"`, sửa bản đồ HN `37 Lê Đại Hành` → `VG Building, 235 Nguyễn Trãi`, link danh mục footer không rỗng, lọc bỏ `<script>` PureChat và dấu backtick ở tiêu đề SEO SAP2000, gỡ hardcoded email/SMTP).
+- Tối ưu `next.config.mjs` và chuyển 677+ redirect `.html` sang runtime `Map` catch-all để tránh tràn bộ nhớ khi `next build`.
 
 ## [0.1.0] - 2026-12-21
 ### Added

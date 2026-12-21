@@ -1,0 +1,122 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { ChevronsLeft, Mail, Phone, X } from "lucide-react";
+import { getUiText } from "@/lib/i18n";
+import type { Locale } from "@/lib/types";
+import type { SupportContact } from "@/features/supports/schema";
+
+interface HotlineDrawerProps {
+  locale: Locale;
+  north: SupportContact[];
+  south: SupportContact[];
+}
+
+function ContactRow({ sp }: { sp: SupportContact }) {
+  return (
+    <li className="flex items-center justify-between gap-2 border-b border-line py-2 last:border-b-0">
+      <div className="min-w-0 text-[13px]">
+        <p className="truncate font-bold text-brand-navy">{sp.fullName}</p>
+        <a
+          href={sp.phoneHref}
+          className="text-brand-primary hover:underline"
+        >
+          {sp.phone}
+        </a>
+      </div>
+      <div className="flex shrink-0 items-center gap-1.5">
+        {sp.zalo && (
+          <a
+            href={sp.zalo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="border border-brand-primary px-2 py-0.5 text-[11px] font-bold text-brand-primary hover:bg-brand-primary hover:text-white"
+          >
+            Zalo
+          </a>
+        )}
+        {sp.email && (
+          <a
+            href={`mailto:${sp.email}`}
+            aria-label={`Email ${sp.fullName}`}
+            className="flex h-6 w-6 items-center justify-center bg-surface-soft text-brand-navy hover:bg-brand-primary hover:text-white"
+          >
+            <Mail className="h-3.5 w-3.5" />
+          </a>
+        )}
+      </div>
+    </li>
+  );
+}
+
+export function HotlineDrawer({ locale, north, south }: HotlineDrawerProps) {
+  const t = getUiText(locale);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  return (
+    <div className="fixed right-0 top-[42%] z-40">
+      {!open ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex flex-col items-center gap-1 bg-brand-primary px-2.5 py-3 text-[11px] font-bold uppercase tracking-[0.06em] text-white shadow-card transition-colors hover:bg-brand-primary-hover"
+          aria-expanded={open}
+        >
+          <span>{t.hotlineTitle}</span>
+          <ChevronsLeft className="h-4 w-4" />
+        </button>
+      ) : (
+        <div className="w-[290px] max-w-[90vw] border border-t-[3px] border-line border-t-brand-primary bg-white shadow-card">
+          <div className="flex items-center justify-between bg-brand-navy px-3.5 py-2.5 text-white">
+            <span className="inline-flex items-center gap-2 text-[13px] font-bold uppercase">
+              <Phone className="h-4 w-4 text-brand-primary-border" />
+              {t.onlineSupport}
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close hotline"
+              className="p-0.5 hover:text-brand-primary-border"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
+          <div className="max-h-[65vh] overflow-y-auto p-3.5">
+            {north.length > 0 && (
+              <div className="mb-3">
+                <h4 className="mb-1 text-[12px] font-bold uppercase text-brand-primary">
+                  {t.northSale}
+                </h4>
+                <ul>
+                  {north.map((sp) => (
+                    <ContactRow key={sp.id} sp={sp} />
+                  ))}
+                </ul>
+              </div>
+            )}
+            {south.length > 0 && (
+              <div>
+                <h4 className="mb-1 text-[12px] font-bold uppercase text-brand-primary">
+                  {t.southSale}
+                </h4>
+                <ul>
+                  {south.map((sp) => (
+                    <ContactRow key={sp.id} sp={sp} />
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -24,8 +24,14 @@ Giao diện (Server/Client)  →  service.ts  →  repository.ts  →  mock.repo
 | Kiến trúc 3 lớp `UI → service → repository` | `03-kien-truc.md` |
 | Bảng tiến độ 5 Phase (Phase 0..4) | `04-task-board.md` |
 | Hồ sơ quyết định kiến trúc & phạm vi (ADRs) | `05-quyet-dinh.md` |
-| Đặc tả chức năng Storefront & từng module | `06-chuc-nang-he-thong.md` & `features/01..04.md` |
+| Đặc tả chức năng Storefront & từng module | `06-chuc-nang-he-thong.md` & `features/01..07*.md` |
 | Tài liệu module ETL & Dữ liệu di sản (`ADR-008`) | `features/01-etl-va-du-lieu-di-san.md` |
+| Tài liệu module Global Shell (Header/Nav 3 cấp/Marquee/Footer/Hotline) | `features/02-global-shell-va-header-footer.md` |
+| Tài liệu module Trang chủ (Hero Slider 8 slide & SP nổi bật 3×2) | `features/03-trang-chu-hero-va-san-pham-noi-bat.md` |
+| Tài liệu module Danh mục & Chi tiết SP 7 Tab (+ scrollspy & sub-tabs) | `features/04-danh-muc-va-san-pham-7-tab.md` |
+| Tài liệu module Tin tức & Giới thiệu | `features/05-tin-tuc-va-gioi-thieu.md` |
+| Tài liệu module Liên hệ (HN+HCM), Leads & Tìm kiếm | `features/06-lien-he-leads-va-tim-kiem.md` |
+| Tài liệu SEO, 301 Redirects & Kết quả MCP Visual Audit | `features/07-seo-redirects-va-kiem-duyet-mcp.md` |
 | **Nhật ký phiên làm việc bắt buộc** | `07-nhat-ky-lam-viec.md` |
 | Lộ trình Bảo mật Zero-Trust & SEO 3 cấp | `08-security-and-seo-roadmap.md` |
 | **Nhật ký Update Production (`consoft_web`)** | `11-nhat-ky-update-production.md` |

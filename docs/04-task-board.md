@@ -1,13 +1,13 @@
 # 04. Task Board Dự Án `consoft-web` (CIC)
 
-**Giai đoạn hiện tại:** Hoàn tất **Phase 0 & Phase 1** → Sẵn sàng bước sang **Phase 2: ETL Mock JSON & Dựng Storefront Song Ngữ (`DATA_SOURCE=mock`)**  
+**Giai đoạn hiện tại:** Hoàn tất **Phase 0, Phase 1 & Phase 2** → Sẵn sàng bước sang **Phase 3: PostgreSQL Cô Lập (`consoft_web`), ETL Production & `DATA_SOURCE=db`**  
 **Ký hiệu:** ⬜ Chưa làm · 🔄 Đang làm · ✅ Hoàn thành
 
 ## Các Mốc Kiểm Soát Lớn
 - **Phase 0:** Kiểm toán di sản (`consoft_db.sql` 32 bảng, `routes.php`), chốt bảng chuyển đổi, ADRs → ✅ **HOÀN THÀNH**
 - **Phase 1:** Khởi tạo `D:\Workspace\consoft-web`, Design Tokens CIC, Logo **CIC Since 1990**, Rules/Workflows/Docs & `ci:gate` → ✅ **HOÀN THÀNH**
-- **Phase 2:** ETL trích xuất dữ liệu thật song ngữ VN/EN vào `src/mocks/data/*.json` + Storefront động + Visual Audit → ⬜ **TIẾP THEO**
-- **Phase 3:** Triển khai PostgreSQL cô lập `consoft_web` + ETL Production + Chuyển `DATA_SOURCE=db` → ⬜ Chưa bắt đầu
+- **Phase 2:** ETL trích xuất dữ liệu thật song ngữ VN/EN vào `src/mocks/data/*.json` + Storefront động + Visual Audit → ✅ **HOÀN THÀNH**
+- **Phase 3:** Triển khai PostgreSQL cô lập `consoft_web` + ETL Production + Chuyển `DATA_SOURCE=db` → ⬜ **TIẾP THEO**
 - **Phase 4:** Hệ thống CMS `/admin` Zero-Trust + Kiểm toán bảo mật + Cutover `consoft.vn` → ⬜ Chưa bắt đầu
 
 ---
@@ -29,9 +29,9 @@
 *(Kế hoạch chi tiết: `docs/superpowers/plans/2026-12-21-phase-2-storefront-mockup-plan.md`)*
 - [x] ✅ Task 2.1: Viết script ETL (`scripts/etl-legacy-to-mock.py`) xuất dữ liệu thật sạch VN/EN từ `D:\Workspace\consoft\db\consoft_db.sql` vào `src/mocks/data/*.json` (sanitize HTML, giải mã PHP `serialize` của `configs`/`products`/`factories`, lọc 211 spam `contacts`, loại `<script>` PureChat, `0` leak script). Docs: `docs/features/01-etl-va-du-lieu-di-san.md`.
 - [x] ✅ Task 2.2: Xây dựng đủ 5 file kiến trúc 3 lớp cho 9 thực thể (`categories`, `products`, `articles`, `pages`, `banners`, `partners`, `supports`, `settings`, `leads`), proxy media `/uploads/[...path]`, `POST /api/leads`, `src/lib/sanitize-html.ts`, `src/lib/i18n.ts` và unit test (`tests/unit/etl-and-services.test.ts`).
-- [ ] ⬜ Task 2.3: Dựng Layout & UI Components dùng chung (Header 3 chế độ + bộ chuyển ngôn ngữ `VI/EN`, Mega-menu danh mục phần mềm, Footer CIC Since 1990, Widget hỗ trợ Bắc/Nam).
-- [ ] ⬜ Task 2.4: Dựng đầy đủ trang Storefront VI (`/`) & EN (`/en`) theo ma trận `T01..T10`.
-- [ ] ⬜ Task 2.5: Hoàn thiện toàn bộ 301 Redirects `.html` động, SEO metadata (`hreflang`), `sitemap.ts`, `robots.ts` & Visual Audit Desktop/Mobile.
+- [x] ✅ Task 2.3: Dựng Layout & UI Components dùng chung đúng nhận diện `consoft.vn` (`SiteTopBar`, `SiteNavBar` dropdown 3 cấp sạch, `PartnerMarquee`, `SiteFooter` 4 cột HN+HCM, `HotlineDrawer` Bắc/Nam, `PageBanner`, `SafeHtml`, `LeadForm`). Docs: `docs/features/02-global-shell-va-header-footer.md`.
+- [x] ✅ Task 2.4: Dựng đầy đủ Storefront VI (`/`) & EN (`/en`) theo ma trận `T01..T09` (Trang chủ, Hub SP, Danh mục, Chi tiết SP 7 Tab + scrollspy + sub-tab ảnh, Tin tức, Giới thiệu, Liên hệ 2 bản đồ đúng địa chỉ, Tìm kiếm). Docs: `docs/features/03..06*.md`.
+- [x] ✅ Task 2.5: Hoàn thiện 17 rule 301 ở `next.config.mjs` + catch-all O(1) `src/app/[...legacy]/page.tsx` cho 677+ URL `.html`, `robots.ts`, `sitemap.ts`, SEO `hreflang` & **Visual Audit song song bằng Chrome DevTools MCP** Desktop/Mobile. Docs: `docs/features/07-seo-redirects-va-kiem-duyet-mcp.md`.
 
 ## Phase 3: PostgreSQL Cô Lập (`consoft_web`), ETL Production & `DATA_SOURCE=db`
 - [ ] ⬜ Viết SQL Migrations `0001..0006` trong schema `consoft_web` (15 bảng, index, RLS, triggers).

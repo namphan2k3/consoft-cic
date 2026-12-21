@@ -1,0 +1,101 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { Locale } from "@/lib/types";
+import { getUiText } from "@/lib/i18n";
+import { getArticleBySlug, getRelatedNews } from "@/features/articles/service";
+import { getInnerBanner } from "@/features/banners/service";
+import { StorefrontShell } from "@/components/layout/storefront-shell";
+import { PageBanner } from "@/components/ui/page-banner";
+import { SafeHtml } from "@/components/ui/safe-html";
+
+export async function NewsDetailView({
+  locale,
+  slug,
+}: {
+  locale: Locale;
+  slug: string;
+}) {
+  const [article, innerBanner] = await Promise.all([
+    getArticleBySlug(slug),
+    getInnerBanner(),
+  ]);
+  if (!article) notFound();
+
+  const related = await getRelatedNews(article.id, 3);
+  const t = getUiText(locale);
+  const newsBase = locale === "en" ? "/en/news" : "/tin-tuc";
+  const title =
+    locale === "en" && article.enData.title ? article.enData.title : article.title;
+  const sapo =
+    locale === "en" && article.enData.sapo ? article.enData.sapo : article.sapo;
+  const contentHtml =
+    locale === "en" && article.enData.contentHtml
+      ? article.enData.contentHtml
+      : article.contentHtml;
+
+  return (
+    <StorefrontShell locale={locale}>
+      <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={t.news} />
+      <article className="wrap py-12">
+        <div className="mx-auto max-w-[780px]">
+          <Link href={newsBase} className="text-link-cic">
+            ← {t.news}
+          </Link>
+          <h1 className="mt-4 text-[26px] font-bold leading-snug text-brand-navy sm:text-[34px]">
+            {title}
+          </h1>
+          {article.publishedAt && (
+            <p className="mt-2 text-[13px] text-ink-muted">{article.publishedAt}</p>
+          )}
+          {sapo && (
+            <p className="mt-5 border-l-4 border-brand-primary bg-surface-soft p-4 text-[16px] font-medium leading-relaxed text-brand-navy">
+              {sapo}
+            </p>
+          )}
+          <div className="mt-8">
+            <SafeHtml html={contentHtml} />
+          </div>
+        </div>
+      </article>
+
+      {related.length > 0 && (
+        <section className="border-t border-line bg-surface-soft py-12">
+          <div className="wrap">
+            <h2 className="mb-6 border-l-4 border-brand-primary pl-3 text-[22px] font-bold text-brand-navy">
+              {locale === "en" ? "Related Articles" : "Bài viết liên quan"}
+            </h2>
+            <div className="grid gap-6 sm:grid-cols-3">
+              {related.map((item) => {
+                const rTitle =
+                  locale === "en" && item.enData.title ? item.enData.title : item.title;
+                return (
+                  <Link
+                    key={item.id}
+                    href={`${newsBase}/${item.slug}`}
+                    className="border border-t-[3px] border-line border-t-transparent bg-white transition-all hover:border-t-brand-primary hover:shadow-card"
+                  >
+                    <div className="relative h-[160px] bg-surface-soft">
+                      {item.imageUrl && (
+                        <Image
+                          src={item.imageUrl}
+                          alt={rTitle}
+                          fill
+                          unoptimized
+                          className="object-cover"
+                        />
+                      )}
+                    </div>
+                    <p className="p-4 text-[14px] font-bold text-brand-navy">
+                      {rTitle}
+                    </p>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      )}
+    </StorefrontShell>
+  );
+}

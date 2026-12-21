@@ -15,6 +15,19 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-21 15:00] – Phase 2B (Task 2.3–2.5): Storefront `consoft.vn` Song Ngữ VI/EN, 7-Tab Detail & MCP Audit
+- **Phạm vi thay đổi:**
+  - Xây dựng Global Shell đúng nhận diện `consoft.vn` (`SiteTopBar`, `SiteNavBar` dropdown 3 cấp sạch, `PartnerMarquee`, `SiteFooter` 4 cột HN+TP.HCM, `HotlineDrawer` Bắc/Nam) cùng màu CIC (`#EA580C` / `#0B1B36` / `#060F20`) và logo **CIC Since 1990**.
+  - Xây dựng đầy đủ Storefront VI/EN (`T01..T09`): Trang chủ (Hero Slider 8 slide + 6/6 SP nổi bật hiện ngay), Hub SP, Danh mục (lọc bỏ dấu), Chi tiết SP **7 Tab Sticky** (`Tổng quan | Tính năng (+ 12 pill scrollspy + sub-tab ảnh) | Tài liệu | Video | Cấu hình | Dùng thử | Báo giá`), Tin tức (373 bài), Giới thiệu (5 mục Footer), Liên hệ (2 bản đồ đúng địa chỉ HN `VG Building` & HCM), Tìm kiếm toàn site.
+  - Tối ưu `next.config.mjs` (17 static redirect gốc + 1 worker build nhẹ RAM) và thêm `src/app/[...legacy]/page.tsx` xử lý O(1) cho 677+ URL `.html` di sản; thêm `robots.ts`, `sitemap.ts`.
+  - Tạo đầy đủ **6 file module doc riêng**: `docs/features/02..07*.md`, đồng bộ `docs/00`, `04`, `11`.
+- **Kết quả kiểm thử:**
+  - `npm run ci:gate`: PASSED (175 file = 0 secret, 0 lỗi TS, 0 cảnh báo ESLint, **18/18 tests**).
+  - `npm run build`: PASSED (23 routes compiled sạch, `/` 1.83 kB / 108 kB FLJS).
+  - Redirect verification: `/cis.html`, `/plaxis.html`, `/csi/sap2000.html`, `/pm-ket-cau.html`, `/tin-tuc.html`, `/lien-he.html` đều `308` đúng đích; `/robots.txt` & `/sitemap.xml` trả `200`.
+  - Chrome DevTools MCP Visual Audit (so sánh song song với `https://consoft.vn`): đạt trên `/`, `/en`, `/san-pham/pm-ket-cau`, `/san-pham/csi/sap2000`, `/tin-tuc`, `/lien-he`, mobile `overflowX=false`.
+- **Việc tiếp theo:** Triển khai **Phase 3** (PostgreSQL cô lập schema `consoft_web`, SQL Migrations `0001..0006`, ETL Production + đồng bộ media lên `consoft-media`, hoàn thiện `db.repo.ts`).
+
 ## [2026-12-21 14:45] – Phase 2A (Task 2.1 & 2.2): ETL Dữ Liệu Thật, Media Proxy & 9 Module 3 Lớp
 - **Phạm vi thay đổi:**
   - Hoàn tất `scripts/etl-legacy-to-mock.py` (parse SQL + byte-accurate PHP `unserialize()` + sanitize HTML + bỏ secrets). Xuất 12 file JSON (43,99 MB UTF-8 sạch, lọc 211 spam `contacts`, giữ 2.509 clean leads, 677 redirects `.html`, `0` thẻ `<script>`, đánh dấu `test`/`abc` là `draft`, sửa dấu backtick thừa ở SEO title SAP2000).

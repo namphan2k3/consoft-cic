@@ -5,6 +5,10 @@
 
 ---
 
+## [2026-12-21] – Wave 2B: Dynamic 301 Redirects (`next.config.mjs`), `robots.ts` & `sitemap.ts`
+- **Phạm vi:** Gộp 677+ quy tắc 301 Redirect từ `src/mocks/data/redirects.json` vào `next.config.mjs` (đã khử trùng lặp và lọc ký tự hợp lệ), thêm `images: { unoptimized: true }`, `src/app/robots.ts`, `src/app/sitemap.ts`.
+- **Tác động Production DB:** Chưa tác động Production DB (`DATA_SOURCE=mock`).
+
 ## [2026-12-21] – Wave 2A: Thêm ETL Pipeline, Route `/uploads/[...path]` & `POST /api/leads`
 - **Phạm vi:** Thêm `scripts/etl-legacy-to-mock.py` (chỉ đọc `D:\Workspace\consoft\db\consoft_db.sql`), Route Handler `src/app/uploads/[...path]/route.ts` (chặn traversal & file thực thi, `ADR-008`), và `POST /api/leads` (Zod validation + honeypot anti-spam).
 - **Tác động Production DB:** Chưa tác động Production DB (`DATA_SOURCE=mock`). Lưu ý khi lên Phase 3: đổi `/uploads/[...path]` sang Storage `consoft-media` và nối `dbLeadRepo` + rate-limit/Turnstile + SMTP mới.

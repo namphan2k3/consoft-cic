@@ -1,0 +1,10 @@
+# Module Doc – Trang Chủ (Hero Slider 8 Slide & Sản Phẩm Nổi Bật 3×2)
+
+- **File thành phần:**
+  - `src/components/pages/home-view.tsx` (`/` & `/en`)
+  - `src/components/sections/hero-slider.tsx` (8 slide từ `banners`, nút cam CIC `#EA580C`, dots, prev/next, auto-play pause on hover, phím mũi tên)
+  - `src/components/sections/featured-products-grid.tsx` (Tiêu đề `SẢN PHẨM NỔI BẬT` / *"Công nghệ cho một thế giới tốt đẹp hơn"*, lưới 3 cột × 2 hàng gồm đúng 6 sản phẩm `home=1`)
+- **Lỗi cũ đã sửa:**
+  - Hàng 2 Sản phẩm nổi bật (`PLAXIS 3D`, `OpenRail Designer`, `OpenBridge Designer`) bị ẩn trắng trên màn đầu do WOW.js `zoomIn` → nay hiện ngay tức thì.
+  - Độ tương phản chữ trên slide được cải thiện bằng lớp scrim tối gradient phía trái.
+  - Đổi toàn bộ màu xanh cyan/đỏ cũ sang chuẩn CIC (`#0B1B36` / `#EA580C`).

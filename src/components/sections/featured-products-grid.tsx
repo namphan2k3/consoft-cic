@@ -1,0 +1,79 @@
+import Image from "next/image";
+import Link from "next/link";
+import { getUiText } from "@/lib/i18n";
+import type { Locale } from "@/lib/types";
+import type { Product } from "@/features/products/schema";
+
+interface FeaturedProductsGridProps {
+  locale: Locale;
+  products: Product[];
+}
+
+export function FeaturedProductsGrid({
+  locale,
+  products,
+}: FeaturedProductsGridProps) {
+  const t = getUiText(locale);
+  const productsBase = locale === "en" ? "/en/products" : "/san-pham";
+
+  return (
+    <section className="bg-surface-soft py-14">
+      <div className="wrap">
+        <div className="mb-10 text-center">
+          <h2 className="text-[28px] font-normal uppercase tracking-[0.04em] text-brand-navy sm:text-[34px]">
+            {t.featuredProducts}
+          </h2>
+          <p className="mt-2 text-[18px] font-normal text-ink-body sm:text-[24px]">
+            {t.featuredSubtitle}
+          </p>
+        </div>
+
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((p) => {
+            const name = locale === "en" && p.enData.name ? p.enData.name : p.name;
+            const shortDesc =
+              locale === "en" && p.enData.shortFeature
+                ? p.enData.shortFeature
+                : p.shortFeature;
+            const href = `${productsBase}/${p.categorySlug}/${p.slug}`;
+            return (
+              <article
+                key={p.id}
+                className="group flex flex-col border border-t-[3px] border-line border-t-transparent bg-white p-5 transition-all duration-150 hover:border-t-brand-primary hover:shadow-card"
+              >
+                <Link
+                  href={href}
+                  className="relative flex h-[180px] w-full items-center justify-center overflow-hidden bg-white"
+                >
+                  {p.imageUrl && (
+                    <Image
+                      src={p.imageUrl}
+                      alt={name}
+                      fill
+                      unoptimized
+                      className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                    />
+                  )}
+                </Link>
+                <h3 className="mt-4 text-center text-[15px] leading-relaxed text-brand-navy">
+                  <Link
+                    href={href}
+                    className="font-bold text-brand-navy transition-colors hover:text-brand-primary"
+                  >
+                    {name}
+                  </Link>
+                  {shortDesc && (
+                    <span className="font-normal text-ink-body">
+                      {" "}
+                      - {shortDesc.length > 130 ? `${shortDesc.slice(0, 130)}…` : shortDesc}
+                    </span>
+                  )}
+                </h3>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}

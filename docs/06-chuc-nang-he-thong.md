@@ -44,4 +44,4 @@
 - `exhibitors.php`, `galleries.php` (album rỗng), `comments.php`, `project.php` (`dao-tao.html` đã ẩn khỏi header), `vote.php` (ghi file JSON tĩnh `cache/vote.json`).
 - `home.php` cũ (`1.932` dòng, đã bị thay bằng `indexcontroller.php`).
 - `menu` table (header thực tế không dùng), `counters`/`user_online`/`login`, `language` (Tiếng Trung cũ), `phpmailer`, `timthumb.php`, `ckfinder`, Facebook/Twitter/Google+ share script đời 2016.
-- Các chi tiết từng phân hệ xem tại `docs/features/01..04.md`.
+- Các chi tiết từng phân hệ xem tại `docs/features/01..07*.md`.
