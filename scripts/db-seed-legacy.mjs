@@ -26,6 +26,19 @@ function readJson(filename) {
   return JSON.parse(fs.readFileSync(path.join(MOCK_DIR, filename), "utf-8"));
 }
 
+function parseLegacyTimestamp(raw) {
+  const s = String(raw ?? "").trim();
+  const vnMatch = s.match(/^(\d{2}):(\d{2}):(\d{2})\s+(\d{2})-(\d{2})-(\d{4})$/);
+  if (vnMatch) {
+    const [, hh, mm, ss, dd, mo, yyyy] = vnMatch;
+    const d = new Date(`${yyyy}-${mo}-${dd}T${hh}:${mm}:${ss}+07:00`);
+    if (!Number.isNaN(d.getTime())) return d.toISOString();
+  }
+  const parsed = new Date(s);
+  if (s && !Number.isNaN(parsed.getTime())) return parsed.toISOString();
+  return new Date().toISOString();
+}
+
 function topoSortByParent(rows) {
   const byId = new Map(rows.map((r) => [String(r.id), r]));
   const remaining = [...rows];
@@ -309,7 +322,7 @@ async function main() {
         message: l.message ?? "",
         source_page: l.sourcePage ?? "",
         status: l.status ?? "new",
-        created_at: l.createdAt || new Date().toISOString(),
+        created_at: parseLegacyTimestamp(l.createdAt),
       });
     }
 

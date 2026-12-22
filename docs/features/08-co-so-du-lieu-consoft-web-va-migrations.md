@@ -17,3 +17,7 @@
 - `npm run db:migrate -- --dry-run` / `npm run db:migrate` (`scripts/db-migrate.mjs`)
 - `npm run db:seed:legacy -- --dry-run` / `npm run db:seed:legacy` (`scripts/db-seed-legacy.mjs` — tự động sắp xếp cha trước con, map `lumion.category_id` → `NULL`, lọc sạch **42 bản ghi mồ côi** trong `product_features`)
 - `npm run db:verify:parity` (`scripts/db-verify-parity.mjs`)
+
+## 4. Ghi Chú Khắc Phục Khi Kết Nối Supabase Local (PostgreSQL 15.19)
+- **`scripts/db-seed-legacy.mjs` — `parseLegacyTimestamp()`:** toàn bộ **2.509** dòng trong `leads.json` lưu thời gian theo định dạng Việt Nam `HH:mm:ss DD-MM-YYYY` (`+07:00`), được chuyển sang chuỗi ISO-8601 UTC trước khi nạp vào cột `TIMESTAMPTZ`.
+- **Chiếu cột & loại khóa JSONB nặng cho `findAll()` (`src/lib/db-client.ts`, `products/db.repo.ts`, `articles/db.repo.ts`):** `SelectOptions` bổ sung `columns` và `stripJsonKeys` (đều kiểm tra qua regex identifier). Các truy vấn danh sách `products.findAll()` và `articles.findAll()` bỏ qua `description_html`, `system_config_html`, `video_embed_html`, `content_html` và các khóa HTML tương ứng trong `en_data`, giảm payload mỗi lượt render `<StorefrontShell>` từ ~35,4 MB xuống ~0,3 MB (tránh OOM khi `next build` render tĩnh); các hàm `findBySlug()` và `getIntroArticleBySlug()` (`articles/service.ts`) vẫn trả đầy đủ HTML cho trang chi tiết.

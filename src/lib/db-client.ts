@@ -7,6 +7,8 @@ export type DbRow = Record<string, unknown>;
 export type DbWhereValue = string | number | boolean | null;
 
 export interface SelectOptions {
+  columns?: string[];
+  stripJsonKeys?: Record<string, string[]>;
   where?: Record<string, DbWhereValue>;
   orderBy?: Array<{ column: string; ascending?: boolean }>;
   limit?: number;
@@ -20,12 +22,61 @@ export interface DbAdapter {
 }
 
 const IDENTIFIER_REGEX = /^[a-z_][a-z0-9_]*$/;
+const JSON_KEY_REGEX = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
 
 function assertIdentifier(value: string, label: string): string {
   if (!IDENTIFIER_REGEX.test(value)) {
     throw new Error(`[consoft-web db] Invalid ${label} identifier: "${value}"`);
   }
   return value;
+}
+
+function assertJsonKey(value: string): string {
+  if (!JSON_KEY_REGEX.test(value)) {
+    throw new Error(`[consoft-web db] Invalid JSON key identifier: "${value}"`);
+  }
+  return value;
+}
+
+function buildSelectClause(
+  columns?: string[],
+  stripJsonKeys?: Record<string, string[]>,
+): string {
+  if (!columns || columns.length === 0) return "*";
+  return columns
+    .map((col) => {
+      const safeCol = assertIdentifier(col, "column");
+      const keysToStrip = stripJsonKeys?.[safeCol];
+      if (!keysToStrip || keysToStrip.length === 0) {
+        return `"${safeCol}"`;
+      }
+      const minusExpr = keysToStrip
+        .map((k) => `'${assertJsonKey(k)}'`)
+        .join(" - ");
+      return `("${safeCol}" - ${minusExpr}) AS "${safeCol}"`;
+    })
+    .join(", ");
+}
+
+function applyStripJsonKeysInMemory(
+  rows: DbRow[],
+  stripJsonKeys?: Record<string, string[]>,
+): DbRow[] {
+  if (!stripJsonKeys || Object.keys(stripJsonKeys).length === 0) return rows;
+  return rows.map((row) => {
+    let next: DbRow | null = null;
+    for (const [col, keys] of Object.entries(stripJsonKeys)) {
+      const val = row[col];
+      if (!val || typeof val !== "object" || Array.isArray(val)) continue;
+      if (!next) next = { ...row };
+      const cloned = { ...(val as Record<string, unknown>) };
+      for (const k of keys) {
+        delete cloned[assertJsonKey(k)];
+      }
+      next[col] = cloned;
+    }
+    return next ?? row;
+  });
 }
 
 function getSchema(): string {
@@ -79,8 +130,9 @@ function createPgAdapter(databaseUrl: string): DbAdapter {
   return {
     async selectAll(table, options) {
       const safeTable = assertIdentifier(table, "table");
+      const selectClause = buildSelectClause(options?.columns, options?.stripJsonKeys);
       const params: unknown[] = [];
-      let sql = `SELECT * FROM "${schema}"."${safeTable}"`;
+      let sql = `SELECT ${selectClause} FROM "${schema}"."${safeTable}"`;
       sql += buildWhereClause(options?.where, params);
       sql += buildOrderClause(options?.orderBy);
       if (options?.limit && options.limit > 0) {
@@ -151,7 +203,11 @@ function createSupabaseAdapter(url: string, serviceRoleKey: string): DbAdapter {
   return {
     async selectAll(table, options) {
       const safeTable = assertIdentifier(table, "table");
-      let query = client.schema(schema).from(safeTable).select("*");
+      const selectCols =
+        options?.columns && options.columns.length > 0
+          ? options.columns.map((c) => assertIdentifier(c, "column")).join(",")
+          : "*";
+      let query = client.schema(schema).from(safeTable).select(selectCols);
       if (options?.where) {
         for (const [col, val] of Object.entries(options.where)) {
           const safeCol = assertIdentifier(col, "column");
@@ -172,7 +228,10 @@ function createSupabaseAdapter(url: string, serviceRoleKey: string): DbAdapter {
       if (error) {
         throw new Error(`[consoft-web supabase] ${safeTable}: ${error.message}`);
       }
-      return (data ?? []) as DbRow[];
+      return applyStripJsonKeysInMemory(
+        (data ?? []) as unknown as DbRow[],
+        options?.stripJsonKeys,
+      );
     },
 
     async selectOne(table, where) {

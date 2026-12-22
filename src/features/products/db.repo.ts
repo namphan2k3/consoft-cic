@@ -64,6 +64,31 @@ export function toProductFeature(row: Record<string, unknown>): ProductFeature {
 export const dbProductRepo: ProductRepository = {
   async findAll() {
     const rows = await getDbAdapter().selectAll("products", {
+      columns: [
+        "id",
+        "legacy_id",
+        "category_id",
+        "category_slug",
+        "code",
+        "slug",
+        "name",
+        "short_feature",
+        "banner_url",
+        "image_url",
+        "documents_json",
+        "download_file",
+        "is_featured_home",
+        "sort_order",
+        "status",
+        "seo_title",
+        "seo_description",
+        "seo_keywords",
+        "en_status",
+        "en_data",
+      ],
+      stripJsonKeys: {
+        en_data: ["descriptionHtml", "systemConfigHtml", "videoEmbedHtml"],
+      },
       orderBy: [{ column: "sort_order", ascending: true }],
     });
     return rows.map(toProduct);

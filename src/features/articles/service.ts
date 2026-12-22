@@ -65,15 +65,20 @@ export async function getFooterIntroLinks(): Promise<
 }
 
 export async function getIntroArticleBySlug(slug: string): Promise<Article | null> {
-  const all = await getArticleRepo().findAll();
-  const bySlug = all.find((a) => a.status === "published" && a.slug === slug);
-  if (bySlug) return bySlug;
-  const cats = await getArticleRepo().findAllCategories();
+  const repo = getArticleRepo();
+  const bySlug = await repo.findBySlug(slug);
+  if (bySlug && bySlug.status === "published") return bySlug;
+  const [cats, all] = await Promise.all([
+    repo.findAllCategories(),
+    repo.findAll(),
+  ]);
   const cat = cats.find((c) => c.slug === slug);
   if (!cat) return null;
-  return (
-    all.find((a) => a.status === "published" && a.categoryId === cat.id) ?? null
+  const matched = all.find(
+    (a) => a.status === "published" && a.categoryId === cat.id,
   );
+  if (!matched) return null;
+  return (await repo.findBySlug(matched.slug)) ?? matched;
 }
 
 export async function searchArticles(

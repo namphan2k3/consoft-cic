@@ -61,6 +61,27 @@ export function toArticleCategory(row: Record<string, unknown>): ArticleCategory
 export const dbArticleRepo: ArticleRepository = {
   async findAll() {
     const rows = await getDbAdapter().selectAll("articles", {
+      columns: [
+        "id",
+        "legacy_id",
+        "category_id",
+        "category_slug",
+        "slug",
+        "title",
+        "sapo",
+        "image_url",
+        "sort_order",
+        "status",
+        "published_at",
+        "seo_title",
+        "seo_description",
+        "seo_keywords",
+        "en_status",
+        "en_data",
+      ],
+      stripJsonKeys: {
+        en_data: ["contentHtml"],
+      },
       orderBy: [
         { column: "sort_order", ascending: true },
         { column: "published_at", ascending: false },
