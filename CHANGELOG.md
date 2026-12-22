@@ -5,6 +5,13 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị nạp dữ liệu vào DB sống (`DATABASE_URL` / `SUPABASE_URL`) và triển khai Phase 4 (CMS `/admin` Zero-Trust).
 
+## [0.3.4] - 2026-12-22
+### Changed
+- Chốt **Phương án A** (cập nhật `ADR-002`): giảm mảng tối nặng bằng NavBar trắng viền cam `2px`, Mobile Drawer nền sáng, Hero scrim dịu `/65 /25`, Footer 4 cột `#0B1B36` kèm dải bản quyền `#060F20`, thanh `Hỗ trợ trực tuyến` Cam CIC, nút search Cam CIC và icon Facebook xanh `bg-blue-600`.
+
+### Fixed
+- Sửa dứt điểm lỗi giật/nhảy khung ở `PartnerMarquee`: tách 2 nửa song sinh độc lập (`widthDiff = 0px`), cố định khung `144×56px` + `loading="eager"`, ép GPU layer bằng `translate3d` + `will-change: transform` (`65s`).
+
 ## [0.3.3] - 2026-12-21
 ### Fixed
 - Đưa `HOTLINE <<` về đúng tọa độ `bottom-[100px] right-0` (`w-[56px]`, `z-[45]`) khớp `consoft.vn`, không còn che nội dung giữa trang hay mũi tên Hero; thêm cơ chế tự đóng chéo (`cic:floating-open`) giữa `HOTLINE <<` và thanh `Hỗ trợ trực tuyến`.

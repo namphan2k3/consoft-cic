@@ -123,25 +123,25 @@ export function OnlineSupportWidget({
 
   if (!open) {
     return (
-      <div className="fixed bottom-0 right-3 z-40 flex items-stretch overflow-hidden rounded-t-md border border-b-0 border-t-2 border-brand-navy-light border-t-brand-primary bg-brand-navy text-white shadow-card sm:right-6">
+      <div className="fixed bottom-0 right-3 z-40 flex items-stretch overflow-hidden rounded-t-md border border-b-0 border-brand-primary-hover bg-brand-primary text-white shadow-card sm:right-6">
         <button
           type="button"
           onClick={handleOpen}
           aria-expanded={false}
-          className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold transition-colors hover:bg-brand-navy-light"
+          className="flex items-center gap-2 px-3.5 py-2 text-[13px] font-bold transition-colors hover:bg-brand-primary-hover"
         >
-          <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />
+          <span className="h-2 w-2 rounded-full bg-emerald-300" aria-hidden="true" />
           <span className="whitespace-nowrap">
             {isEn ? "Online Support" : "Hỗ trợ trực tuyến"}
           </span>
         </button>
-        <div className="flex items-stretch divide-x divide-white/15 border-l border-white/15">
+        <div className="flex items-stretch divide-x divide-white/25 border-l border-white/25">
           <button
             type="button"
             onClick={handleOpen}
             aria-label={isEn ? "Open support chat" : "Mở khung hỗ trợ trực tuyến"}
             title={isEn ? "Chat with CIC" : "Nhắn tin hỗ trợ"}
-            className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary"
+            className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary-hover"
           >
             <MessageSquare className="h-4 w-4" />
           </button>
@@ -149,7 +149,7 @@ export function OnlineSupportWidget({
             href={`mailto:${email}`}
             aria-label={isEn ? "Email CIC" : "Gửi email cho CIC"}
             title={email}
-            className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary"
+            className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary-hover"
           >
             <Mail className="h-4 w-4" />
           </a>
@@ -157,7 +157,7 @@ export function OnlineSupportWidget({
             href={hotlineHref}
             aria-label={isEn ? `Call ${hotline}` : `Gọi ${hotline}`}
             title={hotline}
-            className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary"
+            className="flex w-9 items-center justify-center transition-colors hover:bg-brand-primary-hover"
           >
             <PhoneCall className="h-4 w-4" />
           </a>
@@ -172,9 +172,9 @@ export function OnlineSupportWidget({
       aria-label={isEn ? "Online Support" : "Hỗ trợ trực tuyến"}
       className="animate-fade-in fixed bottom-0 right-3 z-[46] max-h-[calc(100vh-80px)] w-[calc(100vw-24px)] max-w-[330px] overflow-y-auto rounded-t-md border border-b-0 border-t-[3px] border-line border-t-brand-primary bg-white shadow-2xl sm:right-6"
     >
-      <div className="flex items-center justify-between bg-brand-navy px-4 py-2.5 text-white">
+      <div className="flex items-center justify-between bg-brand-primary px-4 py-2.5 text-white">
         <span className="inline-flex items-center gap-2 text-[13.5px] font-bold">
-          <MessageSquare className="h-4 w-4 text-brand-primary-border" />
+          <MessageSquare className="h-4 w-4 text-white" />
           <span>{isEn ? "Online Support" : "Hỗ trợ trực tuyến"}</span>
         </span>
         <div className="flex items-center gap-1">

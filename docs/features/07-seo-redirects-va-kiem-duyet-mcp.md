@@ -57,5 +57,10 @@
   - Banner riêng `/san-pham/pm-ket-cau`: `1920×500` → `1429×372` (`ratioMatch=true`, không cắt mép).
   - Footer cột Chi nhánh TP.HCM: đã bổ sung dòng Website `www.cic.com.vn | www.consoft.vn` (`hcmHasWebsite=true`).
 
-## 8. Ghi Chú Tinh Chỉnh Sau Audit
+## 8. Kiểm Duyệt Phương Án A (Tông Sáng CIC) & Sửa Giật `PartnerMarquee` (2026-12-22)
+- `/` & `/san-pham/csi/sap2000` (`overflowX=false`):
+  - `navBg=rgb(255,255,255)` (nền trắng viền cam `2px`), `footerBg=rgb(11,27,54)` (`#0B1B36` dịu hơn `#060F20`), `supportBg=rgb(234,88,12)` (Cam CIC nổi bật trên nền Footer tối), `fbBg=rgb(37,99,235)` (xanh Facebook).
+  - `PartnerMarquee`: `half0Width=4784px`, `half1Width=4784px` (**`widthDiff=0px`**), **`52/52` ảnh `loading="eager"` đã tải đủ**, tốc độ tuyến tính đều `-1558.4px → -1580.48px` trong `300ms` (`≈ 73.6 px/s`, `65s/vòng`).
+
+## 9. Ghi Chú Tinh Chỉnh Sau Audit
 - Có thể đổi `loading="eager"` cho logo đầu tiên của `PartnerMarquee` và iframe Google Maps trên `/lien-he` nếu muốn chụp fullPage hiện ngay tức thì (hiện đang tối ưu hiệu năng bằng `loading="lazy"` mặc định).

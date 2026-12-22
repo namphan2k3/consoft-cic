@@ -93,7 +93,7 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
             <button
               type="submit"
               aria-label={t.search}
-              className="flex h-full w-9 items-center justify-center bg-surface-soft text-brand-navy transition-colors hover:bg-brand-primary hover:text-white"
+              className="flex h-full w-9 items-center justify-center bg-brand-primary text-white transition-colors hover:bg-brand-primary-hover"
             >
               <Search className="h-4 w-4" strokeWidth={2} />
             </button>
@@ -107,7 +107,7 @@ export function SiteTopBar({ locale, settings }: SiteTopBarProps) {
                 rel="noopener noreferrer"
                 aria-label="Facebook CIC"
                 title="Facebook CIC"
-                className="flex h-8 w-8 items-center justify-center bg-brand-navy text-white transition-colors hover:bg-brand-primary"
+                className="flex h-8 w-8 items-center justify-center bg-blue-600 text-white transition-colors hover:bg-blue-700"
               >
                 <FacebookIcon className="h-4 w-4" />
               </a>

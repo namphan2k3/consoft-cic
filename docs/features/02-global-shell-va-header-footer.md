@@ -3,12 +3,12 @@
 - **File thành phần:**
   - `src/components/ui/brand-icons.tsx` (Bộ 5 SVG component sắc nét thay chữ: `VietnamFlagIcon`, `UkFlagIcon`, `ZaloIcon`, `FacebookIcon`, `YoutubeIcon`)
   - `src/components/layout/storefront-shell.tsx` (Server Component gom dữ liệu song song qua `Promise.all`)
-  - `src/components/layout/site-top-bar.tsx` (Logo **CIC Since 1990**, tên công ty, icon `PhoneCall` + 2 hotline + **icon `ZaloIcon` không chữ**, search, **icon brand đặc `FacebookIcon`/`YoutubeIcon`**)
-  - `src/components/layout/site-nav-bar.tsx` (Sticky `bg-brand-navy`, Home icon, 6 danh mục gốc, dropdown 3 cấp sạch **không chồng lấp**, **icon quốc kỳ VN/UK thay chữ `VI`/`EN`** giữ nguyên ngữ cảnh trang, Mobile drawer có icon `Home`/`Newspaper`/`PhoneCall`, đóng bằng `Escape`)
-  - `src/components/layout/partner-marquee.tsx` (`KHÁCH HÀNG CỦA CHÚNG TÔI`, CSS infinite marquee pause on hover, hỗ trợ `prefers-reduced-motion`)
-  - `src/components/layout/site-footer.tsx` (4 cột nền `brand-footer` `#060F20`: Giới thiệu 5 mục, Danh mục 6 link thật kèm `ChevronRight`, Trụ sở HN & Chi nhánh TP.HCM kèm icon `MapPin`, `Phone`, `Printer`, `Mail`, `Globe`)
+  - `src/components/layout/site-top-bar.tsx` (Logo **CIC Since 1990**, tên công ty, icon `PhoneCall` + 2 hotline + **icon `ZaloIcon` không chữ**, search nút Cam CIC, **icon brand đặc `FacebookIcon` xanh `bg-blue-600` / `YoutubeIcon` Cam CIC**)
+  - `src/components/layout/site-nav-bar.tsx` (Sticky **nền trắng viền dưới Cam CIC `2px`**, chữ Navy, active Cam CIC, Home icon, 6 danh mục gốc, dropdown 3 cấp sạch **không chồng lấp**, **icon quốc kỳ VN/UK thay chữ `VI`/`EN`** giữ nguyên ngữ cảnh trang, Mobile drawer nền sáng có icon `Home`/`Newspaper`/`PhoneCall`, đóng bằng `Escape`)
+  - `src/components/layout/partner-marquee.tsx` (`KHÁCH HÀNG CỦA CHÚNG TÔI`, **2 nửa song sinh độc lập `widthDiff=0px`**, khung cố định `144×56px`, `loading="eager"`, `translate3d` GPU 65s, pause on hover, hỗ trợ `prefers-reduced-motion`)
+  - `src/components/layout/site-footer.tsx` (4 cột nền **`brand-navy` `#0B1B36`** viền trên Cam CIC `3px` + dải bản quyền `brand-footer` `#060F20`: Giới thiệu 5 mục, Danh mục 6 link thật kèm `ChevronRight`, Trụ sở HN & Chi nhánh TP.HCM kèm icon `MapPin`, `Phone`, `Printer`, `Mail`, `Globe`)
   - `src/components/layout/hotline-drawer.tsx` (Tab cam CIC `HOTLINE <<` gọn `w-[56px]` dính **`bottom-[100px] right-0 z-[45]`** khớp `consoft.vn`, nút đóng `ChevronsRight`, tiêu đề `PhoneCall`, Bắc/Nam: `Phone` SĐT / **icon `ZaloIcon` không chữ** / `Mail`, tự đóng khi mở widget khác qua sự kiện `cic:floating-open`)
-  - `src/components/layout/online-support-widget.tsx` (Thanh ngang **`Hỗ trợ trực tuyến`** cố định góc dưới phải `bottom-0`, kèm 3 icon nhanh `MessageSquare` / `Mail` / `PhoneCall`, mở khung gửi tin nhắn vào `POST /api/leads` + kênh Hotline/Zalo/Email — thay thế an toàn cho PureChat `<script>` cũ, tự đóng khi mở `HOTLINE <<`)
+  - `src/components/layout/online-support-widget.tsx` (Thanh ngang **`Hỗ trợ trực tuyến`** nền **Cam CIC** cố định góc dưới phải `bottom-0`, kèm 3 icon nhanh `MessageSquare` / `Mail` / `PhoneCall`, mở khung gửi tin nhắn vào `POST /api/leads` + kênh Hotline/Zalo/Email — thay thế an toàn cho PureChat `<script>` cũ, tự đóng khi mở `HOTLINE <<`)
 - **Lỗi cũ đã sửa:**
   - Dropdown 3 cấp trong suốt/đè chữ lên nhau & đè Hero Slider.
   - Link cột `Danh mục` ở Footer để rỗng (`href=""`) và link `hinh-anh.html` trả trang trắng.

@@ -99,7 +99,7 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
                 className="object-cover"
               />
             </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/85 via-brand-navy/45 to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/65 via-brand-navy/25 to-transparent" />
           </div>
         );
       })}
@@ -107,7 +107,7 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
       <div className="wrap relative z-10 flex h-full items-center">
         <div key={current.id} className="animate-hero-fade-up max-w-xl text-white">
           {title && (
-            <h2 className="mb-3 text-[24px] font-bold leading-tight sm:text-[32px]">
+            <h2 className="mb-3 text-[24px] font-bold leading-tight drop-shadow-sm sm:text-[32px]">
               {title}
             </h2>
           )}

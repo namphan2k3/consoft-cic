@@ -73,7 +73,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
   return (
     <nav
       aria-label="Primary navigation"
-      className="sticky top-0 z-40 border-b border-brand-navy-light bg-brand-navy text-white shadow-sm"
+      className="sticky top-0 z-40 border-b-2 border-brand-primary bg-white text-brand-navy shadow-sm"
     >
       <div className="wrap flex h-[52px] items-center justify-between gap-2">
         <div className="flex h-full items-center">
@@ -81,7 +81,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
-            className="mr-2 flex h-10 w-10 items-center justify-center text-white hover:bg-brand-navy-light lg:hidden"
+            className="mr-2 flex h-10 w-10 items-center justify-center text-brand-navy hover:bg-surface-soft lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
@@ -91,8 +91,10 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
               <Link
                 href={prefix || "/"}
                 aria-label="Home"
-                className={`flex h-full items-center px-3.5 transition-colors hover:bg-brand-primary ${
-                  isHome ? "bg-brand-primary" : ""
+                className={`flex h-full items-center px-3.5 transition-colors ${
+                  isHome
+                    ? "bg-brand-primary text-white"
+                    : "text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
                 }`}
               >
                 <Home className="h-4 w-4" strokeWidth={2} />
@@ -101,8 +103,10 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             <li className="h-full">
               <Link
                 href={newsHref}
-                className={`flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors hover:bg-brand-primary ${
-                  pathname.startsWith(newsHref) ? "bg-brand-primary" : ""
+                className={`flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors ${
+                  pathname.startsWith(newsHref)
+                    ? "bg-brand-primary text-white"
+                    : "text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
                 }`}
               >
                 {t.news}
@@ -117,8 +121,10 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                 <li key={cat.id} className="group/l1 relative h-full">
                   <Link
                     href={catHref}
-                    className={`flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors hover:bg-brand-primary ${
-                      pathname.startsWith(catHref) ? "bg-brand-primary" : ""
+                    className={`flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors ${
+                      pathname.startsWith(catHref)
+                        ? "bg-brand-primary text-white"
+                        : "text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
                     }`}
                   >
                     <span>{label}</span>
@@ -192,8 +198,10 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             <li className="h-full">
               <Link
                 href={contactHref}
-                className={`flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors hover:bg-brand-primary ${
-                  pathname.startsWith(contactHref) ? "bg-brand-primary" : ""
+                className={`flex h-full items-center whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors ${
+                  pathname.startsWith(contactHref)
+                    ? "bg-brand-primary text-white"
+                    : "text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
                 }`}
               >
                 {t.contact}
@@ -211,7 +219,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             className={`inline-flex overflow-hidden rounded-[2px] transition-opacity ${
               locale === "vi"
                 ? "opacity-100 ring-2 ring-brand-primary"
-                : "opacity-70 ring-1 ring-white/25 hover:opacity-100"
+                : "opacity-75 ring-1 ring-line hover:opacity-100"
             }`}
           >
             <VietnamFlagIcon className="h-5 w-7" />
@@ -224,7 +232,7 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             className={`inline-flex overflow-hidden rounded-[2px] transition-opacity ${
               locale === "en"
                 ? "opacity-100 ring-2 ring-brand-primary"
-                : "opacity-70 ring-1 ring-white/25 hover:opacity-100"
+                : "opacity-75 ring-1 ring-line hover:opacity-100"
             }`}
           >
             <UkFlagIcon className="h-5 w-7" />
@@ -241,8 +249,8 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             onClick={() => setMobileOpen(false)}
             className="fixed inset-0 bg-surface-dark/60"
           />
-          <div className="animate-fade-in relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-brand-navy text-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-brand-navy-light px-4 py-3">
+          <div className="animate-fade-in relative z-10 flex h-full w-[300px] max-w-[85vw] flex-col bg-white text-brand-navy shadow-xl">
+            <div className="flex items-center justify-between bg-brand-navy px-4 py-3 text-white">
               <span className="text-[14px] font-bold uppercase tracking-[0.05em]">
                 Menu
               </span>
@@ -258,18 +266,18 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             <form
               method="get"
               action={searchAction}
-              className="flex border-b border-brand-navy-light p-3"
+              className="flex border-b border-line p-3"
             >
               <input
                 type="search"
                 name="q"
-                placeholder={t.searchPlaceholder}
-                className="h-9 flex-1 bg-white px-3 text-[13px] text-ink-primary focus:outline-none"
+                placeholder={locale === "en" ? "Search..." : "Tìm kiếm..."}
+                className="h-9 flex-1 border border-line-input bg-white px-3 text-[13px] text-ink-primary focus:border-brand-primary focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label={t.search}
-                className="flex h-9 w-9 items-center justify-center bg-brand-primary text-white"
+                className="flex h-9 w-9 items-center justify-center bg-brand-primary text-white hover:bg-brand-primary-hover"
               >
                 <Search className="h-4 w-4" />
               </button>
@@ -277,26 +285,26 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
             <div className="flex-1 overflow-y-auto py-2">
               <Link
                 href={prefix || "/"}
-                className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+                className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-bold text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
               >
-                <Home className="h-4 w-4 text-brand-primary-border" />
+                <Home className="h-4 w-4 text-brand-primary" />
                 <span>{locale === "en" ? "Home" : "Trang chủ"}</span>
               </Link>
               <Link
                 href={newsHref}
-                className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+                className="flex items-center gap-2.5 px-4 py-2.5 text-[14px] font-bold text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
               >
-                <Newspaper className="h-4 w-4 text-brand-primary-border" />
+                <Newspaper className="h-4 w-4 text-brand-primary" />
                 <span>{t.news}</span>
               </Link>
               {menuTree.map((cat) => {
                 const isOpen = expandedCatId === cat.id;
                 return (
-                  <div key={cat.id} className="border-t border-brand-navy-light/50">
+                  <div key={cat.id} className="border-t border-line">
                     <div className="flex items-center">
                       <Link
                         href={`${productsBase}/${cat.slug}`}
-                        className="flex-1 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+                        className="flex-1 px-4 py-2.5 text-[14px] font-bold text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
                       >
                         {locale === "en" ? cat.nameEn : cat.name}
                       </Link>
@@ -305,19 +313,19 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                           type="button"
                           onClick={() => setExpandedCatId(isOpen ? null : cat.id)}
                           aria-label="Toggle submenu"
-                          className="px-3 py-2.5 hover:bg-brand-navy-light"
+                          className="px-3 py-2.5 text-brand-navy hover:bg-surface-soft"
                         >
                           <ChevronDown className={`h-4 w-4 transition-transform ${isOpen ? "rotate-180" : ""}`} />
                         </button>
                       )}
                     </div>
                     {isOpen && (
-                      <div className="bg-brand-footer py-1">
+                      <div className="bg-surface-soft py-1">
                         {cat.children.map((sub) => (
                           <Link
                             key={sub.id}
                             href={`${productsBase}/${sub.slug}`}
-                            className="block px-6 py-2 text-[13px] text-white/85 hover:text-brand-primary-border"
+                            className="block px-6 py-2 text-[13px] text-ink-body hover:text-brand-primary"
                           >
                             {locale === "en" ? sub.nameEn : sub.name}
                           </Link>
@@ -329,9 +337,9 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
               })}
               <Link
                 href={contactHref}
-                className="flex items-center gap-2.5 border-t border-brand-navy-light/50 px-4 py-2.5 text-[14px] font-bold hover:bg-brand-navy-light"
+                className="flex items-center gap-2.5 border-t border-line px-4 py-2.5 text-[14px] font-bold text-brand-navy hover:bg-brand-primary-light hover:text-brand-primary"
               >
-                <PhoneCall className="h-4 w-4 text-brand-primary-border" />
+                <PhoneCall className="h-4 w-4 text-brand-primary" />
                 <span>{t.contact}</span>
               </Link>
             </div>

@@ -15,6 +15,16 @@
 
 ## Phần 2. Lịch Sử Phiên Làm Việc
 
+## [2026-12-22 09:22] – Chốt Phương Án A (Tông Sáng Chuẩn `cic-web`) & Sửa Dứt Điểm Giật `PartnerMarquee`
+- **Phạm vi thay đổi:**
+  - **Phương án A (đã được người dùng chốt):** `site-nav-bar.tsx` (NavBar trắng viền dưới Cam CIC `2px`, chữ Navy, active Cam CIC, Mobile Drawer nền sáng), `site-top-bar.tsx` (nút search Cam CIC, icon Facebook xanh `bg-blue-600`), `hero-slider.tsx` (scrim dịu `/65 /25` + `drop-shadow-sm`), `site-footer.tsx` (Footer 4 cột `#0B1B36` viền trên Cam CIC `3px` + dải bản quyền `#060F20`), `online-support-widget.tsx` (Cam CIC nổi bật trên nền Footer tối).
+  - **Sửa giật `PartnerMarquee`:** `globals.css` (`translate3d` GPU layer, `will-change: transform`, `backface-visibility: hidden`, `65s`) và `partner-marquee.tsx` (tách 2 nửa song sinh `data-marquee-half="0|1"` `gap-10 pr-10`, khung cố định `144×56px`, `loading="eager"`, `decoding="async"`).
+  - Cập nhật đồng bộ `docs/05-quyet-dinh.md` (`ADR-002`), `docs/features/{02,03,07,11}*.md` và `CHANGELOG.md` (`[0.3.4]`).
+- **Kết quả kiểm thử:**
+  - `npm run ci:gate`: PASSED (`0` secret, `0` lỗi TS, `0` cảnh báo ESLint, **22/22 tests**).
+  - `npm run build`: PASSED (23 routes, `/` `2.19 kB / 112 kB FLJS`).
+  - Chrome DevTools MCP (`http://localhost:3030/` & `/san-pham/csi/sap2000`): xác nhận màu Phương án A (`navBg=rgb(255,255,255)`, `footerBg=rgb(11,27,54)`, `supportBg=rgb(234,88,12)`, `fbBg=rgb(37,99,235)`), `PartnerMarquee` `half0Width=half1Width=4784px` (`widthDiff=0px`), `52/52` ảnh loaded eager, dịch chuyển đều `73.6 px/s`, `overflowX=false`.
+
 ## [2026-12-21 16:31] – Sửa Tọa Độ `HOTLINE <<`, Chống Đè Widget & Khớp Tỷ Lệ `consoft.vn`
 - **Phạm vi thay đổi:**
   - `src/components/layout/hotline-drawer.tsx`: đưa từ `top-[42%] z-40` về đúng **`bottom-[100px] right-0 z-[45] w-[56px]`** khớp `consoft.vn`, giới hạn `max-h-[calc(100vh-190px)]`, thêm tự đóng chéo qua sự kiện `cic:floating-open`.

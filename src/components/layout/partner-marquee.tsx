@@ -11,8 +11,6 @@ interface PartnerMarqueeProps {
 export function PartnerMarquee({ locale, partners }: PartnerMarqueeProps) {
   if (partners.length === 0) return null;
   const t = getUiText(locale);
-  // Duplicate once for seamless infinite CSS marquee loop
-  const track = [...partners, ...partners];
 
   return (
     <section className="overflow-hidden border-t border-line bg-white py-12">
@@ -22,38 +20,51 @@ export function PartnerMarquee({ locale, partners }: PartnerMarqueeProps) {
         </h2>
       </div>
       <div className="marquee-wrapper marquee-mask w-full overflow-hidden">
-        <div className="marquee-track items-center gap-12 px-6">
-          {track.map((p, idx) => {
-            const img = (
-              <Image
-                src={p.logoUrl}
-                alt={p.name}
-                width={180}
-                height={68}
-                unoptimized
-                className="h-14 w-auto max-w-[170px] object-contain opacity-90 transition-all duration-200 hover:scale-105 hover:opacity-100"
-              />
-            );
-            return (
-              <div
-                key={`${p.id}-${idx}`}
-                className="flex shrink-0 items-center justify-center"
-              >
-                {p.websiteUrl ? (
-                  <a
-                    href={p.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={p.name}
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div
+              key={copy}
+              aria-hidden={copy === 1}
+              data-marquee-half={copy}
+              className="flex shrink-0 items-center gap-10 pr-10"
+            >
+              {partners.map((p) => {
+                const img = (
+                  <Image
+                    src={p.logoUrl}
+                    alt={p.name}
+                    width={144}
+                    height={56}
+                    unoptimized
+                    loading="eager"
+                    decoding="async"
+                    className="max-h-14 w-auto max-w-[144px] object-contain opacity-90 transition-all duration-200 hover:scale-105 hover:opacity-100"
+                  />
+                );
+                return (
+                  <div
+                    key={`${copy}-${p.id}`}
+                    className="flex h-14 w-[144px] shrink-0 items-center justify-center"
                   >
-                    {img}
-                  </a>
-                ) : (
-                  img
-                )}
-              </div>
-            );
-          })}
+                    {p.websiteUrl ? (
+                      <a
+                        href={p.websiteUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={p.name}
+                        tabIndex={copy === 1 ? -1 : undefined}
+                        className="flex h-full w-full items-center justify-center"
+                      >
+                        {img}
+                      </a>
+                    ) : (
+                      img
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

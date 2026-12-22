@@ -4,9 +4,10 @@
 - **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
 - **Quyết định:** Tạo dự án mới hoàn toàn tại `D:\Workspace\consoft-web`. Giữ nguyên `D:\Workspace\consoft` ở chế độ chỉ đọc làm kho đối chiếu và nguồn ETL. File bộ cài `.exe`/`.zip` lớn (~1,07 GB) tạm để nguyên tại kho di sản, không đưa vào Git.
 
-## ADR-002: Nhận Diện Màu Sắc Theo `cic-web` & Logo CIC Since 1990
-- **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
-- **Quyết định:** Không sử dụng tông màu cũ của `consoft.vn`. Áp dụng bộ token từ `D:\Workspace\CIC\old_page\cic-web\src\shared\tokens\colors.ts`: Cam CIC `#EA580C` (`brand-primary`), Navy đậm `#0B1B36` (`brand-navy`), Footer `#060F20`, kết hợp bố cục sắc cạnh (`rounded-none`) và font cục bộ `Noto Sans` chuẩn hóa từ `ALTUS_Website`. Dùng logo mới **CIC Since 1990** (`public/assets/cic-logo-since-1990.png`).
+## ADR-002: Nhận Diện Màu Sắc Theo `cic-web` (Phương Án A – Sáng Thoáng) & Logo CIC Since 1990
+- **Ngày:** 2026-12-21 (cập nhật 2026-12-22) · **Trạng thái:** Đã chốt
+- **Quyết định:** Không sử dụng tông màu cũ của `consoft.vn`. Áp dụng bộ token từ `D:\Workspace\CIC\old_page\cic-web\src\shared\tokens\colors.ts`: Cam CIC `#EA580C` (`brand-primary`), Navy `#0B1B36` (`brand-navy`), Footer đáy `#060F20`, kết hợp bố cục sắc cạnh (`rounded-none`) và font cục bộ `Noto Sans` chuẩn hóa từ `ALTUS_Website`. Dùng logo mới **CIC Since 1990** (`public/assets/cic-logo-since-1990.png`).
+- **Tỷ lệ sáng/tối đã chốt (Phương án A):** NavBar **nền trắng + chữ Navy + viền dưới Cam CIC `2px`** (mục active Cam CIC, Mobile Drawer nền sáng), nút kính lúp tìm kiếm Cam CIC, icon Facebook xanh `bg-blue-600`, Hero scrim dịu `from-brand-navy/65 via-brand-navy/25`, Footer 4 cột **`#0B1B36`** (viền trên Cam CIC `3px`) + thanh bản quyền `#060F20`, thanh `Hỗ trợ trực tuyến` góc dưới phải **Cam CIC** để nổi bật trên nền Footer tối.
 
 ## ADR-003: Cơ Sở Dữ Liệu PostgreSQL Cô Lập `consoft_web`
 - **Ngày:** 2026-12-21 · **Trạng thái:** Đã chốt
