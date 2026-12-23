@@ -558,32 +558,38 @@ def main() -> int:
             },
         })
 
-    # 7. Banners (ads where gid in 2=hero_slide, 8=inner_banner)
+    # 7. Banners (ads where gid in 2=hero_slide sorted by id DESC, 8=inner_banner sorted by id ASC)
     banners = []
-    for idx, r in enumerate(tables.get("ads", []), 1):
-        gid = to_int(r.get("gid"))
-        if gid not in (2, 8):
-            continue
-        bid = to_int(r.get("id"))
-        group_key = "hero_slide" if gid == 2 else "inner_banner"
-        link = to_str(r.get("link"))
-        # Normalize legacy consoft.vn links inside slide CTAs
-        link = re.sub(r"^https?://(?:www\.)?consoft\.vn", "", link, flags=re.I)
-        banners.append({
-            "id": str(bid),
-            "legacyId": bid,
-            "groupKey": group_key,
-            "title": to_str(r.get("vn_name")),
-            "description": sanitize_html(r.get("vn_detail") or ""),
-            "imageUrl": normalize_upload_path("heroban", r.get("avatar") or ""),
-            "linkUrl": link,
-            "sortOrder": idx,
-            "status": "published" if to_int(r.get("status")) == 1 else "draft",
-            "enData": {
-                "title": to_str(r.get("en_name")),
-                "description": sanitize_html(r.get("en_detail") or ""),
-            },
-        })
+    hero_rows = sorted(
+        [r for r in tables.get("ads", []) if to_int(r.get("gid")) == 2],
+        key=lambda r: to_int(r.get("id")),
+        reverse=True,
+    )
+    inner_rows = sorted(
+        [r for r in tables.get("ads", []) if to_int(r.get("gid")) == 8],
+        key=lambda r: to_int(r.get("id")),
+    )
+    for group_key, rows in (("hero_slide", hero_rows), ("inner_banner", inner_rows)):
+        for idx, r in enumerate(rows, 1):
+            bid = to_int(r.get("id"))
+            link = to_str(r.get("link"))
+            # Normalize legacy consoft.vn links inside slide CTAs
+            link = re.sub(r"^https?://(?:www\.)?consoft\.vn", "", link, flags=re.I)
+            banners.append({
+                "id": str(bid),
+                "legacyId": bid,
+                "groupKey": group_key,
+                "title": to_str(r.get("vn_name")),
+                "description": sanitize_html(r.get("vn_detail") or ""),
+                "imageUrl": normalize_upload_path("heroban", r.get("avatar") or ""),
+                "linkUrl": link,
+                "sortOrder": idx,
+                "status": "published" if to_int(r.get("status")) == 1 else "draft",
+                "enData": {
+                    "title": to_str(r.get("en_name")),
+                    "description": sanitize_html(r.get("en_detail") or ""),
+                },
+            })
 
     # 8. Partners (45)
     partners = []

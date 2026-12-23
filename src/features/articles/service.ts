@@ -30,7 +30,9 @@ export function parsePublishedTime(raw: string): number {
   return 0;
 }
 
-function compareNewsNewestFirst(a: Article, b: Article): number {
+function compareNewsByPriorityThenDate(a: Article, b: Article): number {
+  const orderDiff = (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999);
+  if (orderDiff !== 0) return orderDiff;
   const tDiff = parsePublishedTime(b.publishedAt) - parsePublishedTime(a.publishedAt);
   if (tDiff !== 0) return tDiff;
   return (b.legacyId ?? 0) - (a.legacyId ?? 0);
@@ -55,7 +57,7 @@ export async function listNews(
   ]);
   const news = all
     .filter((a) => a.status === "published" && newsIds.has(a.categoryId))
-    .sort(compareNewsNewestFirst);
+    .sort(compareNewsByPriorityThenDate);
   const total = news.length;
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const safePage = Math.min(Math.max(1, page), totalPages);
@@ -81,7 +83,7 @@ export async function getRelatedNews(excludeId: string, limit = 3): Promise<Arti
   ]);
   return all
     .filter((a) => a.status === "published" && newsIds.has(a.categoryId) && a.id !== excludeId)
-    .sort(compareNewsNewestFirst)
+    .sort(compareNewsByPriorityThenDate)
     .slice(0, limit);
 }
 
@@ -139,7 +141,7 @@ export async function searchArticles(
       const sapo = locale === "en" && a.enData.sapo ? a.enData.sapo : a.sapo;
       return normalizeVietnameseSearch(`${title} ${a.title} ${sapo}`).includes(needle);
     })
-    .sort(compareNewsNewestFirst)
+    .sort(compareNewsByPriorityThenDate)
     .slice(0, 30);
 }
 
@@ -160,7 +162,7 @@ function hasCategoryEnContent(enData?: ArticleCategory["enData"]): boolean {
 
 export async function listAllArticlesAdmin(): Promise<Article[]> {
   const all = await getArticleRepo().findAll();
-  return [...all].sort(compareNewsNewestFirst);
+  return [...all].sort(compareNewsByPriorityThenDate);
 }
 
 export async function getArticleByIdAdmin(id: string): Promise<Article | null> {

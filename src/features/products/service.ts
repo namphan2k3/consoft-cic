@@ -1,9 +1,5 @@
 import "server-only";
-import {
-  compareByPriorityAndRecency,
-  normalizeVietnameseSearch,
-  type Locale,
-} from "@/lib/types";
+import { normalizeVietnameseSearch, type Locale } from "@/lib/types";
 import { getCategoryRepo, getProductRepo } from "@/lib/repo-factory";
 import { normalizeVideoEmbedInput, sanitizeHtml } from "@/lib/sanitize-html";
 import { toVietnameseSlug } from "@/lib/slug";
@@ -17,11 +13,20 @@ import {
   type ProductFeature,
 } from "./schema";
 
+/**
+ * Deterministic legacy catalog ordering matching MySQL `ORDER BY position ASC, id ASC`.
+ */
+function compareCatalogOrder<
+  T extends { sortOrder?: number | null; legacyId?: number | null },
+>(a: T, b: T): number {
+  const orderDiff = (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999);
+  if (orderDiff !== 0) return orderDiff;
+  return (a.legacyId ?? Number.MAX_SAFE_INTEGER) - (b.legacyId ?? Number.MAX_SAFE_INTEGER);
+}
+
 export async function listPublishedProducts(): Promise<Product[]> {
   const all = await getProductRepo().findAll();
-  return all
-    .filter((p) => p.status === "published")
-    .sort(compareByPriorityAndRecency);
+  return all.filter((p) => p.status === "published").sort(compareCatalogOrder);
 }
 
 /**
@@ -30,14 +35,7 @@ export async function listPublishedProducts(): Promise<Product[]> {
  */
 export async function getFeaturedHomeProducts(limit = 6): Promise<Product[]> {
   const all = await listPublishedProducts();
-  return all
-    .filter((p) => p.isFeaturedHome)
-    .sort((a, b) => {
-      const orderDiff = (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999);
-      if (orderDiff !== 0) return orderDiff;
-      return (a.legacyId ?? 999999) - (b.legacyId ?? 999999);
-    })
-    .slice(0, limit);
+  return all.filter((p) => p.isFeaturedHome).sort(compareCatalogOrder).slice(0, limit);
 }
 
 export async function listProductsByCategoryId(
@@ -67,7 +65,7 @@ export async function getProductDetailWithFeatures(slug: string): Promise<{
 
   const features = rawFeatures
     .filter((f) => f.status === "published")
-    .sort(compareByPriorityAndRecency);
+    .sort(compareCatalogOrder);
 
   const related = all
     .filter((p) => p.id !== product.id && p.categoryId === product.categoryId)

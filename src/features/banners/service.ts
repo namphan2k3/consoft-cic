@@ -12,7 +12,11 @@ export async function getHeroSlides(): Promise<Banner[]> {
   const all = await getBannerRepo().findAll();
   return all
     .filter((b) => b.status === "published" && b.groupKey === "hero_slide" && b.imageUrl)
-    .sort(compareByPriorityAndRecency);
+    .sort((a, b) => {
+      const orderDiff = (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999);
+      if (orderDiff !== 0) return orderDiff;
+      return (b.legacyId ?? 0) - (a.legacyId ?? 0);
+    });
 }
 
 export async function getInnerBanner(): Promise<Banner | null> {

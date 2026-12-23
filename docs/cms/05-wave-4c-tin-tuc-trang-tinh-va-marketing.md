@@ -5,7 +5,9 @@
   - Mở rộng `schema.ts`, `repository.ts`, `mock.repo.ts`, `db.repo.ts`, `service.ts` với đủ CRUD (`findById`, `create`, `update`, `delete`) cho 6 bảng (`articles`, `article_categories`, `pages`, `banners`, `partners`, `supports`).
   - Bảo toàn dữ liệu giàu/song ngữ khi đổi nhanh `status` hoặc `sortOrder`; chỉ ghi `en_status` thuộc `'none' | 'legacy_import'` để khớp ràng buộc PostgreSQL.
   - Làm sạch HTML VI/EN qua `sanitizeHtml()`; kiểm tra an toàn URL ảnh (`isSafeImageUrl`) và liên kết (`isSafeLinkUrl`).
-  - **Cải tiến sắp xếp & lọc tin tức (`articles/service.ts`):** thêm `parsePublishedTime()` và cập nhật `listNews()`, `getRelatedNews()`, `searchArticles()` chấp nhận mọi chuyên mục có `isNewsRoot = true` (gồm `"1"`) và sắp xếp bài mới nhất lên đầu theo `publishedAt` (fallback `legacyId DESC`).
+  - **Đồng bộ quy tắc sắp xếp đúng web gốc:**
+    - `articles/service.ts`: thêm `parsePublishedTime()` và `compareNewsByPriorityThenDate()` chấp nhận mọi chuyên mục có `isNewsRoot = true` (gồm `"1"`), sắp xếp **`sortOrder ASC` → `publishedAt DESC` → `legacyId DESC`** khớp `articles_m::getObjects` (`ORDER BY position ASC`), đồng thời giúp ô **Thứ tự ưu tiên** trong CMS có tác dụng thực tế.
+    - `banners/service.ts` + `scripts/etl-legacy-to-mock.py`: chuẩn hóa `sortOrder` cho `hero_slide` theo `legacyId DESC` (`1..N`, khớp `ads_m::getObjects`), `inner_banner` theo `legacyId ASC` (`1..M`), và `getHeroSlides()` tie-break `legacyId DESC`.
   - **Bảo vệ dữ liệu lõi:** chặn xóa chuyên mục gốc `"1"` (`Tin tức`); chặn xóa và đổi `slug` của 3 trang hệ thống (`footer`, `hotline`, `contact`).
   - **Tự chuẩn hóa liên hệ hỗ trợ (`supports/service.ts`):** tự tạo `phoneHref` (`tel:...`) từ `phone` và chuẩn hóa số điện thoại Zalo sang `https://zalo.me/...`.
 - **12 Admin API Route Handlers Zero-Trust (`src/app/api/admin/**`):**

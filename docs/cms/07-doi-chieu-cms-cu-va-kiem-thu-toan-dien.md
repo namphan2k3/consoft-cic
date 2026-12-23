@@ -77,3 +77,15 @@ Toàn bộ kiểm thử chạy trên `http://localhost:3030` (Supabase Cloud sch
 | **9. SEO & Chuyển hướng** | Chặn tự chuyển hướng vòng lặp (`400`) & trùng nguồn (`409`); tạo `308` & `302` đường dẫn không có `.html` → trả redirect thực tế; tắt `Đang ẩn` → trả `404`; xóa sạch. | **ĐẠT** |
 | **10. Cài đặt chung** | Chặn `javascript:alert(1)` ở Facebook (`400`); cập nhật Hotline → đồng bộ Footer ngay; khôi phục nguyên trạng ban đầu thành công. | **ĐẠT** |
 | **11. Tài khoản, Nhật ký, Media Delete & Responsive** | Chặn tự khóa/hạ quyền/xóa chính mình (`400`); khóa `mcp-sales` → đăng nhập trả `401`; `/admin/logs` ghi nhận **48** thao tác (gồm `"Đổi mật khẩu cá nhân"`) bằng 100% nhãn tiếng Việt; xóa PNG & PDF khỏi `/admin/media` → cả 2 trả `404`; màn hình `950×900` đạt `scrollWidth: 937 <= innerWidth: 952` (`overflowX: false`); 0 lỗi console bất ngờ. | **ĐẠT** |
+
+---
+
+## 5. Chuẩn Hóa Quy Tắc Sắp Xếp Khớp 100% Website Gốc (Cập Nhật 23/12/2026)
+
+| Phân hệ | Quy tắc gốc (`AdminCP` / PHP) | Quy tắc mới sau chuẩn hóa |
+| :--- | :--- | :--- |
+| **Slide Banner trang chủ (`hero_slide`)** | `id DESC` (`ads_m::getObjects`) | `sortOrder` được đánh số `1..N` theo `legacyId DESC` (`SAP2000 v27` = slide #1, `SACS` = #2, `OpenRail` = #3...); hiển thị `sortOrder ASC, legacyId DESC`. |
+| **Banner trang trong (`inner_banner`)** | `id ASC LIMIT 1` (`ads_m::getObject(8)`) | `sortOrder` đánh số `1..M` theo `legacyId ASC`; hiển thị `sortOrder ASC`. |
+| **Tin tức (`/tin-tuc`, bài liên quan, tìm kiếm)** | `position ASC` (`articles_m::getObjects`) | `sortOrder ASC` → `publishedAt DESC` → `legacyId DESC` (khớp 100% 387 bài cũ và giúp ô *Thứ tự ưu tiên* hoạt động thật; bài mới mặc định `sortOrder = 100 < 770` tự lên đầu). |
+| **Danh mục SP, Sản phẩm & Tính năng SP** | `position ASC, id ASC` | `sortOrder ASC` → `legacyId ASC` (`compareCatalogOrder` trong `products/service.ts`). |
+| **Menu Giới thiệu Footer, Đối tác, Hỗ trợ, Yêu cầu KH** | `position ASC` / thứ tự gốc / `id DESC` | Đã khớp 100% từ đầu. |

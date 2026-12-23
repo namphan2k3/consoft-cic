@@ -200,6 +200,13 @@ describe("Phase 4C – Articles, Pages, Banners, Partners & Supports CRUD", () =
     if (!patched.ok) return;
     expect(patched.item.contentHtml).toBe("<p>New</p>");
 
+    // Lower sortOrder takes priority over newer publishedAt (matching legacy position ASC)
+    const prioritizedOld = await updateArticleAdmin(oldArt.item.id, { sortOrder: 1 });
+    expect(prioritizedOld.ok).toBe(true);
+    const reordered = await listNews(1, 500);
+    expect(reordered.items[0]?.title).toBe("Bài cũ 4C");
+    expect(reordered.items[1]?.title).toBe("Bài mới 4C");
+
     expect(await deleteArticleAdmin(oldArt.item.id)).toBe(true);
     expect(await deleteArticleAdmin(newArt.item.id)).toBe(true);
     const delCat = await deleteArticleCategoryAdmin(cat.item.id);
