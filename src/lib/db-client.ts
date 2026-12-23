@@ -112,19 +112,32 @@ function buildOrderClause(
   return ` ORDER BY ${parts.join(", ")}`;
 }
 
-let cachedPool: Pool | null = null;
-let cachedSupabase: SupabaseClient | null = null;
+const globalForDb = globalThis as typeof globalThis & {
+  __consoftPgPool?: Pool;
+  __consoftPgUrl?: string;
+  __consoftSupabase?: SupabaseClient;
+};
+
 let testAdapterOverride: DbAdapter | null = null;
 
+function isLocalDatabaseUrl(databaseUrl: string): boolean {
+  return /@(?:127\.0\.0\.1|localhost)(?::|\/|$)/i.test(databaseUrl);
+}
+
 function createPgAdapter(databaseUrl: string): DbAdapter {
-  if (!cachedPool) {
-    cachedPool = new Pool({
+  if (!globalForDb.__consoftPgPool || globalForDb.__consoftPgUrl !== databaseUrl) {
+    if (globalForDb.__consoftPgPool) {
+      void globalForDb.__consoftPgPool.end().catch(() => {});
+    }
+    globalForDb.__consoftPgPool = new Pool({
       connectionString: databaseUrl,
-      max: 10,
-      idleTimeoutMillis: 30_000,
+      ssl: isLocalDatabaseUrl(databaseUrl) ? undefined : { rejectUnauthorized: false },
+      max: 5,
+      idleTimeoutMillis: 10_000,
     });
+    globalForDb.__consoftPgUrl = databaseUrl;
   }
-  const pool = cachedPool;
+  const pool = globalForDb.__consoftPgPool;
   const schema = getSchema();
 
   return {
@@ -192,12 +205,12 @@ function createPgAdapter(databaseUrl: string): DbAdapter {
 }
 
 function createSupabaseAdapter(url: string, serviceRoleKey: string): DbAdapter {
-  if (!cachedSupabase) {
-    cachedSupabase = createClient(url, serviceRoleKey, {
+  if (!globalForDb.__consoftSupabase) {
+    globalForDb.__consoftSupabase = createClient(url, serviceRoleKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
   }
-  const client = cachedSupabase;
+  const client = globalForDb.__consoftSupabase;
   const schema = getSchema();
 
   return {

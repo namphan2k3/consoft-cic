@@ -51,7 +51,11 @@ async function main() {
     );
   }
 
-  const client = new pg.Client({ connectionString: databaseUrl });
+  const isLocal = /@(?:127\.0\.0\.1|localhost)(?::|\/|$)/i.test(databaseUrl);
+  const client = new pg.Client({
+    connectionString: databaseUrl,
+    ssl: isLocal ? undefined : { rejectUnauthorized: false },
+  });
   await client.connect();
   try {
     await client.query(`CREATE SCHEMA IF NOT EXISTS "${schema}"`);

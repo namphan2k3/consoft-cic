@@ -639,7 +639,7 @@ def main() -> int:
         "seoKeywords": to_str(general_cfg.get("vn_keyword")),
         "seoKeywordsEn": to_str(general_cfg.get("en_keyword")),
         "hotline": "085 999 9698",
-        "hotlineSecondary": "+84 88 691 6666",
+        "hotlineSecondary": "088 691 6666",
         "telephone": "+84 243974 6798",
         "email": "cic.dcs@cic.com.vn",
         "facebookUrl": to_str(general_cfg.get("facebook")),

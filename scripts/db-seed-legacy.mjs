@@ -62,17 +62,52 @@ function topoSortByParent(rows) {
   return [...ordered, ...remaining];
 }
 
-async function upsertRow(client, schema, table, conflictCol, record) {
-  const cols = Object.keys(record);
-  const values = cols.map((c) => record[c]);
-  const placeholders = cols.map((_, i) => `$${i + 1}`).join(", ");
+async function upsertBatch(client, schema, table, conflictCol, records, maxBatchBytes = 512_000) {
+  if (records.length === 0) return;
+  const cols = Object.keys(records[0]);
   const colSql = cols.map((c) => `"${c}"`).join(", ");
   const updateSql = cols
     .filter((c) => c !== conflictCol)
     .map((c) => `"${c}" = EXCLUDED."${c}"`)
     .join(", ");
-  const sql = `INSERT INTO "${schema}"."${table}" (${colSql}) VALUES (${placeholders}) ON CONFLICT ("${conflictCol}") DO UPDATE SET ${updateSql}`;
-  await client.query(sql, values);
+  const maxRowsByParams = Math.max(1, Math.floor(60_000 / cols.length));
+
+  let batch = [];
+  let batchBytes = 0;
+
+  const flush = async () => {
+    if (batch.length === 0) return;
+    const values = [];
+    const rowPlaceholders = [];
+    let paramIdx = 1;
+    for (const rec of batch) {
+      const ph = [];
+      for (const c of cols) {
+        values.push(rec[c]);
+        ph.push(`$${paramIdx++}`);
+      }
+      rowPlaceholders.push(`(${ph.join(", ")})`);
+    }
+    const sql = `INSERT INTO "${schema}"."${table}" (${colSql}) VALUES ${rowPlaceholders.join(", ")} ON CONFLICT ("${conflictCol}") DO UPDATE SET ${updateSql}`;
+    await client.query(sql, values);
+    batch = [];
+    batchBytes = 0;
+  };
+
+  for (const rec of records) {
+    const approxBytes = JSON.stringify(rec).length;
+    if (batch.length > 0 && (batch.length >= maxRowsByParams || batchBytes + approxBytes > maxBatchBytes)) {
+      await flush();
+    }
+    batch.push(rec);
+    batchBytes += approxBytes;
+  }
+  await flush();
+}
+
+function getSslConfig(databaseUrl) {
+  const isLocal = /@(?:127\.0\.0\.1|localhost)(?::|\/|$)/i.test(databaseUrl);
+  return isLocal ? undefined : { rejectUnauthorized: false };
 }
 
 async function main() {
@@ -132,13 +167,25 @@ async function main() {
     );
   }
 
-  const client = new pg.Client({ connectionString: databaseUrl });
+  const client = new pg.Client({
+    connectionString: databaseUrl,
+    ssl: getSslConfig(databaseUrl),
+  });
   await client.connect();
   try {
     await client.query("BEGIN");
 
-    for (const c of categories) {
-      await upsertRow(client, schema, "categories", "id", {
+    const seedTable = async (label, table, conflictCol, rows) => {
+      const t0 = Date.now();
+      await upsertBatch(client, schema, table, conflictCol, rows);
+      console.log(`  [seeded] ${label.padEnd(20)} ${String(rows.length).padStart(5)} row(s) in ${Date.now() - t0}ms`);
+    };
+
+    await seedTable(
+      "categories",
+      "categories",
+      "id",
+      categories.map((c) => ({
         id: String(c.id),
         legacy_id: c.legacyId ?? null,
         parent_id: c.parentId && categoryIds.has(String(c.parentId)) ? String(c.parentId) : null,
@@ -156,11 +203,14 @@ async function main() {
         seo_keywords: c.seo?.keywords ?? "",
         en_status: c.enStatus ?? "none",
         en_data: JSON.stringify(c.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const p of rawProducts) {
-      await upsertRow(client, schema, "products", "id", {
+    await seedTable(
+      "products",
+      "products",
+      "id",
+      rawProducts.map((p) => ({
         id: String(p.id),
         legacy_id: p.legacyId ?? null,
         category_id: categoryIds.has(String(p.categoryId)) ? String(p.categoryId) : null,
@@ -184,11 +234,14 @@ async function main() {
         seo_keywords: p.seo?.keywords ?? "",
         en_status: p.enStatus ?? "none",
         en_data: JSON.stringify(p.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const f of validFeatures) {
-      await upsertRow(client, schema, "product_features", "id", {
+    await seedTable(
+      "product_features",
+      "product_features",
+      "id",
+      validFeatures.map((f) => ({
         id: String(f.id),
         legacy_id: f.legacyId ?? null,
         product_id: String(f.productId),
@@ -201,11 +254,14 @@ async function main() {
         status: f.status ?? "published",
         en_status: f.enStatus ?? "none",
         en_data: JSON.stringify(f.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const ac of articleCategories) {
-      await upsertRow(client, schema, "article_categories", "id", {
+    await seedTable(
+      "article_categories",
+      "article_categories",
+      "id",
+      articleCategories.map((ac) => ({
         id: String(ac.id),
         legacy_id: ac.legacyId ?? null,
         parent_id: ac.parentId && acatIds.has(String(ac.parentId)) ? String(ac.parentId) : null,
@@ -219,11 +275,14 @@ async function main() {
         seo_keywords: ac.seo?.keywords ?? "",
         en_status: ac.enStatus ?? "none",
         en_data: JSON.stringify(ac.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const a of articles) {
-      await upsertRow(client, schema, "articles", "id", {
+    await seedTable(
+      "articles",
+      "articles",
+      "id",
+      articles.map((a) => ({
         id: String(a.id),
         legacy_id: a.legacyId ?? null,
         category_id: acatIds.has(String(a.categoryId)) ? String(a.categoryId) : null,
@@ -241,11 +300,14 @@ async function main() {
         seo_keywords: a.seo?.keywords ?? "",
         en_status: a.enStatus ?? "none",
         en_data: JSON.stringify(a.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const pgItem of pages) {
-      await upsertRow(client, schema, "pages", "id", {
+    await seedTable(
+      "pages",
+      "pages",
+      "id",
+      pages.map((pgItem) => ({
         id: String(pgItem.id),
         legacy_id: pgItem.legacyId ?? null,
         slug: pgItem.slug,
@@ -258,11 +320,14 @@ async function main() {
         seo_keywords: pgItem.seo?.keywords ?? "",
         en_status: pgItem.enStatus ?? "none",
         en_data: JSON.stringify(pgItem.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const b of banners) {
-      await upsertRow(client, schema, "banners", "id", {
+    await seedTable(
+      "banners",
+      "banners",
+      "id",
+      banners.map((b) => ({
         id: String(b.id),
         legacy_id: b.legacyId ?? null,
         group_key: b.groupKey ?? "hero_slide",
@@ -273,11 +338,14 @@ async function main() {
         sort_order: b.sortOrder ?? 999,
         status: b.status ?? "published",
         en_data: JSON.stringify(b.enData ?? {}),
-      });
-    }
+      })),
+    );
 
-    for (const pr of partners) {
-      await upsertRow(client, schema, "partners", "id", {
+    await seedTable(
+      "partners",
+      "partners",
+      "id",
+      partners.map((pr) => ({
         id: String(pr.id),
         legacy_id: pr.legacyId ?? null,
         name: pr.name,
@@ -285,11 +353,14 @@ async function main() {
         website_url: pr.websiteUrl ?? "",
         sort_order: pr.sortOrder ?? 999,
         status: pr.status ?? "published",
-      });
-    }
+      })),
+    );
 
-    for (const sp of supports) {
-      await upsertRow(client, schema, "supports", "id", {
+    await seedTable(
+      "supports",
+      "supports",
+      "id",
+      supports.map((sp) => ({
         id: String(sp.id),
         legacy_id: sp.legacyId ?? null,
         full_name: sp.fullName,
@@ -300,16 +371,21 @@ async function main() {
         zalo: sp.zalo ?? "",
         sort_order: sp.sortOrder ?? 999,
         status: sp.status ?? "published",
-      });
-    }
+      })),
+    );
 
-    await upsertRow(client, schema, "site_settings", "key", {
-      key: "general",
-      value_json: JSON.stringify(settings),
-    });
+    await seedTable("site_settings", "site_settings", "key", [
+      {
+        key: "general",
+        value_json: JSON.stringify(settings),
+      },
+    ]);
 
-    for (const l of leads) {
-      await upsertRow(client, schema, "leads", "id", {
+    await seedTable(
+      "leads",
+      "leads",
+      "id",
+      leads.map((l) => ({
         id: String(l.id),
         legacy_id: l.legacyId ?? null,
         lead_type: l.leadType ?? "contact",
@@ -323,19 +399,22 @@ async function main() {
         source_page: l.sourcePage ?? "",
         status: l.status ?? "new",
         created_at: parseLegacyTimestamp(l.createdAt),
-      });
-    }
+      })),
+    );
 
+    const dedupRedirects = new Map();
     for (let i = 0; i < redirects.length; i++) {
       const r = redirects[i];
-      await upsertRow(client, schema, "redirects", "source_path", {
+      const sourcePath = String(r.source).toLowerCase();
+      dedupRedirects.set(sourcePath, {
         id: `redir-${i + 1}`,
-        source_path: String(r.source).toLowerCase(),
+        source_path: sourcePath,
         destination_path: r.destination,
         status_code: 308,
         is_active: true,
       });
     }
+    await seedTable("redirects", "redirects", "source_path", [...dedupRedirects.values()]);
 
     await client.query("COMMIT");
     console.log(`[db:seed:legacy] Seeded schema "${schema}" successfully.`);

@@ -3,7 +3,7 @@
 > Giữ nguyên cấu trúc nhận diện để khách quen nhận ra ngay `consoft.vn`. Chỉ nâng cấp tech stack, sửa lỗi UX/responsive và áp dụng **bảng màu CIC (`#EA580C` / `#0B1B36` / `#060F20`) + logo CIC Since 1990**.
 
 ## Khung Dùng Chung Mọi Trang (Global Shell)
-1. **Top Utility Bar (trắng):** Logo **CIC Since 1990** + Tên công ty (`#0B1B36`) + 2 Hotline (`+84 859999698`, `+84 886916666`) + Zalo + Ô tìm kiếm + Icon Facebook/YouTube.
+1. **Top Utility Bar (trắng):** Logo **CIC Since 1990** + Tên công ty (`#0B1B36`) + 2 Hotline (`085 999 9698`, `088 691 6666`) + Zalo + Ô tìm kiếm + Icon Facebook/YouTube.
 2. **Sticky Nav Bar (`bg-brand-navy` `#0B1B36`, hover/active `bg-brand-primary` `#EA580C`):** Home + Tin tức + 6 danh mục gốc (`PM Kết cấu`, `Bentley`, `CAD-CAM`, `BIM Tools`, `Solutions`, `SP khác`) dropdown 3 cấp sạch (không đè chữ) + Liên hệ + cờ **VI / EN**.
 3. **Dải `KHÁCH HÀNG CỦA CHÚNG TÔI`:** Marquee ngang 45 logo `partners`.
 4. **Footer 4 cột (`bg-brand-footer` `#060F20`):** Giới thiệu (5 mục) | Danh mục (6 mục có link thật) | Trụ sở Hà Nội | Chi nhánh TP.HCM.

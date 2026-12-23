@@ -28,7 +28,7 @@ export const siteConfig = {
   contact: {
     hotline: "085 999 9698",
     hotlineHref: "tel:+84859999698",
-    hotlineSecondary: "+84 88 691 6666",
+    hotlineSecondary: "088 691 6666",
     hotlineSecondaryHref: "tel:+84886916666",
     telephone: "+84 243974 6798",
     email: "cic.dcs@cic.com.vn",

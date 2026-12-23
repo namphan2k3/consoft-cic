@@ -56,7 +56,11 @@ async function main() {
     { table: "redirects", count: readJson("redirects.json").length },
   ];
 
-  const client = new pg.Client({ connectionString: databaseUrl });
+  const isLocal = /@(?:127\.0\.0\.1|localhost)(?::|\/|$)/i.test(databaseUrl);
+  const client = new pg.Client({
+    connectionString: databaseUrl,
+    ssl: isLocal ? undefined : { rejectUnauthorized: false },
+  });
   await client.connect();
   let mismatches = 0;
   try {
