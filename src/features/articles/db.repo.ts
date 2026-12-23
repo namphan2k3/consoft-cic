@@ -1,4 +1,5 @@
 import "server-only";
+import crypto from "node:crypto";
 import { getDbAdapter } from "@/lib/db-client";
 import {
   articleCategorySchema,
@@ -79,9 +80,7 @@ export const dbArticleRepo: ArticleRepository = {
         "en_status",
         "en_data",
       ],
-      stripJsonKeys: {
-        en_data: ["contentHtml"],
-      },
+      stripJsonKeys: { en_data: ["contentHtml"] },
       orderBy: [
         { column: "sort_order", ascending: true },
         { column: "published_at", ascending: false },
@@ -89,14 +88,113 @@ export const dbArticleRepo: ArticleRepository = {
     });
     return rows.map(toArticle);
   },
-  async findBySlug(slug: string) {
+  async findById(id) {
+    const row = await getDbAdapter().selectOne("articles", { id });
+    return row ? toArticle(row) : null;
+  },
+  async findBySlug(slug) {
     const row = await getDbAdapter().selectOne("articles", { slug });
     return row ? toArticle(row) : null;
   },
+  async create(input) {
+    const inserted = await getDbAdapter().insertOne("articles", {
+      id: `art-${crypto.randomUUID()}`,
+      legacy_id: null,
+      category_id: input.categoryId || null,
+      category_slug: input.categorySlug,
+      slug: input.slug,
+      title: input.title,
+      sapo: input.sapo,
+      content_html: input.contentHtml,
+      image_url: input.imageUrl,
+      sort_order: input.sortOrder,
+      status: input.status,
+      published_at: input.publishedAt,
+      seo_title: input.seo.title,
+      seo_description: input.seo.description,
+      seo_keywords: input.seo.keywords,
+      en_status: input.enStatus,
+      en_data: JSON.stringify(input.enData),
+    });
+    return toArticle(inserted);
+  },
+  async update(id, patch) {
+    const values: Record<string, unknown> = {};
+    if (patch.categoryId !== undefined) values.category_id = patch.categoryId || null;
+    if (patch.categorySlug !== undefined) values.category_slug = patch.categorySlug;
+    if (patch.slug !== undefined) values.slug = patch.slug;
+    if (patch.title !== undefined) values.title = patch.title;
+    if (patch.sapo !== undefined) values.sapo = patch.sapo;
+    if (patch.contentHtml !== undefined) values.content_html = patch.contentHtml;
+    if (patch.imageUrl !== undefined) values.image_url = patch.imageUrl;
+    if (patch.sortOrder !== undefined) values.sort_order = patch.sortOrder;
+    if (patch.status !== undefined) values.status = patch.status;
+    if (patch.publishedAt !== undefined) values.published_at = patch.publishedAt;
+    if (patch.seo !== undefined) {
+      values.seo_title = patch.seo.title;
+      values.seo_description = patch.seo.description;
+      values.seo_keywords = patch.seo.keywords;
+    }
+    if (patch.enStatus !== undefined) values.en_status = patch.enStatus;
+    if (patch.enData !== undefined) values.en_data = JSON.stringify(patch.enData);
+    const updated = await getDbAdapter().updateOne("articles", { id }, values);
+    return updated ? toArticle(updated) : null;
+  },
+  async delete(id) {
+    return getDbAdapter().deleteOne("articles", { id });
+  },
+
   async findAllCategories() {
     const rows = await getDbAdapter().selectAll("article_categories", {
       orderBy: [{ column: "sort_order", ascending: true }],
     });
     return rows.map(toArticleCategory);
+  },
+  async findCategoryById(id) {
+    const row = await getDbAdapter().selectOne("article_categories", { id });
+    return row ? toArticleCategory(row) : null;
+  },
+  async findCategoryBySlug(slug) {
+    const row = await getDbAdapter().selectOne("article_categories", { slug });
+    return row ? toArticleCategory(row) : null;
+  },
+  async createCategory(input) {
+    const inserted = await getDbAdapter().insertOne("article_categories", {
+      id: `acat-${crypto.randomUUID()}`,
+      legacy_id: null,
+      parent_id: input.parentId || null,
+      slug: input.slug,
+      name: input.name,
+      is_news_root: input.isNewsRoot,
+      sort_order: input.sortOrder,
+      status: input.status,
+      seo_title: input.seo.title,
+      seo_description: input.seo.description,
+      seo_keywords: input.seo.keywords,
+      en_status: input.enStatus,
+      en_data: JSON.stringify(input.enData),
+    });
+    return toArticleCategory(inserted);
+  },
+  async updateCategory(id, patch) {
+    const values: Record<string, unknown> = {};
+    if (patch.parentId !== undefined) values.parent_id = patch.parentId || null;
+    if (patch.slug !== undefined) values.slug = patch.slug;
+    if (patch.name !== undefined) values.name = patch.name;
+    if (patch.isNewsRoot !== undefined) values.is_news_root = patch.isNewsRoot;
+    if (patch.sortOrder !== undefined) values.sort_order = patch.sortOrder;
+    if (patch.status !== undefined) values.status = patch.status;
+    if (patch.seo !== undefined) {
+      values.seo_title = patch.seo.title;
+      values.seo_description = patch.seo.description;
+      values.seo_keywords = patch.seo.keywords;
+    }
+    if (patch.enStatus !== undefined) values.en_status = patch.enStatus;
+    if (patch.enData !== undefined) values.en_data = JSON.stringify(patch.enData);
+    const updated = await getDbAdapter().updateOne("article_categories", { id }, values);
+    return updated ? toArticleCategory(updated) : null;
+  },
+  async deleteCategory(id) {
+    return getDbAdapter().deleteOne("article_categories", { id });
   },
 };

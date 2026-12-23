@@ -42,7 +42,7 @@
 
 ## Phase 4: CMS `/admin` Zero-Trust, Kiểm Toán & Golive
 - [x] ✅ **Wave 4A — Core CMS, Auth Zero-Trust, TipTap RichTextEditor, Dashboard & Leads CRUD:** `DbAdapter` CRUD, HMAC-SHA256 + `scrypt` RBAC, `admin_users`, `audit_logs`, `AdminWorkspaceShell`, `AdminDataTable`, `AdminConfirmDialog`, `AdminSeoBox`, `RichTextEditor` (TipTap v2), `/admin/login`, `/admin`, `/admin/leads`. Docs: `docs/cms/02-wave-4a-core-auth-va-leads.md`, `docs/cms/03-quy-chuan-ux-ngon-ngu-va-component-dung-chung.md`.
-- [x] ✅ **Wave 4B — Danh mục, Sản phẩm & Tabs tính năng** (`/admin/categories`, `/admin/products`, nâng cấp `RichTextEditor` đa case + bảng/toàn màn hình/VI-EN sync). Docs: `docs/cms/04-wave-4b-danh-muc-va-san-pham.md`.
-- [ ] ⬜ **Wave 4C — Tin tức, Chuyên mục, Trang tĩnh, Banner, Đối tác & Hỗ trợ**.
+- [x] ✅ **Wave 4B — Danh mục, Sản phẩm & Tabs tính năng** (`/admin/categories`, `/admin/products`, nâng cấp `RichTextEditor` đa case + bảng/toàn màn hình/VI-EN sync, chuyển form dài sang trang riêng 2 cột). Docs: `docs/cms/04-wave-4b-danh-muc-va-san-pham.md`.
+- [x] ✅ **Wave 4C — Tin tức, Chuyên mục, Trang tĩnh, Banner, Đối tác & Hỗ trợ** (`/admin/articles`, `/admin/pages`, `/admin/banners`, `/admin/partners`, `/admin/supports`, liên kết storefront `/trang/[slug]` & `/en/pages/[slug]`, sửa sắp xếp tin mới nhất theo `publishedAt`). Docs: `docs/cms/05-wave-4c-tin-tuc-trang-tinh-va-marketing.md`.
 - [ ] ⬜ **Wave 4D — Media dual-mode, SEO/Redirects, Settings, Users & Audit Logs**.
 - [ ] ⬜ Kiểm toán bảo mật, đối chiếu 301 Redirects & Cutover Production.

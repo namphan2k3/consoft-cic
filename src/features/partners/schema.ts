@@ -11,4 +11,16 @@ export const partnerSchema = z.object({
   status: contentStatusSchema.default("published"),
 });
 
+export const createPartnerInputSchema = z.object({
+  name: z.string().trim().min(2, "Vui lòng nhập tên khách hàng / đối tác.").max(200),
+  logoUrl: z.string().trim().min(1, "Vui lòng chọn hoặc nhập đường dẫn logo.").max(500),
+  websiteUrl: z.string().trim().max(500).default(""),
+  sortOrder: z.number().int().min(0).max(9999).default(100),
+  status: contentStatusSchema.default("published"),
+});
+
+export const updatePartnerInputSchema = createPartnerInputSchema.partial();
+
 export type Partner = z.infer<typeof partnerSchema>;
+export type CreatePartnerInput = z.infer<typeof createPartnerInputSchema>;
+export type UpdatePartnerInput = z.infer<typeof updatePartnerInputSchema>;

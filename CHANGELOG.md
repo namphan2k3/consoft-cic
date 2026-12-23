@@ -5,6 +5,14 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị triển khai Wave 4C (Tin tức, Chuyên mục, Trang tĩnh, Banner, Khách hàng & Hỗ trợ) và Wave 4D (Thư viện ảnh, SEO, Cài đặt, Tài khoản & Lịch sử thao tác).
 
+## [0.5.0] - 2026-12-23
+### Added
+- **Wave 4C CMS (`/admin/articles`, `/admin/pages`, `/admin/banners`, `/admin/partners`, `/admin/supports`):** hoàn thiện 5 phân hệ nội dung & tiếp thị đúng chuẩn **ADR-010** (trang riêng 2 cột cho Bài viết & Trang tĩnh; modal gọn cho Chuyên mục, Banner, Đối tác, Hỗ trợ).
+- Thêm 12 API routes `/api/admin/{articles,article-categories,pages,banners,partners,supports}/**`, Atomic Partial PATCH, bảo vệ chuyên mục gốc `"1"` và 3 trang lõi (`footer`, `hotline`, `contact`), tự chuẩn hóa `phoneHref`/`zalo`.
+- Thêm route công khai `/trang/[slug]` và `/en/pages/[slug]`, kết nối nội dung trang `contact` vào `ContactView`.
+- Sửa sắp xếp tin tức storefront (`listNews`, `getRelatedNews`, `searchArticles`) theo `publishedAt` mới nhất lên đầu và chấp nhận mọi chuyên mục có `isNewsRoot = true`.
+- Thêm tài liệu `docs/cms/05-wave-4c-tin-tuc-trang-tinh-va-marketing.md` và unit test `tests/unit/phase4c-content-marketing-crud.test.ts`.
+
 ## [0.4.2] - 2026-12-23
 ### Changed
 - **CMS UX Polish:** Làm mới menu sidebar (`w-[264px]`, thanh cuộn tối mảnh `.cic-sidebar-scroll` thay thanh cuộn trắng Windows, active viền cam trái `3px` dịu mắt, rút gọn nhãn không bị `...`, gom các mục chưa ra mắt vào 1 mục đóng/mở gọn mặc định đóng).

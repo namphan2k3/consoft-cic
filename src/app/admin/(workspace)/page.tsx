@@ -49,14 +49,14 @@ export default async function AdminDashboardPage() {
       value: m.articlesTotal,
       hint: "Hỗ trợ tiếng Việt & tiếng Anh",
       Icon: Newspaper,
-      href: null,
+      href: "/admin/articles",
     },
     {
       label: "Khách hàng & Đối tác",
       value: m.partnersTotal,
       hint: "Logo hiển thị ở cuối trang",
       Icon: Handshake,
-      href: null,
+      href: "/admin/partners",
     },
     {
       label: "Chuyển hướng link cũ",

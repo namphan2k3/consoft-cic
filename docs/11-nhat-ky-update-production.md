@@ -5,6 +5,14 @@
 
 ---
 
+## [2026-12-23] – Phase 4 Wave 4C: Tin tức, Chuyên mục, Trang tĩnh, Banner, Đối tác & Hỗ trợ
+- **Phạm vi:**
+  - Mở rộng CRUD 3 lớp + **Atomic Partial PATCH** cho `articles`, `article_categories`, `pages`, `banners`, `partners`, `supports`; thêm 12 API route `/api/admin/**` (`requireAdminApiAuth(req, "editor")`).
+  - Sửa sắp xếp `listNews()`, `getRelatedNews()`, `searchArticles()` theo `publishedAt` mới nhất lên đầu và hỗ trợ mọi chuyên mục `isNewsRoot = true`.
+  - Thêm route động storefront `/trang/[slug]`, `/en/pages/[slug]` và liên kết `contact-view.tsx` tới trang tĩnh `contact`.
+  - Bổ sung 5 phân hệ CMS đúng chuẩn ADR-010 (trang riêng 2 cột cho Bài viết & Trang tĩnh; modal gọn cho Chuyên mục, Banner, Đối tác, Hỗ trợ).
+- **Tác động Production DB:** Không thay đổi schema SQL; sử dụng trực tiếp các bảng `consoft_web.{article_categories,articles,pages,banners,partners,supports,audit_logs}`.
+
 ## [2026-12-23] – Phase 4 Wave 4B (UX Polish): Trang riêng cho form dài & Làm gọn Sidebar CMS
 - **Phạm vi:**
   - Làm mới `AdminWorkspaceShell` (`w-[264px]`, thanh cuộn tối mảnh `.cic-sidebar-scroll`, active vạch cam trái dịu mắt, nhãn ngắn không cắt chữ, gom mục chưa mở vào `Chức năng sắp ra mắt`).

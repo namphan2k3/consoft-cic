@@ -72,11 +72,11 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Danh mục phần mềm", href: "/admin/categories", Icon: FolderTree, minRole: "editor" },
       { label: "Sản phẩm & Tính năng", href: "/admin/products", Icon: Package, minRole: "editor" },
-      { label: "Tin tức", href: "/admin/articles", Icon: Newspaper, minRole: "editor", upcoming: true },
-      { label: "Trang tĩnh", href: "/admin/pages", Icon: FileText, minRole: "editor", upcoming: true },
-      { label: "Banner & Slide", href: "/admin/banners", Icon: ImageIcon, minRole: "editor", upcoming: true },
-      { label: "Khách hàng & Đối tác", href: "/admin/partners", Icon: Handshake, minRole: "editor", upcoming: true },
-      { label: "Nhân viên hỗ trợ", href: "/admin/supports", Icon: Headset, minRole: "editor", upcoming: true },
+      { label: "Tin tức", href: "/admin/articles", Icon: Newspaper, minRole: "editor" },
+      { label: "Trang tĩnh", href: "/admin/pages", Icon: FileText, minRole: "editor" },
+      { label: "Banner & Slide", href: "/admin/banners", Icon: ImageIcon, minRole: "editor" },
+      { label: "Khách hàng & Đối tác", href: "/admin/partners", Icon: Handshake, minRole: "editor" },
+      { label: "Nhân viên hỗ trợ", href: "/admin/supports", Icon: Headset, minRole: "editor" },
     ],
   },
   {

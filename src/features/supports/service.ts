@@ -1,7 +1,29 @@
 import "server-only";
 import { compareByPriorityAndRecency } from "@/lib/types";
 import { getSupportRepo } from "@/lib/repo-factory";
-import type { SupportContact } from "./schema";
+import {
+  createSupportInputSchema,
+  updateSupportInputSchema,
+  type SupportContact,
+} from "./schema";
+
+export function normalizePhoneHref(phone: string, explicit?: string): string {
+  const raw = (explicit ?? "").trim();
+  if (raw && /^tel:[+\d]+$/i.test(raw)) return raw;
+  const digits = phone.replace(/[^\d+]/g, "");
+  return digits ? `tel:${digits}` : "";
+}
+
+export function normalizeZaloUrl(raw: string): string | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  const digits = trimmed.replace(/[^\d]/g, "");
+  if (digits.length >= 8 && digits.length <= 15) {
+    return `https://zalo.me/${digits}`;
+  }
+  return null;
+}
 
 export async function getSupportsByRegion(): Promise<{
   north: SupportContact[];
@@ -15,4 +37,86 @@ export async function getSupportsByRegion(): Promise<{
     north: active.filter((s) => s.region === "north"),
     south: active.filter((s) => s.region === "south"),
   };
+}
+
+export async function listAllSupportsAdmin(): Promise<SupportContact[]> {
+  const all = await getSupportRepo().findAll();
+  return [...all].sort((a, b) => {
+    if (a.region !== b.region) return a.region.localeCompare(b.region);
+    const diff = (a.sortOrder ?? 999) - (b.sortOrder ?? 999);
+    return diff !== 0 ? diff : a.fullName.localeCompare(b.fullName, "vi");
+  });
+}
+
+export async function getSupportByIdAdmin(id: string): Promise<SupportContact | null> {
+  return getSupportRepo().findById(id);
+}
+
+export async function createSupportAdmin(
+  rawInput: unknown,
+): Promise<{ ok: true; item: SupportContact } | { ok: false; error: string; status: 400 }> {
+  const parsed = createSupportInputSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu nhân viên hỗ trợ không hợp lệ.",
+      status: 400,
+    };
+  }
+  const data = parsed.data;
+  const zalo = normalizeZaloUrl(data.zalo);
+  if (zalo === null) {
+    return { ok: false, error: "Vui lòng nhập số điện thoại Zalo hoặc đường dẫn https:// hợp lệ.", status: 400 };
+  }
+  const created = await getSupportRepo().create({
+    ...data,
+    phoneHref: normalizePhoneHref(data.phone, data.phoneHref),
+    zalo,
+  });
+  return { ok: true, item: created };
+}
+
+export async function updateSupportAdmin(
+  id: string,
+  rawPatch: unknown,
+): Promise<{ ok: true; item: SupportContact } | { ok: false; error: string; status: 400 | 404 }> {
+  const parsed = updateSupportInputSchema.safeParse(rawPatch);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getSupportRepo();
+  const current = await repo.findById(id);
+  if (!current) return { ok: false, error: "Không tìm thấy nhân viên hỗ trợ.", status: 404 };
+
+  const data = parsed.data;
+  const patch: Parameters<typeof repo.update>[1] = {};
+  if (data.fullName !== undefined) patch.fullName = data.fullName;
+  if (data.region !== undefined) patch.region = data.region;
+  if (data.email !== undefined) patch.email = data.email;
+  if (data.sortOrder !== undefined) patch.sortOrder = data.sortOrder;
+  if (data.status !== undefined) patch.status = data.status;
+  if (data.phone !== undefined || data.phoneHref !== undefined) {
+    const nextPhone = data.phone ?? current.phone;
+    patch.phone = nextPhone;
+    patch.phoneHref = normalizePhoneHref(nextPhone, data.phoneHref);
+  }
+  if (data.zalo !== undefined) {
+    const zalo = normalizeZaloUrl(data.zalo);
+    if (zalo === null) {
+      return { ok: false, error: "Vui lòng nhập số điện thoại Zalo hoặc đường dẫn https:// hợp lệ.", status: 400 };
+    }
+    patch.zalo = zalo;
+  }
+
+  const updated = await repo.update(id, patch);
+  if (!updated) return { ok: false, error: "Không tìm thấy nhân viên hỗ trợ.", status: 404 };
+  return { ok: true, item: updated };
+}
+
+export async function deleteSupportAdmin(id: string): Promise<boolean> {
+  return getSupportRepo().delete(id);
 }
