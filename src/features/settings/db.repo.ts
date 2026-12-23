@@ -18,4 +18,17 @@ export const dbSettingsRepo: SettingsRepository = {
     }
     return toSiteSettings(row.value_json as Record<string, unknown>);
   },
+  async update(next) {
+    const validated = siteSettingsSchema.parse(next);
+    const saved = await getDbAdapter().upsertOne(
+      "site_settings",
+      { key: "general", value_json: JSON.stringify(validated) },
+      "key",
+    );
+    const raw =
+      saved.value_json && typeof saved.value_json === "object"
+        ? (saved.value_json as Record<string, unknown>)
+        : validated;
+    return toSiteSettings(raw);
+  },
 };

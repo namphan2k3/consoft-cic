@@ -82,16 +82,16 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: "Hình ảnh & Tìm kiếm",
     items: [
-      { label: "Thư viện ảnh", href: "/admin/media", Icon: ImageIcon, minRole: "editor", upcoming: true },
-      { label: "SEO & Chuyển hướng", href: "/admin/seo", Icon: Globe, minRole: "editor", upcoming: true },
+      { label: "Thư viện ảnh", href: "/admin/media", Icon: ImageIcon, minRole: "editor" },
+      { label: "SEO & Chuyển hướng", href: "/admin/seo", Icon: Globe, minRole: "editor" },
     ],
   },
   {
     title: "Cài đặt hệ thống",
     items: [
-      { label: "Cài đặt chung", href: "/admin/settings", Icon: Settings, minRole: "super_admin", upcoming: true },
-      { label: "Tài khoản quản trị", href: "/admin/users", Icon: Users, minRole: "super_admin", upcoming: true },
-      { label: "Lịch sử thao tác", href: "/admin/logs", Icon: Activity, minRole: "super_admin", upcoming: true },
+      { label: "Cài đặt chung", href: "/admin/settings", Icon: Settings, minRole: "super_admin" },
+      { label: "Tài khoản quản trị", href: "/admin/users", Icon: Users, minRole: "super_admin" },
+      { label: "Lịch sử thao tác", href: "/admin/logs", Icon: Activity, minRole: "super_admin" },
     ],
   },
 ];

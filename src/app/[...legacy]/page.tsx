@@ -1,9 +1,11 @@
-import { notFound, permanentRedirect } from "next/navigation";
-import { findRedirectDestination } from "@/features/redirects/service";
+import { notFound, permanentRedirect, redirect } from "next/navigation";
+import { findRedirectRule } from "@/features/redirects/service";
+
+export const dynamic = "force-dynamic";
 
 /**
- * Catch-all legacy `.html` redirect handler covering all 677+ historical
- * URLs from `consoft.vn` through the 3-layer `redirects` service (mock or DB).
+ * Catch-all redirect handler covering all legacy `.html` URLs and custom
+ * SEO redirects managed from `/admin/seo`.
  */
 export default async function LegacyHtmlRedirectPage({
   params,
@@ -11,12 +13,12 @@ export default async function LegacyHtmlRedirectPage({
   params: { legacy: string[] };
 }) {
   const path = `/${(params.legacy ?? []).join("/")}`.toLowerCase();
-  if (!path.endsWith(".html")) {
+  const rule = await findRedirectRule(path);
+  if (!rule) {
     notFound();
   }
-  const target = await findRedirectDestination(path);
-  if (target) {
-    permanentRedirect(target);
+  if (rule.statusCode === 302 || rule.statusCode === 307) {
+    redirect(rule.destinationPath);
   }
-  notFound();
+  permanentRedirect(rule.destinationPath);
 }

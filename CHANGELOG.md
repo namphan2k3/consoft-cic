@@ -5,6 +5,16 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị triển khai Wave 4C (Tin tức, Chuyên mục, Trang tĩnh, Banner, Khách hàng & Hỗ trợ) và Wave 4D (Thư viện ảnh, SEO, Cài đặt, Tài khoản & Lịch sử thao tác).
 
+## [0.6.0] - 2026-12-23
+### Added
+- **Wave 4D CMS – Hoàn thiện trọn bộ 14/14 màn hình quản trị:**
+  - **Thư viện ảnh (`/admin/media`, `POST /api/upload`):** tải tệp kiểm tra magic bytes (JPG/PNG/WebP/GIF/PDF <= 5 MB, cấm SVG/thực thi), dual-mode Supabase Storage / local fallback `public/uploads/cms/`, tích hợp `AdminMediaLibraryModal` vào `AdminImageField`.
+  - **SEO & Chuyển hướng link (`/admin/seo`):** CRUD + Atomic Partial PATCH, chống vòng lặp/trùng đường dẫn, cập nhật `[...legacy]/page.tsx` động để quy tắc mới chạy sống tức thì.
+  - **Cài đặt chung (`/admin/settings`, `super_admin`):** cấu hình song ngữ công ty, hotline, mạng xã hội, chi nhánh HN/HCM và SEO mặc định.
+  - **Tài khoản quản trị (`/admin/users`, `super_admin`):** phân quyền 3 vai trò, đổi mật khẩu `scrypt`, chốt cấm tự khóa/hạ quyền/xóa và bảo vệ `super_admin` cuối cùng.
+  - **Lịch sử thao tác (`/admin/logs`, `super_admin`):** 100% nhãn tiếng Việt, lọc theo hành động/phân hệ và xuất CSV.
+- Thêm tài liệu `docs/cms/06-wave-4d-thu-vien-anh-seo-cai-dat-va-phan-quyen.md` và unit test `tests/unit/phase4d-system-and-media.test.ts`.
+
 ## [0.5.0] - 2026-12-23
 ### Added
 - **Wave 4C CMS (`/admin/articles`, `/admin/pages`, `/admin/banners`, `/admin/partners`, `/admin/supports`):** hoàn thiện 5 phân hệ nội dung & tiếp thị đúng chuẩn **ADR-010** (trang riêng 2 cột cho Bài viết & Trang tĩnh; modal gọn cho Chuyên mục, Banner, Đối tác, Hỗ trợ).

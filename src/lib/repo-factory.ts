@@ -36,6 +36,9 @@ import { dbAdminUserRepo } from "@/features/admin-users/db.repo";
 import type { AuditLogRepository } from "@/features/audit-logs/repository";
 import { mockAuditLogRepo } from "@/features/audit-logs/mock.repo";
 import { dbAuditLogRepo } from "@/features/audit-logs/db.repo";
+import type { MediaRepository } from "@/features/media/repository";
+import { mockMediaRepo } from "@/features/media/mock.repo";
+import { dbMediaRepo } from "@/features/media/db.repo";
 
 export type EntityDataSourceKey =
   | "CATEGORIES"
@@ -113,4 +116,8 @@ export function getAdminUserRepo(): AdminUserRepository {
 
 export function getAuditLogRepo(): AuditLogRepository {
   return selectRepository("AUDIT_LOGS", { mock: mockAuditLogRepo, db: dbAuditLogRepo });
+}
+
+export function getMediaRepo(): MediaRepository {
+  return env.DATA_SOURCE === "db" ? dbMediaRepo : mockMediaRepo;
 }

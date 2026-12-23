@@ -26,6 +26,31 @@ export async function GET(
     });
   }
 
+  // 1. Always check local CMS uploads directory first (`public/uploads/...`)
+  const localUploadsRoot = path.resolve(process.cwd(), "public", "uploads");
+  const localResolved = path.resolve(localUploadsRoot, ...checked.segments);
+  const localPrefix = localUploadsRoot.endsWith(path.sep)
+    ? localUploadsRoot
+    : `${localUploadsRoot}${path.sep}`;
+  if (
+    localResolved.startsWith(localPrefix) &&
+    fs.existsSync(localResolved) &&
+    fs.statSync(localResolved).isFile()
+  ) {
+    const data = fs.readFileSync(localResolved);
+    const contentType = MIME_BY_EXT[checked.ext] ?? "application/octet-stream";
+    return new NextResponse(new Uint8Array(data), {
+      status: 200,
+      headers: {
+        "Content-Type": contentType,
+        "Content-Length": String(data.byteLength),
+        "Cache-Control": "public, max-age=3600",
+        "X-Content-Type-Options": "nosniff",
+      },
+    });
+  }
+
+  // 2. Supabase Storage redirect when MEDIA=db
   if (resolveDataSource("MEDIA") === "db" && env.SUPABASE_URL) {
     const redirected = resolveMediaStorageRedirectUrl(
       rawSegments,

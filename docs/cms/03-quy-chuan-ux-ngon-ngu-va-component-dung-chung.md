@@ -102,7 +102,7 @@ Người sử dụng chính là **nhân viên kinh doanh, biên tập viên, qu�
 | `AdminOrderInput` | Ô đổi nhanh thứ tự hiển thị (nút lên/xuống hoặc nhập số) | ✅ Xây mới ngay đợt này |
 | `AdminSeoBox` | Hộp chỉnh Tiêu đề/Mô tả Google + xem trước kết quả tìm kiếm | ✅ Đã có (đang làm sạch từ ngữ) |
 | `RichTextEditor` | Trình soạn thảo văn bản trực quan TipTap (chữ, bảng, ảnh, YouTube, mã HTML) | ✅ Đã có (đang làm sạch từ ngữ) |
-| `AdminMediaLibraryModal` | Hộp chọn ảnh trực tiếp từ Thư viện ảnh | ⬜ Wave 4D |
+| `AdminMediaLibraryModal` | Hộp chọn ảnh trực tiếp từ Thư viện ảnh (tích hợp nút `Chọn thư viện` trong `AdminImageField`) | ✅ Đã hoàn thành (Wave 4D) |
 | `AdminUnsavedGuard` | Cảnh báo khi đóng form/rời trang lúc chưa lưu | ⬜ Wave 4B |
 
 > **Phân tích mở rộng tương lai:** Nhờ tách riêng `admin-labels.ts`, `AdminStatusToggle`, `AdminBilingualTabs`, `AdminImageField`, `AdminModal`, `revalidate-storefront.ts`, mỗi phân hệ mới ở **Wave 4B/4C/4D** chỉ cần viết phần cấu hình cột + trường dữ liệu đặc thù (~150–250 dòng/module), giảm ~60% code lặp và đảm bảo **100% đồng nhất trải nghiệm** trên toàn bộ 13 màn hình CMS.

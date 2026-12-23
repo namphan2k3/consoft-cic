@@ -63,7 +63,7 @@ export default async function AdminDashboardPage() {
       value: m.redirectsTotal,
       hint: "Tự động chuyển sang link mới",
       Icon: Globe,
-      href: null,
+      href: "/admin/seo",
     },
   ];
 

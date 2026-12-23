@@ -57,6 +57,40 @@ export function formatAdminDate(raw: string | null | undefined, withTime = false
       });
 }
 
+export const AUDIT_ACTION_LABELS: Record<string, string> = {
+  LOGIN: "Đăng nhập",
+  LOGOUT: "Đăng xuất",
+  CREATE: "Thêm mới",
+  UPDATE: "Cập nhật",
+  DELETE: "Xóa",
+  UPLOAD: "Tải tệp lên",
+};
+
+export const AUDIT_ENTITY_LABELS: Record<string, string> = {
+  categories: "Danh mục phần mềm",
+  products: "Sản phẩm",
+  product_features: "Tính năng sản phẩm",
+  articles: "Bài viết",
+  article_categories: "Chuyên mục tin tức",
+  pages: "Trang tĩnh",
+  banners: "Banner & Slide",
+  partners: "Khách hàng & Đối tác",
+  supports: "Nhân viên hỗ trợ",
+  leads: "Yêu cầu khách hàng",
+  media_assets: "Thư viện ảnh",
+  redirects: "Chuyển hướng link",
+  site_settings: "Cài đặt chung",
+  admin_users: "Tài khoản quản trị",
+};
+
+export function formatFileSize(bytes: number): string {
+  if (!Number.isFinite(bytes) || bytes <= 0) return "0 KB";
+  if (bytes >= 1024 * 1024) {
+    return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+  }
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
 export function normalizeVietnameseText(input: string): string {
   return input
     .toLocaleLowerCase("vi")

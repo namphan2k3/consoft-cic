@@ -5,6 +5,13 @@
 
 ---
 
+## [2026-12-23] – Phase 4 Wave 4D: Thư viện ảnh, SEO/Chuyển hướng, Cài đặt, Tài khoản & Lịch sử thao tác
+- **Phạm vi:**
+  - Hoàn thiện 5 phân hệ cuối cùng của CMS: `/admin/media` (`POST /api/upload` dual-mode Supabase Storage / local fallback `public/uploads/cms/`, kiểm tra magic-bytes + chặn SVG/file thực thi), `/admin/seo` (CRUD redirects + dynamic catch-all `[...legacy]`), `/admin/settings` (`super_admin`), `/admin/users` (`super_admin` kèm chốt cấm tự khóa/xóa & `super_admin` cuối cùng), `/admin/logs` (`super_admin` + xuất CSV tiếng Việt).
+  - Thêm `AdminMediaLibraryModal` tích hợp vào `AdminImageField` và kích hoạt đủ 14/14 mục sidebar + 6/6 thẻ KPI.
+  - Thêm `.gitignore` dòng `public/uploads/cms/` để không commit ảnh tạm local.
+- **Tác động Production DB:** Không thay đổi schema SQL; sử dụng trực tiếp `consoft_web.{media_assets,redirects,site_settings,admin_users,audit_logs}`.
+
 ## [2026-12-23] – Phase 4 Wave 4C: Tin tức, Chuyên mục, Trang tĩnh, Banner, Đối tác & Hỗ trợ
 - **Phạm vi:**
   - Mở rộng CRUD 3 lớp + **Atomic Partial PATCH** cho `articles`, `article_categories`, `pages`, `banners`, `partners`, `supports`; thêm 12 API route `/api/admin/**` (`requireAdminApiAuth(req, "editor")`).
