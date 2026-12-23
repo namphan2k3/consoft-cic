@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import {
   compareByPriorityAndRecency,
   normalizeVietnameseSearch,
@@ -371,4 +372,34 @@ export async function deleteArticleCategoryAdmin(
   const deleted = await getArticleRepo().deleteCategory(id);
   if (!deleted) return { ok: false, error: "Không tìm thấy chuyên mục.", status: 404 };
   return { ok: true };
+}
+
+const bulkArticlesActionSchema = z.object({
+  ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 bài viết.").max(100),
+  action: z.enum(["publish", "draft", "delete"]),
+});
+
+export async function bulkActionArticlesAdmin(
+  rawInput: unknown,
+): Promise<{ ok: true; affected: number } | { ok: false; error: string; status: 400 }> {
+  const parsed = bulkArticlesActionSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu thao tác hàng loạt không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getArticleRepo();
+  const uniqueIds = Array.from(new Set(parsed.data.ids));
+  let affected = 0;
+  for (const id of uniqueIds) {
+    if (parsed.data.action === "delete") {
+      if (await repo.delete(id)) affected++;
+    } else {
+      const nextStatus = parsed.data.action === "publish" ? "published" : "draft";
+      if (await repo.update(id, { status: nextStatus })) affected++;
+    }
+  }
+  return { ok: true, affected };
 }

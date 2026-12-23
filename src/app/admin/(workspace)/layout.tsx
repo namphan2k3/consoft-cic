@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getServerAdminSession } from "@/lib/admin-auth";
+import { countNewLeads } from "@/features/leads/service";
 import { AdminWorkspaceShell } from "@/components/admin/admin-workspace-shell";
 
 export const metadata: Metadata = {
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminWorkspaceLayout({
+export default async function AdminWorkspaceLayout({
   children,
 }: {
   children: React.ReactNode;
@@ -19,9 +20,11 @@ export default function AdminWorkspaceLayout({
   if (!session) {
     redirect("/admin/login");
   }
+  const newLeadsCount = await countNewLeads();
 
   return (
     <AdminWorkspaceShell
+      newLeadsCount={newLeadsCount}
       user={{
         id: session.sub,
         email: session.email,

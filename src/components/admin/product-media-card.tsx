@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { Upload } from "lucide-react";
 import type { ProductDocument } from "@/features/products/schema";
-import { normalizeVideoEmbedInput } from "@/lib/sanitize-html";
 import { ProductDocumentsEditor } from "./product-documents-editor";
+import { ProductVideosEditor } from "./product-videos-editor";
 
 interface ProductMediaCardProps {
   lang: "vi" | "en";
@@ -32,7 +32,6 @@ export function ProductMediaCard({
   onUploadError,
 }: ProductMediaCardProps) {
   const [uploadingDownload, setUploadingDownload] = useState(false);
-  const videoPreview = normalizeVideoEmbedInput(videoEmbedHtml);
 
   const handleUploadDownloadFile = async (file: File) => {
     setUploadingDownload(true);
@@ -106,24 +105,7 @@ export function ProductMediaCard({
         </div>
       </div>
 
-      <div className="space-y-2.5">
-        <label className="block text-[12.5px] font-bold text-brand-navy">
-          Video giới thiệu (dán link YouTube hoặc mã nhúng)
-        </label>
-        <textarea
-          rows={2}
-          value={videoEmbedHtml}
-          onChange={(e) => onVideoEmbedChange(e.target.value)}
-          placeholder="https://www.youtube.com/watch?v=... hoặc https://youtu.be/..."
-          className="w-full border border-line-input bg-white p-2.5 text-[13px] focus:border-brand-primary focus:outline-none"
-        />
-        {videoPreview && (
-          <div
-            className="legacy-html-content mx-auto max-w-2xl border border-line bg-surface-soft p-2"
-            dangerouslySetInnerHTML={{ __html: videoPreview }}
-          />
-        )}
-      </div>
+      <ProductVideosEditor value={videoEmbedHtml} onChange={onVideoEmbedChange} />
     </section>
   );
 }

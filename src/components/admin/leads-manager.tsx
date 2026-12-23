@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ColumnDef } from "@tanstack/react-table";
+import { useRouter } from "next/navigation";
 import { Download, Eye, Plus, Trash2 } from "lucide-react";
 import type { Lead } from "@/features/leads/schema";
 import {
@@ -11,18 +11,24 @@ import {
   normalizeVietnameseText,
 } from "@/lib/admin-labels";
 import { downloadCsvFile } from "@/lib/csv";
+import { AdminBulkActionBar } from "./admin-bulk-action-bar";
 import { AdminDataTable } from "./admin-data-table";
 import { AdminConfirmDialog } from "./admin-confirm-dialog";
 import { AdminPageHeader } from "./admin-page-header";
 import { useAdminToast } from "./admin-toast";
 import { LeadFormModal } from "./lead-form-modal";
+import { buildLeadColumns } from "./lead-table-columns";
 
 export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
+  const router = useRouter();
   const { showToast } = useAdminToast();
   const [leads, setLeads] = useState<Lead[]>(initialLeads);
   const [search, setSearch] = useState("");
   const [filterType, setFilterType] = useState<"all" | Lead["leadType"]>("all");
   const [filterStatus, setFilterStatus] = useState<"all" | Lead["status"]>("all");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editingLead, setEditingLead] = useState<Lead | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Lead | null>(null);
@@ -60,6 +66,7 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
       }
       setLeads((prev) => prev.map((item) => (item.id === lead.id ? json.item! : item)));
       showToast(`Đã chuyển trạng thái "${lead.fullName}" sang ${LEAD_STATUS_OPTIONS.find((o) => o.value === nextStatus)?.label}.`);
+      router.refresh();
     } catch (err) {
       setLeads((prev) =>
         prev.map((item) => (item.id === lead.id ? { ...item, status: prevStatus } : item)),
@@ -82,12 +89,68 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
         throw new Error(json.error ?? "Không thể xóa yêu cầu.");
       }
       setLeads((prev) => prev.filter((item) => item.id !== deleteTarget.id));
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(deleteTarget.id);
+        return next;
+      });
       showToast(`Đã xóa yêu cầu của "${deleteTarget.fullName}".`);
       setDeleteTarget(null);
+      router.refresh();
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Lỗi xóa dữ liệu.", "error");
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const handleBulkStatus = async (status: Lead["status"]) => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      const res = await fetch("/api/admin/leads/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids, action: "set_status", status }),
+      });
+      const json = (await res.json()) as { ok?: boolean; affected?: number; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error ?? "Không thể cập nhật hàng loạt.");
+      const idSet = new Set(ids);
+      setLeads((prev) => prev.map((l) => (idSet.has(l.id) ? { ...l, status } : l)));
+      setSelectedIds(new Set());
+      const label = LEAD_STATUS_OPTIONS.find((o) => o.value === status)?.label ?? status;
+      showToast(`Đã chuyển ${json.affected ?? ids.length} yêu cầu sang "${label}".`);
+      router.refresh();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Lỗi cập nhật hàng loạt.", "error");
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const handleBulkDelete = async () => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      const res = await fetch("/api/admin/leads/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids, action: "delete" }),
+      });
+      const json = (await res.json()) as { ok?: boolean; affected?: number; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error ?? "Không thể xóa hàng loạt.");
+      const idSet = new Set(ids);
+      setLeads((prev) => prev.filter((l) => !idSet.has(l.id)));
+      setSelectedIds(new Set());
+      setBulkDeleteOpen(false);
+      showToast(`Đã xóa ${json.affected ?? ids.length} yêu cầu khách hàng.`);
+      router.refresh();
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Lỗi xóa hàng loạt.", "error");
+    } finally {
+      setBulkBusy(false);
     }
   };
 
@@ -111,115 +174,15 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
     showToast(`Đã xuất ${filtered.length} dòng ra file Excel (CSV).`);
   };
 
-  const columns: ColumnDef<Lead, unknown>[] = [
-    {
-      accessorKey: "fullName",
-      header: "Khách hàng",
-      size: 27,
-      cell: ({ row }) => {
-        const l = row.original;
-        return (
-          <div>
-            <p className="font-bold text-brand-navy">{l.fullName}</p>
-            <p className="text-[12px] text-ink-muted">{l.email}</p>
-            {l.phone && <p className="text-[12px] text-ink-body">{l.phone}</p>}
-          </div>
-        );
-      },
+  const columns = buildLeadColumns({
+    patchingId,
+    onQuickStatus: (lead, nextStatus) => void handleQuickStatus(lead, nextStatus),
+    onEdit: (lead) => {
+      setEditingLead(lead);
+      setModalOpen(true);
     },
-    {
-      accessorKey: "subject",
-      header: "Nội dung / Đơn vị",
-      size: 28,
-      cell: ({ row }) => {
-        const l = row.original;
-        return (
-          <div className="space-y-0.5 text-[12.5px]">
-            {l.company && <p className="font-semibold text-brand-navy">{l.company}</p>}
-            {l.subject && <p className="line-clamp-1 font-medium text-ink-primary">{l.subject}</p>}
-            <p className="line-clamp-2 text-ink-muted">{l.message || "—"}</p>
-          </div>
-        );
-      },
-    },
-    {
-      accessorKey: "leadType",
-      header: "Loại",
-      size: 11,
-      cell: ({ row }) => (
-        <span className="inline-block border border-line bg-surface-soft px-2 py-0.5 text-[11.5px] font-semibold text-brand-navy">
-          {LEAD_TYPE_LABELS[row.original.leadType]}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "status",
-      header: "Trạng thái",
-      size: 14,
-      cell: ({ row }) => {
-        const l = row.original;
-        return (
-          <select
-            aria-label={`Trạng thái của ${l.fullName}`}
-            disabled={patchingId === l.id}
-            value={l.status}
-            onChange={(e) => handleQuickStatus(l, e.target.value as Lead["status"])}
-            className="h-8 w-full appearance-auto border border-line-input bg-white px-2 text-[12.5px] font-semibold text-brand-navy focus:border-brand-primary focus:outline-none disabled:opacity-50"
-          >
-            {LEAD_STATUS_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        );
-      },
-    },
-    {
-      accessorKey: "createdAt",
-      header: "Ngày gửi",
-      size: 10,
-      cell: ({ row }) => (
-        <span className="text-[12.5px] text-ink-muted">
-          {formatAdminDate(row.original.createdAt)}
-        </span>
-      ),
-    },
-    {
-      id: "actions",
-      header: "Thao tác",
-      enableSorting: false,
-      size: 10,
-      cell: ({ row }) => {
-        const l = row.original;
-        return (
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              title="Xem & Sửa"
-              aria-label={`Sửa ${l.fullName}`}
-              onClick={() => {
-                setEditingLead(l);
-                setModalOpen(true);
-              }}
-              className="flex h-8 w-8 items-center justify-center border border-line text-brand-navy hover:border-brand-primary hover:text-brand-primary"
-            >
-              <Eye className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              title="Xóa"
-              aria-label={`Xóa ${l.fullName}`}
-              onClick={() => setDeleteTarget(l)}
-              className="flex h-8 w-8 items-center justify-center border border-line text-red-600 hover:border-red-600 hover:bg-red-50"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </div>
-        );
-      },
-    },
-  ];
+    onDelete: (lead) => setDeleteTarget(lead),
+  });
 
   return (
     <div className="space-y-5">
@@ -257,6 +220,22 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
         searchValue={search}
         onSearchChange={setSearch}
         searchPlaceholder="Tìm theo tên, email, SĐT, công ty..."
+        getRowId={(l) => l.id}
+        selectedIds={selectedIds}
+        onSelectionChange={setSelectedIds}
+        bulkBar={
+          <AdminBulkActionBar
+            selectedCount={selectedIds.size}
+            busy={bulkBusy}
+            onClear={() => setSelectedIds(new Set())}
+            actions={[
+              { label: "Đang xử lý", onClick: () => void handleBulkStatus("processing") },
+              { label: "Hoàn thành", onClick: () => void handleBulkStatus("done") },
+              { label: "Thư rác", onClick: () => void handleBulkStatus("spam") },
+              { label: "Xóa đã chọn", danger: true, onClick: () => setBulkDeleteOpen(true) },
+            ]}
+          />
+        }
         toolbarExtra={
           <>
             <select
@@ -354,6 +333,7 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
               : [saved, ...prev],
           );
           showToast(isEdit ? "Đã cập nhật yêu cầu tư vấn." : "Đã thêm yêu cầu tư vấn mới.");
+          router.refresh();
         }}
         onError={(msg) => showToast(msg, "error")}
       />
@@ -365,6 +345,15 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
         busy={deleting}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={handleConfirmDelete}
+      />
+
+      <AdminConfirmDialog
+        open={bulkDeleteOpen}
+        title={`Xóa ${selectedIds.size} yêu cầu đã chọn?`}
+        description="Toàn bộ các yêu cầu đang chọn sẽ bị xóa vĩnh viễn và không thể hoàn tác."
+        busy={bulkBusy}
+        onCancel={() => setBulkDeleteOpen(false)}
+        onConfirm={() => void handleBulkDelete()}
       />
     </div>
   );

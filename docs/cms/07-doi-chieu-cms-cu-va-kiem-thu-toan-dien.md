@@ -89,3 +89,29 @@ Toàn bộ kiểm thử chạy trên `http://localhost:3030` (Supabase Cloud sch
 | **Tin tức (`/tin-tuc`, bài liên quan, tìm kiếm)** | `position ASC` (`articles_m::getObjects`) | `sortOrder ASC` → `publishedAt DESC` → `legacyId DESC` (khớp 100% 387 bài cũ và giúp ô *Thứ tự ưu tiên* hoạt động thật; bài mới mặc định `sortOrder = 100 < 770` tự lên đầu). |
 | **Danh mục SP, Sản phẩm & Tính năng SP** | `position ASC, id ASC` | `sortOrder ASC` → `legacyId ASC` (`compareCatalogOrder` trong `products/service.ts`). |
 | **Menu Giới thiệu Footer, Đối tác, Hỗ trợ, Yêu cầu KH** | `position ASC` / thứ tự gốc / `id DESC` | Đã khớp 100% từ đầu. |
+
+---
+
+## 6. Bổ Sung 3 Tính Năng Parity & Vận Hành Mới (Cập Nhật 23/12/2026)
+
+1. **Nhiều video YouTube trong tab "Video" sản phẩm (`Watch & Learn` / `products.watch`):**
+   - Nâng cấp `src/lib/sanitize-html.ts` (`extractYouTubeVideoId` hỗ trợ URL thiếu `https://`, thêm `extractYouTubeEmbedIds`, `buildYouTubeEmbedHtml`, cập nhật `normalizeVideoEmbedInput`).
+   - Thêm component `src/components/admin/product-videos-editor.tsx` cho phép **thêm/xóa nhiều link YouTube**, kiểm tra định dạng inline và xem trước lưới `16:9` (1 cột / 2 cột).
+   - Cập nhật tab **Video** ngoài storefront (`product-detail-tabs.tsx`) hiển thị toàn bộ danh sách video theo lưới responsive 2 cột (1 video căn giữa `max-w-4xl`).
+   - Nâng cấp `scripts/etl-legacy-to-mock.py` đọc song song `linkyoutube` và cột serialized `products.watch`, đã đồng bộ **14/14 sản phẩm** có URL YouTube hợp lệ trong DB cũ vào cả `src/mocks/data/products.json` lẫn Supabase `consoft_web.products` (ETABS: 1, Windows: 1, Office 365: 2, Photoshop CC: 1, SketchUp: 2, Kaspersky: 5, Minitab: 4, Cubicost TAS: 7, TRB: 1, TMEC: 5, GEO5: 8, Advance BIM Designer: 6, ATENA: 5, Adapt Builder: 1).
+2. **Chọn nhiều dòng thao tác hàng loạt (Bulk Actions):**
+   - Thêm 3 endpoint Zero-Trust ghi nhật ký kiểm toán: `POST /api/admin/leads/bulk` (`sales`), `POST /api/admin/products/bulk` (`editor` + revalidate storefront), `POST /api/admin/articles/bulk` (`editor` + revalidate storefront).
+   - Mở rộng `AdminDataTable` + component dùng chung `AdminBulkActionBar` hỗ trợ tích chọn hàng loạt trên cả desktop và thẻ mobile (`<= 960px`).
+   - Tách gọn `lead-table-columns.tsx`, `product-table-columns.tsx`, `article-table-columns.tsx` để tuân thủ nghiêm quy tắc `<= 450` dòng/tệp.
+3. **Badge `"Yêu cầu mới"` thời gian thực trên toàn bộ CMS:**
+   - `src/app/admin/(workspace)/layout.tsx` gọi `countNewLeads()` truyền `newLeadsCount` xuống `AdminWorkspaceShell`, hiển thị số lượng `status = 'new'` ở cả **Sidebar** (`Yêu cầu khách hàng`) và **Thanh tiêu đề trên cùng** trên mọi trang `/admin/**`, tự đồng bộ qua `router.refresh()`.
+
+### Kết quả kiểm thử MCP tương tác thực tế (23/12/2026 — `http://localhost:3030`)
+
+| Hạng mục | Kịch bản kiểm tra | Kết quả |
+| :--- | :--- | :--- |
+| **Badge `"Yêu cầu mới"` & Bulk Leads** | Gửi 2 liên hệ mới qua `POST /api/leads` (`201/201`) -> cả Sidebar & Header tăng **`2.509` → `2.511`**; tích chọn cả 2 -> thanh `Đã chọn 2 mục` -> bấm **`Đang xử lý`** -> tải lại trang xác nhận cả 2 giữ nguyên `Đang xử lý`, badge tụt về **`2.509`**; bấm **`Xóa đã chọn`** + `<AdminConfirmDialog>` -> tổng về **`2.509`**. | **ĐẠT** |
+| **Video sản phẩm cũ đã đồng bộ** | Storefront tab **Video**: `/san-pham/csi/etabs` = **`1`** iframe (`pHuniRkPKtI`), `/san-pham/xay-dung--giao-thong/geo-5` = **`8`** iframe lưới 2 cột (`628px 628px`), `/san-pham/xay-dung--giao-thong/atena` = **`5`** iframe; `overflowX: false`. | **ĐẠT** |
+| **CMS Multi-Video Editor & Bulk Products** | Tạo `MCP Multi Video SP 1` qua UI `/admin/products/new`: dán link sai `https://evil.example.com/v=1` -> hiện alert tiếng Việt inline; thêm 2 link YouTube (1 chuẩn + 1 thiếu `https://`) -> hiện 2 preview iframe -> lưu -> storefront Video tab hiện đủ **2 iframe** (`dQw4w9WgXcQ`, `jNQXAC9IVRw`). Tạo SP 2 -> tìm kiếm -> tích chọn cả 2 -> **`Ẩn`** (public `404/404`) -> chọn tất cả -> **`Hiển thị`** (public `200/200`) -> **`Xóa đã chọn`** + `<AdminConfirmDialog>` -> tổng về **`284`**. | **ĐẠT** |
+| **Bulk Articles & Storefront** | Badge **`2.509`** hiện đúng trên `/admin/articles`; tạo 2 bài tin tức -> tìm kiếm -> chọn tất cả -> **`Ẩn`** (public `404/404`) -> **`Hiển thị`** (public `200/200`) -> **`Xóa đã chọn`** + `<AdminConfirmDialog>` -> tổng về **`398`**. | **ĐẠT** |
+| **Nhật ký, Responsive & Console** | `consoft_web.audit_logs` ghi đủ **13** bản ghi (`LOGIN`, `CREATE`, `UPDATE`/`DELETE` `bulk`); màn hình **`950×900`**: `/admin/leads` & `/admin/products` đạt `scrollWidth: 937 <= innerWidth: 952` (`overflowX: false`, 31 checkbox gồm thẻ mobile); `list_console_messages`: **0** lỗi runtime bất ngờ (chỉ có log `404` chủ đích khi kiểm tra ẩn bài/SP). | **ĐẠT** |

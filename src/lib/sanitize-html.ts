@@ -54,7 +54,12 @@ export function sanitizeVideoEmbed(input: string | null | undefined): string {
 export function extractYouTubeVideoId(rawUrl: string): string | null {
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
-  const normalized = trimmed.startsWith("//") ? `https:${trimmed}` : trimmed;
+  let normalized = trimmed;
+  if (normalized.startsWith("//")) {
+    normalized = `https:${normalized}`;
+  } else if (/^(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com|youtu\.be)\//i.test(normalized)) {
+    normalized = `https://${normalized}`;
+  }
   let parsed: URL;
   try {
     parsed = new URL(normalized);
@@ -80,22 +85,69 @@ export function extractYouTubeVideoId(rawUrl: string): string | null {
 }
 
 /**
- * Accepts EITHER a raw YouTube URL (watch/youtu.be/embed/shorts) OR an iframe HTML snippet
- * and returns a sanitized YouTube embed iframe (or "" if empty/unsafe).
+ * Extracts unique, safe YouTube video IDs from iframe HTML snippets and/or raw URLs.
+ */
+export function extractYouTubeEmbedIds(input: string | null | undefined): string[] {
+  if (!input) return [];
+  const seen = new Set<string>();
+  const ids: string[] = [];
+  const addId = (candidate: string | null) => {
+    if (candidate && !seen.has(candidate)) {
+      seen.add(candidate);
+      ids.push(candidate);
+    }
+  };
+
+  // Extract from iframe src attributes first
+  const iframeSrcRe = /<iframe\b[^>]*\bsrc\s*=\s*["']([^"']+)["'][^>]*>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = iframeSrcRe.exec(input)) !== null) {
+    addId(extractYouTubeVideoId(m[1] ?? ""));
+  }
+
+  // Extract from standalone URLs (ignore HTML tag fragments)
+  const stripped = input.replace(/<[^>]+>/g, " ");
+  for (const token of stripped.split(/\s+/)) {
+    if (!token) continue;
+    addId(extractYouTubeVideoId(token));
+  }
+
+  return ids;
+}
+
+export function buildYouTubeEmbedHtml(videoIds: string[]): string {
+  const seen = new Set<string>();
+  const iframes: string[] = [];
+  for (const rawId of videoIds) {
+    const id = rawId.trim();
+    if (!/^[a-zA-Z0-9_-]{6,20}$/.test(id) || seen.has(id)) continue;
+    seen.add(id);
+    iframes.push(
+      `<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>`,
+    );
+  }
+  return iframes.join("\n");
+}
+
+/**
+ * Accepts single/multiple raw YouTube URLs OR iframe HTML snippets
+ * and returns sanitized YouTube embed iframe(s) (or "" if empty/unsafe).
  */
 export function normalizeVideoEmbedInput(input: string | null | undefined): string {
   if (!input) return "";
   const trimmed = input.trim();
   if (!trimmed) return "";
 
+  const ids = extractYouTubeEmbedIds(trimmed);
+  if (ids.length > 0) {
+    return buildYouTubeEmbedHtml(ids);
+  }
+
   if (/<iframe\b/i.test(trimmed)) {
     return sanitizeVideoEmbed(trimmed);
   }
 
-  const videoId = extractYouTubeVideoId(trimmed);
-  if (!videoId) return "";
-
-  return `<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/${videoId}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>`;
+  return "";
 }
 
 export function isSafeLinkUrl(raw: string): boolean {

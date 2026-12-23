@@ -60,18 +60,67 @@ def sanitize_html(raw: str) -> str:
     return s.strip()
 
 
-def sanitize_video_embed(raw: str) -> str:
-    """Keep only safe YouTube iframe embeds."""
-    s = sanitize_html(raw)
+def extract_youtube_id(raw: str) -> str:
+    s = clean_utf8(raw).strip()
     if not s:
         return ""
-    iframes = re.findall(r"<iframe\b[^>]*>.*?</iframe>", s, flags=re.I | re.S)
-    safe = []
-    for ifr in iframes:
-        m = re.search(r'src\s*=\s*["\'](https?:)?//(?:www\.)?(?:youtube\.com|youtube-nocookie\.com|youtu\.be)/[^"\']+["\']', ifr, re.I)
-        if m:
-            safe.append(ifr)
-    return "\n".join(safe)
+    m = re.search(
+        r"(?:youtube\.com|youtube-nocookie\.com|m\.youtube\.com)/embed/([a-zA-Z0-9_-]{6,20})",
+        s,
+        re.I,
+    )
+    if m:
+        return m.group(1)
+    m = re.search(
+        r"(?:youtube\.com|m\.youtube\.com)/watch\?[^\"'\s]*\bv=([a-zA-Z0-9_-]{6,20})",
+        s,
+        re.I,
+    )
+    if m:
+        return m.group(1)
+    m = re.search(r"youtu\.be/([a-zA-Z0-9_-]{6,20})", s, re.I)
+    if m:
+        return m.group(1)
+    return ""
+
+
+def sanitize_video_embed(raw: str, watch_raw: str = "") -> str:
+    """Keep unique safe YouTube iframe embeds from both linkyoutube and serialized watch column."""
+    ids = []
+    seen = set()
+
+    def add_id(vid: str):
+        if vid and vid not in seen:
+            seen.add(vid)
+            ids.append(vid)
+
+    s = sanitize_html(raw)
+    if s:
+        for ifr in re.findall(r"<iframe\b[^>]*>.*?</iframe>", s, flags=re.I | re.S):
+            add_id(extract_youtube_id(ifr))
+        stripped = re.sub(r"<[^>]+>", " ", s)
+        for tok in stripped.split():
+            add_id(extract_youtube_id(tok))
+
+    watch_obj = php_unserialize(watch_raw) if watch_raw else None
+    if isinstance(watch_obj, dict):
+        keys = sorted(watch_obj.keys(), key=lambda k: int(k) if str(k).isdigit() else 9999)
+        for k in keys:
+            blk = watch_obj.get(k)
+            if isinstance(blk, dict):
+                add_id(extract_youtube_id(to_str(blk.get("video"))))
+    elif isinstance(watch_obj, list):
+        for blk in watch_obj:
+            if isinstance(blk, dict):
+                add_id(extract_youtube_id(to_str(blk.get("video"))))
+
+    return "\n".join(
+        f'<iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/{vid}" '
+        'title="YouTube video player" frameborder="0" '
+        'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" '
+        'allowfullscreen=""></iframe>'
+        for vid in ids
+    )
 
 
 def normalize_upload_path(folder: str, filename: str, prefer_prefix: str = "") -> str:
@@ -422,7 +471,7 @@ def main() -> int:
             "shortFeature": to_str(r.get("vn_dacdiem")),
             "descriptionHtml": sanitize_html(r.get("vn_detail") or ""),
             "systemConfigHtml": sanitize_html(r.get("vn_feature") or ""),
-            "videoEmbedHtml": sanitize_video_embed(r.get("linkyoutube") or ""),
+            "videoEmbedHtml": sanitize_video_embed(r.get("linkyoutube") or "", r.get("watch") or ""),
             "bannerUrl": normalize_upload_path("files", banner_file) if banner_file else "",
             "imageUrl": normalize_upload_path("products", r.get("avatar") or "", prefer_prefix="a_"),
             "documents": vn_files,

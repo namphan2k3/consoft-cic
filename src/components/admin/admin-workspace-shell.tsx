@@ -100,10 +100,15 @@ const NAV_GROUPS: NavGroup[] = [
 
 interface AdminWorkspaceShellProps {
   user: AdminNavUser;
+  newLeadsCount?: number;
   children: ReactNode;
 }
 
-export function AdminWorkspaceShell({ user, children }: AdminWorkspaceShellProps) {
+export function AdminWorkspaceShell({
+  user,
+  newLeadsCount = 0,
+  children,
+}: AdminWorkspaceShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -194,6 +199,11 @@ export function AdminWorkspaceShell({ user, children }: AdminWorkspaceShellProps
                           }`}
                         />
                         <span className="leading-snug">{item.label}</span>
+                        {item.href === "/admin/leads" && newLeadsCount > 0 && (
+                          <span className="ml-auto rounded-sm bg-brand-primary px-1.5 py-0.5 text-[11px] font-bold leading-none text-white">
+                            {newLeadsCount.toLocaleString("vi-VN")}
+                          </span>
+                        )}
                       </Link>
                     </li>
                   );
@@ -293,7 +303,17 @@ export function AdminWorkspaceShell({ user, children }: AdminWorkspaceShellProps
               </span>
             </div>
 
-            <div className="flex shrink-0 items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+              {newLeadsCount > 0 && (
+                <Link
+                  href="/admin/leads"
+                  className="inline-flex h-9 items-center gap-1.5 border border-brand-primary-border bg-brand-primary-light px-2.5 text-[12px] font-bold text-brand-primary transition-colors hover:bg-brand-primary hover:text-white"
+                >
+                  <Inbox className="h-3.5 w-3.5 shrink-0" />
+                  <span>{newLeadsCount.toLocaleString("vi-VN")}</span>
+                  <span className="hidden md:inline">yêu cầu mới</span>
+                </Link>
+              )}
               <div className="hidden text-right leading-tight sm:block">
                 <p className="text-[13px] font-bold text-brand-navy">{user.fullName}</p>
                 <p className="text-[11px] text-ink-muted">

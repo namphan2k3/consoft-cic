@@ -1,19 +1,19 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
-import type { ColumnDef } from "@tanstack/react-table";
-import { ExternalLink, Layers, Package, Pencil, Plus, Star, Trash2 } from "lucide-react";
+import { Layers, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Category } from "@/features/categories/schema";
 import type { Product } from "@/features/products/schema";
 import { normalizeVietnameseText } from "@/lib/admin-labels";
+import { AdminBulkActionBar } from "./admin-bulk-action-bar";
 import { AdminConfirmDialog } from "./admin-confirm-dialog";
 import { AdminDataTable } from "./admin-data-table";
 import { AdminOrderInput } from "./admin-order-input";
 import { AdminPageHeader } from "./admin-page-header";
 import { AdminStatusToggle } from "./admin-status-badge";
 import { useAdminToast } from "./admin-toast";
+import { buildProductColumns } from "./product-table-columns";
 
 export function ProductsManager({
   initialProducts,
@@ -28,6 +28,9 @@ export function ProductsManager({
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [featuredFilter, setFeaturedFilter] = useState<"all" | "featured">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -86,6 +89,11 @@ export function ProductsManager({
         throw new Error(json.error ?? "Không thể xóa sản phẩm.");
       }
       setItems((cur) => cur.filter((x) => x.id !== deleteTarget.id));
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(deleteTarget.id);
+        return next;
+      });
       showToast(`Đã xóa sản phẩm "${deleteTarget.name}".`);
       setDeleteTarget(null);
     } catch (err) {
@@ -95,166 +103,42 @@ export function ProductsManager({
     }
   };
 
-  const columns: ColumnDef<Product, unknown>[] = [
-    {
-      accessorKey: "name",
-      header: "Sản phẩm",
-      size: 32,
-      cell: ({ row }) => {
-        const p = row.original;
-        return (
-          <div className="flex items-start gap-2.5">
-            <div className="relative flex h-11 w-14 shrink-0 items-center justify-center overflow-hidden border border-line bg-surface-soft">
-              {p.imageUrl ? (
-                <Image src={p.imageUrl} alt={p.name} fill unoptimized className="object-contain p-0.5" />
-              ) : (
-                <Package className="h-4 w-4 text-ink-subtle" />
-              )}
-            </div>
-            <div className="min-w-0">
-              <Link
-                href={`/admin/products/${p.id}`}
-                className="font-bold text-brand-navy transition-colors hover:text-brand-primary"
-              >
-                {p.name}
-              </Link>
-              <p className="truncate text-[12px] text-ink-muted">
-                {p.code ? `${p.code} · ` : ""}/{p.categorySlug}/{p.slug}
-              </p>
-            </div>
-          </div>
-        );
-      },
-    },
-    {
-      accessorKey: "categorySlug",
-      header: "Danh mục",
-      size: 16,
-      cell: ({ row }) => (
-        <span className="text-[12.5px] text-ink-body">
-          {categoryNameById.get(row.original.categoryId) ?? "Chưa phân nhóm"}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "isFeaturedHome",
-      header: "Nổi bật",
-      size: 10,
-      cell: ({ row }) => {
-        const p = row.original;
-        return (
-          <button
-            type="button"
-            disabled={busyId === p.id}
-            aria-label={`Nổi bật ${p.name}`}
-            title={p.isFeaturedHome ? "Đang hiện ở trang chủ" : "Bấm để ghim trang chủ"}
-            onClick={() =>
-              void patchProduct(
-                p,
-                { isFeaturedHome: !p.isFeaturedHome },
-                `Đã ${!p.isFeaturedHome ? "ghim" : "bỏ ghim"} "${p.name}" khỏi Sản phẩm nổi bật.`,
-              )
-            }
-            className={`inline-flex h-8 items-center gap-1 border px-2 text-[12px] font-semibold transition-colors disabled:opacity-50 ${
-              p.isFeaturedHome
-                ? "border-brand-primary-border bg-brand-primary-light text-brand-primary"
-                : "border-line bg-surface-soft text-ink-muted hover:text-brand-navy"
-            }`}
-          >
-            <Star className={`h-3.5 w-3.5 ${p.isFeaturedHome ? "fill-brand-primary" : ""}`} />
-          </button>
-        );
-      },
-    },
-    {
-      accessorKey: "sortOrder",
-      header: "Thứ tự",
-      size: 12,
-      cell: ({ row }) => {
-        const p = row.original;
-        return (
-          <AdminOrderInput
-            value={p.sortOrder}
-            disabled={busyId === p.id}
-            label={`Thứ tự ${p.name}`}
-            onCommit={(nextOrder) =>
-              void patchProduct(p, { sortOrder: nextOrder }, `Đã cập nhật thứ tự "${p.name}" thành ${nextOrder}.`)
-            }
-          />
-        );
-      },
-    },
-    {
-      accessorKey: "status",
-      header: "Hiển thị",
-      size: 15,
-      cell: ({ row }) => {
-        const p = row.original;
-        return (
-          <AdminStatusToggle
-            status={p.status}
-            disabled={busyId === p.id}
-            label={`Trạng thái hiển thị ${p.name}`}
-            onToggle={(next) =>
-              void patchProduct(
-                p,
-                { status: next },
-                `Đã chuyển "${p.name}" sang ${next === "published" ? "Đang hiển thị" : "Đang ẩn"}.`,
-              )
-            }
-          />
-        );
-      },
-    },
-    {
-      id: "actions",
-      header: "Thao tác",
-      enableSorting: false,
-      size: 15,
-      cell: ({ row }) => {
-        const p = row.original;
-        return (
-          <div className="flex items-center gap-1">
-            <Link
-              href={`/admin/products/${p.id}/features`}
-              title="Quản lý tính năng"
-              aria-label={`Tính năng ${p.name}`}
-              className="flex h-8 w-8 items-center justify-center border border-line text-brand-primary hover:border-brand-primary hover:bg-brand-primary-light"
-            >
-              <Layers className="h-4 w-4" />
-            </Link>
-            <Link
-              href={`/admin/products/${p.id}`}
-              title="Sửa sản phẩm"
-              aria-label={`Sửa ${p.name}`}
-              className="flex h-8 w-8 items-center justify-center border border-line text-brand-navy hover:border-brand-primary hover:text-brand-primary"
-            >
-              <Pencil className="h-4 w-4" />
-            </Link>
-            <a
-              href={`/san-pham/${p.categorySlug}/${p.slug}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Xem ngoài website"
-              aria-label={`Xem ${p.name}`}
-              className="flex h-8 w-8 items-center justify-center border border-line text-ink-body hover:border-brand-primary hover:text-brand-primary"
-            >
-              <ExternalLink className="h-4 w-4" />
-            </a>
-            <button
-              type="button"
-              title="Xóa sản phẩm"
-              aria-label={`Xóa ${p.name}`}
-              onClick={() => setDeleteTarget(p)}
-              className="flex h-8 w-8 items-center justify-center border border-line text-red-600 hover:border-red-600 hover:bg-red-50"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </div>
-        );
-      },
-    },
-  ];
+  const handleBulkAction = async (action: "publish" | "draft" | "delete") => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      const res = await fetch("/api/admin/products/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids, action }),
+      });
+      const json = (await res.json()) as { ok?: boolean; affected?: number; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error ?? "Thao tác hàng loạt thất bại.");
+      const idSet = new Set(ids);
+      if (action === "delete") {
+        setItems((cur) => cur.filter((x) => !idSet.has(x.id)));
+        setBulkDeleteOpen(false);
+        showToast(`Đã xóa ${json.affected ?? ids.length} sản phẩm.`);
+      } else {
+        const status = action === "publish" ? "published" : "draft";
+        setItems((cur) => cur.map((x) => (idSet.has(x.id) ? { ...x, status } : x)));
+        showToast(`Đã chuyển ${json.affected ?? ids.length} sản phẩm sang ${status === "published" ? "Đang hiển thị" : "Đang ẩn"}.`);
+      }
+      setSelectedIds(new Set());
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Lỗi thao tác hàng loạt.", "error");
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
+  const columns = buildProductColumns({
+    categoryNameById,
+    busyId,
+    onPatch: (prod, patch, msg) => void patchProduct(prod, patch, msg),
+    onDelete: (prod) => setDeleteTarget(prod),
+  });
 
   return (
     <div className="space-y-5">
@@ -278,6 +162,21 @@ export function ProductsManager({
         searchValue={search}
         onSearchChange={setSearch}
         searchPlaceholder="Tìm theo tên, mã hoặc đường dẫn..."
+        getRowId={(p) => p.id}
+        selectedIds={selectedIds}
+        onSelectionChange={setSelectedIds}
+        bulkBar={
+          <AdminBulkActionBar
+            selectedCount={selectedIds.size}
+            busy={bulkBusy}
+            onClear={() => setSelectedIds(new Set())}
+            actions={[
+              { label: "Hiển thị", onClick: () => void handleBulkAction("publish") },
+              { label: "Ẩn", onClick: () => void handleBulkAction("draft") },
+              { label: "Xóa đã chọn", danger: true, onClick: () => setBulkDeleteOpen(true) },
+            ]}
+          />
+        }
         toolbarExtra={
           <>
             <select
@@ -377,6 +276,15 @@ export function ProductsManager({
         busy={deleting}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void handleConfirmDelete()}
+      />
+
+      <AdminConfirmDialog
+        open={bulkDeleteOpen}
+        title={`Xóa ${selectedIds.size} sản phẩm đã chọn?`}
+        description="Toàn bộ sản phẩm và tính năng kèm theo sẽ bị xóa vĩnh viễn."
+        busy={bulkBusy}
+        onCancel={() => setBulkDeleteOpen(false)}
+        onConfirm={() => void handleBulkAction("delete")}
       />
     </div>
   );

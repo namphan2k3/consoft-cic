@@ -2,18 +2,18 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import type { ColumnDef } from "@tanstack/react-table";
-import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import type { Article, ArticleCategory } from "@/features/articles/schema";
 import { formatAdminDate, normalizeVietnameseText } from "@/lib/admin-labels";
+import { AdminBulkActionBar } from "./admin-bulk-action-bar";
 import { AdminConfirmDialog } from "./admin-confirm-dialog";
 import { AdminDataTable } from "./admin-data-table";
-import { AdminOrderInput } from "./admin-order-input";
 import { AdminPageHeader } from "./admin-page-header";
 import { AdminStatusToggle } from "./admin-status-badge";
 import { useAdminToast } from "./admin-toast";
 import { ArticleCategoriesList } from "./article-categories-list";
 import { ArticleCategoryModal } from "./article-category-modal";
+import { buildArticleColumns } from "./article-table-columns";
 
 export function ArticlesManager({
   initialArticles,
@@ -29,6 +29,9 @@ export function ArticlesManager({
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deleteArticle, setDeleteArticle] = useState<Article | null>(null);
   const [deleteCat, setDeleteCat] = useState<ArticleCategory | null>(null);
@@ -36,10 +39,7 @@ export function ArticlesManager({
   const [catModalOpen, setCatModalOpen] = useState(false);
   const [editingCat, setEditingCat] = useState<ArticleCategory | null>(null);
 
-  const catById = useMemo(
-    () => new Map(categories.map((c) => [c.id, c])),
-    [categories],
-  );
+  const catById = useMemo(() => new Map(categories.map((c) => [c.id, c])), [categories]);
 
   const filteredArticles = useMemo(() => {
     const q = normalizeVietnameseText(search);
@@ -119,12 +119,47 @@ export function ArticlesManager({
       const json = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error ?? "Không thể xóa bài viết.");
       setArticles((cur) => cur.filter((x) => x.id !== deleteArticle.id));
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        next.delete(deleteArticle.id);
+        return next;
+      });
       showToast(`Đã xóa bài viết "${deleteArticle.title}".`);
       setDeleteArticle(null);
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Lỗi xóa bài viết.", "error");
     } finally {
       setDeleting(false);
+    }
+  };
+
+  const handleBulkAction = async (action: "publish" | "draft" | "delete") => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      const res = await fetch("/api/admin/articles/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids, action }),
+      });
+      const json = (await res.json()) as { ok?: boolean; affected?: number; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error ?? "Thao tác hàng loạt thất bại.");
+      const idSet = new Set(ids);
+      if (action === "delete") {
+        setArticles((cur) => cur.filter((x) => !idSet.has(x.id)));
+        setBulkDeleteOpen(false);
+        showToast(`Đã xóa ${json.affected ?? ids.length} bài viết.`);
+      } else {
+        const status = action === "publish" ? "published" : "draft";
+        setArticles((cur) => cur.map((x) => (idSet.has(x.id) ? { ...x, status } : x)));
+        showToast(`Đã chuyển ${json.affected ?? ids.length} bài viết sang ${status === "published" ? "Đang hiển thị" : "Đang ẩn"}.`);
+      }
+      setSelectedIds(new Set());
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Lỗi thao tác hàng loạt.", "error");
+    } finally {
+      setBulkBusy(false);
     }
   };
 
@@ -145,130 +180,13 @@ export function ArticlesManager({
     }
   };
 
-  const articleColumns: ColumnDef<Article, unknown>[] = [
-    {
-      accessorKey: "title",
-      header: "Bài viết",
-      size: 38,
-      cell: ({ row }) => {
-        const a = row.original;
-        return (
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Link
-                href={`/admin/articles/${a.id}`}
-                className="font-bold text-brand-navy transition-colors hover:text-brand-primary"
-              >
-                {a.title}
-              </Link>
-              {a.enData.title && (
-                <span className="border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
-                  EN
-                </span>
-              )}
-            </div>
-            <p className="mt-0.5 truncate text-[12px] text-ink-muted">
-              {getPublicHref(a)}
-            </p>
-          </div>
-        );
-      },
-    },
-    {
-      accessorKey: "categoryId",
-      header: "Chuyên mục",
-      size: 16,
-      cell: ({ row }) => (
-        <span className="text-[12.5px] text-ink-body">
-          {catById.get(row.original.categoryId)?.name ?? "Tin tức"}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "publishedAt",
-      header: "Ngày đăng",
-      size: 11,
-      cell: ({ row }) => (
-        <span className="text-[12.5px] text-ink-muted">
-          {formatAdminDate(row.original.publishedAt, false) || "—"}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "sortOrder",
-      header: "Thứ tự",
-      size: 11,
-      cell: ({ row }) => (
-        <AdminOrderInput
-          value={row.original.sortOrder}
-          disabled={busyId === row.original.id}
-          label={`Thứ tự ${row.original.title}`}
-          onCommit={(nextOrder) =>
-            void patchArticle(row.original, { sortOrder: nextOrder }, `Đã cập nhật thứ tự thành ${nextOrder}.`)
-          }
-        />
-      ),
-    },
-    {
-      accessorKey: "status",
-      header: "Hiển thị",
-      size: 12,
-      cell: ({ row }) => (
-        <AdminStatusToggle
-          status={row.original.status}
-          disabled={busyId === row.original.id}
-          label={`Trạng thái hiển thị ${row.original.title}`}
-          onToggle={(next) =>
-            void patchArticle(
-              row.original,
-              { status: next },
-              `Đã chuyển sang ${next === "published" ? "Đang hiển thị" : "Đang ẩn"}.`,
-            )
-          }
-        />
-      ),
-    },
-    {
-      id: "actions",
-      header: "Thao tác",
-      enableSorting: false,
-      size: 12,
-      cell: ({ row }) => {
-        const a = row.original;
-        return (
-          <div className="flex items-center gap-1">
-            <Link
-              href={`/admin/articles/${a.id}`}
-              title="Sửa bài viết"
-              aria-label={`Sửa ${a.title}`}
-              className="flex h-8 w-8 items-center justify-center border border-line text-brand-navy hover:border-brand-primary hover:text-brand-primary"
-            >
-              <Pencil className="h-4 w-4" />
-            </Link>
-            <a
-              href={getPublicHref(a)}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Xem ngoài website"
-              aria-label={`Xem ${a.title}`}
-              className="flex h-8 w-8 items-center justify-center border border-line text-ink-body hover:border-brand-primary hover:text-brand-primary"
-            >
-              <ExternalLink className="h-4 w-4" />
-            </a>
-            <button
-              type="button"
-              title="Xóa bài viết"
-              aria-label={`Xóa ${a.title}`}
-              onClick={() => setDeleteArticle(a)}
-              className="flex h-8 w-8 items-center justify-center border border-line text-red-600 hover:border-red-600 hover:bg-red-50"
-            >
-              <Trash2 className="h-4 w-4" />
-            </button>
-          </div>
-        );
-      },
-    },
-  ];
+  const articleColumns = buildArticleColumns({
+    catById,
+    busyId,
+    getPublicHref,
+    onPatch: (item, patch, msg) => void patchArticle(item, patch, msg),
+    onDelete: setDeleteArticle,
+  });
 
   return (
     <div className="space-y-5">
@@ -277,20 +195,14 @@ export function ArticlesManager({
         description={`Quản lý bài viết tin tức, bài giới thiệu công ty và các chuyên mục (${articles.length} bài viết · ${categories.length} chuyên mục).`}
         actions={
           tab === "articles" ? (
-            <Link
-              href="/admin/articles/new"
-              className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]"
-            >
+            <Link href="/admin/articles/new" className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]">
               <Plus className="h-4 w-4" />
               <span>Thêm bài viết</span>
             </Link>
           ) : (
             <button
               type="button"
-              onClick={() => {
-                setEditingCat(null);
-                setCatModalOpen(true);
-              }}
+              onClick={() => { setEditingCat(null); setCatModalOpen(true); }}
               className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]"
             >
               <Plus className="h-4 w-4" />
@@ -333,6 +245,21 @@ export function ArticlesManager({
           searchValue={search}
           onSearchChange={setSearch}
           searchPlaceholder="Tìm theo tiêu đề hoặc đường dẫn..."
+          getRowId={(a) => a.id}
+          selectedIds={selectedIds}
+          onSelectionChange={setSelectedIds}
+          bulkBar={
+            <AdminBulkActionBar
+              selectedCount={selectedIds.size}
+              busy={bulkBusy}
+              onClear={() => setSelectedIds(new Set())}
+              actions={[
+                { label: "Hiển thị", onClick: () => void handleBulkAction("publish") },
+                { label: "Ẩn", onClick: () => void handleBulkAction("draft") },
+                { label: "Xóa đã chọn", danger: true, onClick: () => setBulkDeleteOpen(true) },
+              ]}
+            />
+          }
           toolbarExtra={
             <>
               <select
@@ -402,10 +329,7 @@ export function ArticlesManager({
           categories={categories}
           busyId={busyId}
           onPatch={(cat, patch, msg) => void patchCategory(cat, patch, msg)}
-          onEdit={(cat) => {
-            setEditingCat(cat);
-            setCatModalOpen(true);
-          }}
+          onEdit={(cat) => { setEditingCat(cat); setCatModalOpen(true); }}
           onDelete={setDeleteCat}
         />
       )}
@@ -432,6 +356,15 @@ export function ArticlesManager({
         busy={deleting}
         onCancel={() => setDeleteArticle(null)}
         onConfirm={() => void confirmDeleteArticle()}
+      />
+
+      <AdminConfirmDialog
+        open={bulkDeleteOpen}
+        title={`Xóa ${selectedIds.size} bài viết đã chọn?`}
+        description="Toàn bộ các bài viết đang chọn sẽ bị xóa vĩnh viễn."
+        busy={bulkBusy}
+        onCancel={() => setBulkDeleteOpen(false)}
+        onConfirm={() => void handleBulkAction("delete")}
       />
 
       <AdminConfirmDialog

@@ -6,7 +6,12 @@
   - Khắc phục triệt để đồng bộ khi chuyển **Tiếng Việt ↔ English** (kể cả khi đang ở chế độ `Mã HTML`), hỗ trợ nhiều trình soạn thảo độc lập trong cùng một hộp thoại.
   - Đầy đủ công cụ: Hoàn tác/Làm lại, Đoạn văn, H2/H3/H4, Đậm/Nghiêng/Gạch chân/Gạch ngang, Màu chữ, Xóa định dạng, Căn trái/giữa/phải/**đều**, Danh sách chấm/số, Trích dẫn, Đường kẻ ngang, Liên kết, Ảnh, YouTube, Bảng (kèm thanh thao tác **+ cột, xóa cột, + hàng, xóa hàng, gộp ô, tách ô, hàng tiêu đề, xóa bảng**), Mã HTML, Toàn màn hình, Đếm từ/ký tự.
   - Hộp thoại inline có kiểm tra an toàn (chặn `javascript:`, `vbscript:`, `data:`, link ngoài YouTube; không dùng `window.prompt/alert`).
-- **Tiện ích video & an toàn (`src/lib/sanitize-html.ts`):** thêm `extractYouTubeVideoId()`, `normalizeVideoEmbedInput()`, `isSafeLinkUrl()`, `isSafeImageUrl()`.
+- **Tiện ích video & an toàn (`src/lib/sanitize-html.ts`):** thêm `extractYouTubeVideoId()` (hỗ trợ cả URL thiếu `https://` như `www.youtube.com/watch?v=...`), `extractYouTubeEmbedIds()`, `buildYouTubeEmbedHtml()`, `normalizeVideoEmbedInput()`, `isSafeLinkUrl()`, `isSafeImageUrl()`.
+- **Hỗ trợ nhiều video YouTube (`Watch and learn` / `products.watch`):**
+  - `src/components/admin/product-videos-editor.tsx` & `product-media-card.tsx`: cho phép thêm/xóa nhiều link YouTube, báo lỗi inline khi dán link sai, xem trước lưới 1–2 cột tỉ lệ `16:9`, giữ tương thích ngược với mã `<iframe>` cũ.
+  - `src/components/sections/product-detail-tabs.tsx`: tab **Video** ngoài storefront tự hiển thị tất cả video (1 video căn giữa `max-w-4xl`, nhiều video xếp lưới responsive 2 cột).
+  - `scripts/etl-legacy-to-mock.py`: nâng cấp `sanitize_video_embed(raw, watch_raw)` đọc song song `linkyoutube` và cột serialized `products.watch`; đã đồng bộ đủ **14/14** sản phẩm có URL YouTube hợp lệ trong DB cũ (ETABS, Windows, Office 365, Photoshop CC, SketchUp, Kaspersky, Minitab, Cubicost TAS/TRB/TMEC, GEO5, Advance BIM Designer, ATENA, Adapt Builder) vào cả `src/mocks/data/products.json` lẫn Supabase `consoft_web.products`.
+- **Thao tác hàng loạt trên `/admin/products`:** `POST /api/admin/products/bulk` (`editor`, gọi `revalidateStorefrontPaths()`), thanh `<AdminBulkActionBar>` (`Hiển thị`, `Ẩn`, `Xóa đã chọn` qua `<AdminConfirmDialog>`), hỗ trợ tích chọn cả desktop lẫn thẻ mobile. Tách `lead-table-columns.tsx` và `product-table-columns.tsx` đảm bảo mọi tệp dưới giới hạn 450 dòng.
 - **Tầng dữ liệu 3 lớp & API quản trị (`categories`, `products`, `product_features`):**
   - Bổ sung `findById`, `create`, `update` (**Atomic Partial PATCH**), `delete` cho cả `mock.repo.ts` và `db.repo.ts`.
   - Chặn danh mục cha vòng lặp (tự làm cha hoặc chọn danh mục con làm cha).

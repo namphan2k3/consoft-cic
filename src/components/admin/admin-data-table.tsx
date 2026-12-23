@@ -19,6 +19,10 @@ interface AdminDataTableProps<T extends object> {
   searchValue?: string;
   onSearchChange?: (val: string) => void;
   toolbarExtra?: ReactNode;
+  bulkBar?: ReactNode;
+  getRowId?: (item: T) => string;
+  selectedIds?: Set<string>;
+  onSelectionChange?: (next: Set<string>) => void;
   renderMobileCard: (item: T) => ReactNode;
   pageSize?: number;
   emptyText?: string;
@@ -35,6 +39,10 @@ export function AdminDataTable<T extends object>({
   searchValue,
   onSearchChange,
   toolbarExtra,
+  bulkBar,
+  getRowId,
+  selectedIds,
+  onSelectionChange,
   renderMobileCard,
   pageSize = 15,
   emptyText = "Chưa có dữ liệu phù hợp.",
@@ -58,6 +66,29 @@ export function AdminDataTable<T extends object>({
   const rows = table.getRowModel().rows;
   const pageIndex = table.getState().pagination.pageIndex;
   const pageCount = Math.max(1, table.getPageCount());
+  const selectable = Boolean(getRowId && selectedIds && onSelectionChange);
+  const pageRowIds = selectable && getRowId ? rows.map((r) => getRowId(r.original)) : [];
+  const allPageSelected =
+    selectable && pageRowIds.length > 0 && pageRowIds.every((id) => selectedIds!.has(id));
+
+  const toggleAllOnPage = () => {
+    if (!onSelectionChange || !selectedIds) return;
+    const next = new Set(selectedIds);
+    if (allPageSelected) {
+      for (const id of pageRowIds) next.delete(id);
+    } else {
+      for (const id of pageRowIds) next.add(id);
+    }
+    onSelectionChange(next);
+  };
+
+  const toggleRow = (id: string) => {
+    if (!onSelectionChange || !selectedIds) return;
+    const next = new Set(selectedIds);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    onSelectionChange(next);
+  };
 
   return (
     <div className="border border-line bg-white">
@@ -85,12 +116,26 @@ export function AdminDataTable<T extends object>({
         )}
       </div>
 
+      {/* Bulk Action Bar */}
+      {bulkBar}
+
       {/* Desktop Table (>= 960px / lg) */}
       <div className="hidden lg:block">
         <table className="w-full table-fixed border-collapse text-left text-[13.5px]">
           <thead className="border-b border-line bg-surface-soft text-[11.5px] font-bold uppercase tracking-[0.04em] text-ink-muted">
             {table.getHeaderGroups().map((hg) => (
               <tr key={hg.id}>
+                {selectable && (
+                  <th className="w-10 px-3 py-3 text-center">
+                    <input
+                      type="checkbox"
+                      checked={allPageSelected}
+                      onChange={toggleAllOnPage}
+                      aria-label="Chọn tất cả trên trang"
+                      className="h-4 w-4 accent-brand-primary"
+                    />
+                  </th>
+                )}
                 {hg.headers.map((header) => {
                   const canSort = header.column.getCanSort();
                   return (
@@ -127,22 +172,42 @@ export function AdminDataTable<T extends object>({
             {rows.length === 0 ? (
               <tr>
                 <td
-                  colSpan={columns.length}
+                  colSpan={columns.length + (selectable ? 1 : 0)}
                   className="px-4 py-10 text-center text-ink-muted"
                 >
                   {emptyText}
                 </td>
               </tr>
             ) : (
-              rows.map((row) => (
-                <tr key={row.id} className="transition-colors hover:bg-surface-soft/70">
-                  {row.getVisibleCells().map((cell) => (
-                    <td key={cell.id} className="px-4 py-3 align-top break-words">
-                      {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                    </td>
-                  ))}
-                </tr>
-              ))
+              rows.map((row) => {
+                const rid = selectable && getRowId ? getRowId(row.original) : "";
+                const isSelected = Boolean(rid && selectedIds?.has(rid));
+                return (
+                  <tr
+                    key={row.id}
+                    className={`transition-colors hover:bg-surface-soft/70 ${
+                      isSelected ? "bg-brand-primary-light/50" : ""
+                    }`}
+                  >
+                    {selectable && (
+                      <td className="px-3 py-3 text-center align-top">
+                        <input
+                          type="checkbox"
+                          checked={isSelected}
+                          onChange={() => toggleRow(rid)}
+                          aria-label={`Chọn dòng ${rid}`}
+                          className="mt-0.5 h-4 w-4 accent-brand-primary"
+                        />
+                      </td>
+                    )}
+                    {row.getVisibleCells().map((cell) => (
+                      <td key={cell.id} className="px-4 py-3 align-top break-words">
+                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                      </td>
+                    ))}
+                  </tr>
+                );
+              })
             )}
           </tbody>
         </table>
@@ -153,11 +218,28 @@ export function AdminDataTable<T extends object>({
         {rows.length === 0 ? (
           <p className="px-4 py-10 text-center text-[13.5px] text-ink-muted">{emptyText}</p>
         ) : (
-          rows.map((row) => (
-            <div key={row.id} className="p-4">
-              {renderMobileCard(row.original)}
-            </div>
-          ))
+          rows.map((row) => {
+            const rid = selectable && getRowId ? getRowId(row.original) : "";
+            const isSelected = Boolean(rid && selectedIds?.has(rid));
+            return (
+              <div key={row.id} className={`p-4 ${isSelected ? "bg-brand-primary-light/40" : ""}`}>
+                {selectable ? (
+                  <div className="flex items-start gap-2.5">
+                    <input
+                      type="checkbox"
+                      checked={isSelected}
+                      onChange={() => toggleRow(rid)}
+                      aria-label={`Chọn dòng ${rid}`}
+                      className="mt-1 h-4 w-4 shrink-0 accent-brand-primary"
+                    />
+                    <div className="min-w-0 flex-1">{renderMobileCard(row.original)}</div>
+                  </div>
+                ) : (
+                  renderMobileCard(row.original)
+                )}
+              </div>
+            );
+          })
         )}
       </div>
 

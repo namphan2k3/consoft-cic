@@ -11,7 +11,7 @@
   - **Bảo vệ dữ liệu lõi:** chặn xóa chuyên mục gốc `"1"` (`Tin tức`); chặn xóa và đổi `slug` của 3 trang hệ thống (`footer`, `hotline`, `contact`).
   - **Tự chuẩn hóa liên hệ hỗ trợ (`supports/service.ts`):** tự tạo `phoneHref` (`tel:...`) từ `phone` và chuẩn hóa số điện thoại Zalo sang `https://zalo.me/...`.
 - **12 Admin API Route Handlers Zero-Trust (`src/app/api/admin/**`):**
-  - `/api/admin/articles`, `/api/admin/articles/[id]`
+  - `/api/admin/articles`, `/api/admin/articles/[id]`, `/api/admin/articles/bulk` (thao tác hàng loạt `Hiển thị` / `Ẩn` / `Xóa đã chọn`, tách `article-table-columns.tsx`)
   - `/api/admin/article-categories`, `/api/admin/article-categories/[id]`
   - `/api/admin/pages`, `/api/admin/pages/[id]`
   - `/api/admin/banners`, `/api/admin/banners/[id]`

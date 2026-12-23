@@ -21,7 +21,8 @@
 - **Màn hình Wave 4A:**
   - `/admin/login`
   - `/admin` (KPI tổng quan + 8 leads mới nhất)
-  - `/admin/leads` (Tạo mới, tìm kiếm/lọc loại + trạng thái, đổi nhanh trạng thái bằng **Atomic Partial PATCH** có rollback, xem/sửa chi tiết, xóa có xác nhận, xuất CSV chống formula injection).
+  - `/admin/leads` (Tạo mới, tìm kiếm/lọc loại + trạng thái, đổi nhanh trạng thái bằng **Atomic Partial PATCH** có rollback, **chọn nhiều dòng thao tác hàng loạt** — Đang xử lý / Hoàn thành / Thư rác / Xóa đã chọn qua `POST /api/admin/leads/bulk`, xem/sửa chi tiết, xóa có xác nhận, xuất CSV chống formula injection).
+  - **Badge `"Yêu cầu mới"` thời gian thực:** `src/app/admin/(workspace)/layout.tsx` truy vấn `countNewLeads()` truyền xuống `AdminWorkspaceShell`, hiển thị số lượng `status = 'new'` ở cả thanh menu trái (`Yêu cầu khách hàng`) và thanh tiêu đề trên mọi màn hình `/admin/**`. Tự đồng bộ lại qua `router.refresh()` sau mọi thao tác đổi trạng thái/thêm/xóa trên `/admin/leads`.
 
 ## 2. API Routes
 | Method & Path | Quyền tối thiểu | Chức năng |
@@ -32,3 +33,4 @@
 | `GET /api/admin/dashboard` | `sales` | KPI trực tiếp trên `consoft_web` |
 | `GET, POST /api/admin/leads` | `sales` | Danh sách & tạo mới lead thủ công |
 | `GET, PATCH, DELETE /api/admin/leads/[id]` | `sales` | Xem chi tiết, cập nhật nguyên tử & xóa lead + ghi audit |
+| `POST /api/admin/leads/bulk` | `sales` | Đổi trạng thái (`processing`/`done`/`spam`/`new`) hoặc xóa hàng loạt tối đa 100 leads + ghi audit |

@@ -14,7 +14,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { getUiText } from "@/lib/i18n";
-import { sanitizeVideoEmbed } from "@/lib/sanitize-html";
+import { extractYouTubeEmbedIds, sanitizeVideoEmbed } from "@/lib/sanitize-html";
 import { SafeHtml } from "@/components/ui/safe-html";
 import { LeadForm } from "@/components/ui/lead-form";
 import { ProductFeaturesPanel } from "./product-features-panel";
@@ -178,23 +178,49 @@ export function ProductDetailTabs({
           </section>
         )}
 
-        {activeTab === "watch" && (
-          <section id="watch">
-            <h2 className="mb-6 border-l-4 border-brand-primary pl-3 text-[24px] font-bold uppercase text-brand-navy">
-              {t.tabs.video}
-            </h2>
-            {safeVideo ? (
-              <div
-                className="legacy-html-content mx-auto max-w-4xl"
-                dangerouslySetInnerHTML={{ __html: safeVideo }}
-              />
-            ) : (
-              <p className="text-ink-muted">
-                {locale === "en" ? "No video available yet." : "Video đang được cập nhật."}
-              </p>
-            )}
-          </section>
-        )}
+        {activeTab === "watch" && (() => {
+          const videoIds = extractYouTubeEmbedIds(product.videoEmbedHtml);
+          return (
+            <section id="watch">
+              <h2 className="mb-6 border-l-4 border-brand-primary pl-3 text-[24px] font-bold uppercase text-brand-navy">
+                {t.tabs.video}
+              </h2>
+              {videoIds.length > 0 ? (
+                <div
+                  className={
+                    videoIds.length > 1
+                      ? "grid gap-6 md:grid-cols-2"
+                      : "mx-auto max-w-4xl"
+                  }
+                >
+                  {videoIds.map((vid, idx) => (
+                    <div
+                      key={vid}
+                      className="aspect-video w-full overflow-hidden border border-line bg-black"
+                    >
+                      <iframe
+                        src={`https://www.youtube-nocookie.com/embed/${vid}`}
+                        title={`${name} - Video ${idx + 1}`}
+                        className="h-full w-full"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : safeVideo ? (
+                <div
+                  className="legacy-html-content mx-auto max-w-4xl"
+                  dangerouslySetInnerHTML={{ __html: safeVideo }}
+                />
+              ) : (
+                <p className="text-ink-muted">
+                  {locale === "en" ? "No video available yet." : "Video đang được cập nhật."}
+                </p>
+              )}
+            </section>
+          );
+        })()}
 
         {activeTab === "config" && (
           <section id="config">
