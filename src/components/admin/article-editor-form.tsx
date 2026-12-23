@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Article, ArticleCategory } from "@/features/articles/schema";
 import { toVietnameseSlug } from "@/lib/slug";
 import { AdminBilingualTabs } from "./admin-bilingual-tabs";
+import { AdminEditorActions } from "./admin-editor-actions";
 import { AdminEditorHeader } from "./admin-editor-header";
 import { AdminImageField } from "./admin-image-field";
 import { AdminSeoBox } from "./admin-seo-box";
@@ -57,6 +57,7 @@ export function ArticleEditorForm({
   const [seo, setSeo] = useState(initialArticle?.seo ?? EMPTY_SEO);
   const [seoEn, setSeoEn] = useState(initialArticle?.enData.seo ?? EMPTY_SEO);
   const [busy, setBusy] = useState(false);
+  const submitModeRef = useRef<"stay" | "close">("close");
 
   const selectedCat = categories.find((c) => c.id === categoryId);
   const isNews = categoryId === "1" || Boolean(selectedCat?.isNewsRoot);
@@ -108,14 +109,18 @@ export function ArticleEditorForm({
         setBusy(false);
         return;
       }
-      if (isEdit) {
+      if (submitModeRef.current === "close") {
+        showToast(isEdit ? "Đã cập nhật bài viết." : "Đã đăng bài viết mới.");
+        router.push("/admin/articles");
+        router.refresh();
+      } else if (isEdit) {
         showToast("Đã cập nhật bài viết.");
         setSlug(json.item.slug);
         setBusy(false);
         router.refresh();
       } else {
         showToast("Đã đăng bài viết mới.");
-        router.push("/admin/articles");
+        router.push(`/admin/articles/${json.item.id}`);
         router.refresh();
       }
     } catch {
@@ -139,22 +144,14 @@ export function ArticleEditorForm({
             : undefined
         }
         actions={
-          <>
-            <Link
-              href="/admin/articles"
-              className="inline-flex h-10 items-center border border-line-input bg-white px-4 text-[13.5px] font-semibold text-brand-navy transition-colors hover:bg-surface-soft"
-            >
-              Hủy bỏ
-            </Link>
-            <button
-              type="submit"
-              form={FORM_ID}
-              disabled={busy}
-              className="btn-cic min-h-[40px] px-5 py-2 text-[13.5px] disabled:opacity-50"
-            >
-              {busy ? "Đang lưu..." : isEdit ? "Lưu thay đổi" : "Đăng bài viết"}
-            </button>
-          </>
+          <AdminEditorActions
+            cancelHref="/admin/articles"
+            formId={FORM_ID}
+            busy={busy}
+            primaryLabel={isEdit ? "Lưu thay đổi" : "Đăng bài viết"}
+            onSaveAndClose={() => { submitModeRef.current = "close"; }}
+            onSaveStay={() => { submitModeRef.current = "stay"; }}
+          />
         }
       />
 

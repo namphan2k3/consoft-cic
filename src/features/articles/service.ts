@@ -8,14 +8,24 @@ import {
 import { getArticleRepo } from "@/lib/repo-factory";
 import { isSafeImageUrl, sanitizeHtml } from "@/lib/sanitize-html";
 import { toVietnameseSlug } from "@/lib/slug";
+import { getActiveArticleCategoryIdSet } from "./category-service";
 import {
-  createArticleCategoryInputSchema,
   createArticleInputSchema,
-  updateArticleCategoryInputSchema,
   updateArticleInputSchema,
   type Article,
   type ArticleCategory,
 } from "./schema";
+
+export {
+  createArticleCategoryAdmin,
+  deleteArticleCategoryAdmin,
+  getActiveArticleCategoryIdSet,
+  getArticleCategoryByIdAdmin,
+  getArticleCategoryDependenciesAdmin,
+  listAllArticleCategoriesAdmin,
+  updateArticleCategoryAdmin,
+  type ArticleCategoryDependencies,
+} from "./category-service";
 
 export function parsePublishedTime(raw: string): number {
   const s = raw.trim();
@@ -39,11 +49,15 @@ function compareNewsByPriorityThenDate(a: Article, b: Article): number {
   return (b.legacyId ?? 0) - (a.legacyId ?? 0);
 }
 
-async function getNewsCategoryIds(): Promise<Set<string>> {
-  const cats = await getArticleRepo().findAllCategories();
-  const ids = new Set<string>(["1"]);
+async function getActiveNewsCategoryIds(): Promise<Set<string>> {
+  const [cats, activeIds] = await Promise.all([
+    getArticleRepo().findAllCategories(),
+    getActiveArticleCategoryIdSet(),
+  ]);
+  const ids = new Set<string>();
+  if (activeIds.has("1")) ids.add("1");
   for (const c of cats) {
-    if (c.isNewsRoot) ids.add(c.id);
+    if (c.isNewsRoot && activeIds.has(c.id)) ids.add(c.id);
   }
   return ids;
 }
@@ -54,7 +68,7 @@ export async function listNews(
 ): Promise<{ items: Article[]; total: number; totalPages: number; page: number }> {
   const [all, newsIds] = await Promise.all([
     getArticleRepo().findAll(),
-    getNewsCategoryIds(),
+    getActiveNewsCategoryIds(),
   ]);
   const news = all
     .filter((a) => a.status === "published" && newsIds.has(a.categoryId))
@@ -72,15 +86,19 @@ export async function listNews(
 }
 
 export async function getArticleBySlug(slug: string): Promise<Article | null> {
-  const art = await getArticleRepo().findBySlug(slug);
+  const [art, activeCatIds] = await Promise.all([
+    getArticleRepo().findBySlug(slug),
+    getActiveArticleCategoryIdSet(),
+  ]);
   if (!art || art.status !== "published") return null;
+  if (art.categoryId && !activeCatIds.has(art.categoryId)) return null;
   return art;
 }
 
 export async function getRelatedNews(excludeId: string, limit = 3): Promise<Article[]> {
   const [all, newsIds] = await Promise.all([
     getArticleRepo().findAll(),
-    getNewsCategoryIds(),
+    getActiveNewsCategoryIds(),
   ]);
   return all
     .filter((a) => a.status === "published" && newsIds.has(a.categoryId) && a.id !== excludeId)
@@ -110,13 +128,19 @@ export async function getFooterIntroLinks(): Promise<
 
 export async function getIntroArticleBySlug(slug: string): Promise<Article | null> {
   const repo = getArticleRepo();
-  const bySlug = await repo.findBySlug(slug);
-  if (bySlug && bySlug.status === "published") return bySlug;
+  const [bySlug, activeCatIds] = await Promise.all([
+    repo.findBySlug(slug),
+    getActiveArticleCategoryIdSet(),
+  ]);
+  if (bySlug && bySlug.status === "published") {
+    if (bySlug.categoryId && !activeCatIds.has(bySlug.categoryId)) return null;
+    return bySlug;
+  }
   const [cats, all] = await Promise.all([
     repo.findAllCategories(),
     repo.findAll(),
   ]);
-  const cat = cats.find((c) => c.slug === slug);
+  const cat = cats.find((c) => c.slug === slug && activeCatIds.has(c.id));
   if (!cat) return null;
   const matched = all.find(
     (a) => a.status === "published" && a.categoryId === cat.id,
@@ -133,7 +157,7 @@ export async function searchArticles(
   if (!needle) return [];
   const [all, newsIds] = await Promise.all([
     getArticleRepo().findAll(),
-    getNewsCategoryIds(),
+    getActiveNewsCategoryIds(),
   ]);
   return all
     .filter((a) => a.status === "published" && newsIds.has(a.categoryId))
@@ -156,11 +180,6 @@ function hasArticleEnContent(enData?: Article["enData"]): boolean {
   );
 }
 
-function hasCategoryEnContent(enData?: ArticleCategory["enData"]): boolean {
-  if (!enData) return false;
-  return Boolean(enData.name.trim() || enData.seo.title.trim());
-}
-
 export async function listAllArticlesAdmin(): Promise<Article[]> {
   const all = await getArticleRepo().findAll();
   return [...all].sort(compareNewsByPriorityThenDate);
@@ -175,7 +194,11 @@ export async function createArticleAdmin(
 ): Promise<{ ok: true; item: Article } | { ok: false; error: string; status: 400 | 409 }> {
   const parsed = createArticleInputSchema.safeParse(rawInput);
   if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? "Dữ liệu bài viết không hợp lệ.", status: 400 };
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu bài viết không hợp lệ.",
+      status: 400,
+    };
   }
   const data = parsed.data;
   if (data.imageUrl && !isSafeImageUrl(data.imageUrl)) {
@@ -188,7 +211,11 @@ export async function createArticleAdmin(
   const repo = getArticleRepo();
   const conflict = await repo.findBySlug(slug);
   if (conflict) {
-    return { ok: false, error: `Đường dẫn "${slug}" đã tồn tại. Vui lòng chọn tiêu đề hoặc đường dẫn khác.`, status: 409 };
+    return {
+      ok: false,
+      error: `Đường dẫn "${slug}" đã tồn tại. Vui lòng chọn tiêu đề hoặc đường dẫn khác.`,
+      status: 409,
+    };
   }
   const cat = await repo.findCategoryById(data.categoryId);
   if (!cat) {
@@ -215,7 +242,11 @@ export async function updateArticleAdmin(
 ): Promise<{ ok: true; item: Article } | { ok: false; error: string; status: 400 | 404 | 409 }> {
   const parsed = updateArticleInputSchema.safeParse(rawPatch);
   if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.", status: 400 };
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.",
+      status: 400,
+    };
   }
   const repo = getArticleRepo();
   const current = await repo.findById(id);
@@ -242,7 +273,11 @@ export async function updateArticleAdmin(
     if (cleanSlug !== current.slug) {
       const conflict = await repo.findBySlug(cleanSlug);
       if (conflict && conflict.id !== id) {
-        return { ok: false, error: `Đường dẫn "${cleanSlug}" đã được sử dụng bởi bài viết khác.`, status: 409 };
+        return {
+          ok: false,
+          error: `Đường dẫn "${cleanSlug}" đã được sử dụng bởi bài viết khác.`,
+          status: 409,
+        };
       }
       patch.slug = cleanSlug;
     }
@@ -268,116 +303,16 @@ export async function deleteArticleAdmin(id: string): Promise<boolean> {
   return getArticleRepo().delete(id);
 }
 
-export async function listAllArticleCategoriesAdmin(): Promise<ArticleCategory[]> {
-  const all = await getArticleRepo().findAllCategories();
-  return [...all].sort((a, b) => {
-    const diff = (a.sortOrder ?? 999) - (b.sortOrder ?? 999);
-    return diff !== 0 ? diff : a.name.localeCompare(b.name, "vi");
+const bulkArticlesActionSchema = z
+  .object({
+    ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 bài viết.").max(100),
+    action: z.enum(["publish", "draft", "delete", "move_category"]),
+    targetCategoryId: z.string().trim().min(1).optional(),
+  })
+  .refine((d) => d.action !== "move_category" || Boolean(d.targetCategoryId), {
+    message: "Vui lòng chọn chuyên mục đích.",
+    path: ["targetCategoryId"],
   });
-}
-
-export async function getArticleCategoryByIdAdmin(id: string): Promise<ArticleCategory | null> {
-  return getArticleRepo().findCategoryById(id);
-}
-
-export async function createArticleCategoryAdmin(
-  rawInput: unknown,
-): Promise<{ ok: true; item: ArticleCategory } | { ok: false; error: string; status: 400 | 409 }> {
-  const parsed = createArticleCategoryInputSchema.safeParse(rawInput);
-  if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? "Dữ liệu chuyên mục không hợp lệ.", status: 400 };
-  }
-  const data = parsed.data;
-  const slug = toVietnameseSlug(data.slug || data.name);
-  if (!slug) return { ok: false, error: "Đường dẫn trang không hợp lệ.", status: 400 };
-  const repo = getArticleRepo();
-  const conflict = await repo.findCategoryBySlug(slug);
-  if (conflict) {
-    return { ok: false, error: `Đường dẫn "${slug}" đã tồn tại.`, status: 409 };
-  }
-  const created = await repo.createCategory({
-    ...data,
-    slug,
-    parentId: data.parentId || null,
-    enStatus: hasCategoryEnContent(data.enData) ? "legacy_import" : "none",
-  });
-  return { ok: true, item: created };
-}
-
-export async function updateArticleCategoryAdmin(
-  id: string,
-  rawPatch: unknown,
-): Promise<{ ok: true; item: ArticleCategory } | { ok: false; error: string; status: 400 | 404 | 409 }> {
-  const parsed = updateArticleCategoryInputSchema.safeParse(rawPatch);
-  if (!parsed.success) {
-    return { ok: false, error: parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.", status: 400 };
-  }
-  const repo = getArticleRepo();
-  const current = await repo.findCategoryById(id);
-  if (!current) return { ok: false, error: "Không tìm thấy chuyên mục.", status: 404 };
-
-  const data = parsed.data;
-  const patch: Parameters<typeof repo.updateCategory>[1] = {};
-  if (data.name !== undefined) patch.name = data.name;
-  if (data.isNewsRoot !== undefined) patch.isNewsRoot = data.isNewsRoot;
-  if (data.sortOrder !== undefined) patch.sortOrder = data.sortOrder;
-  if (data.status !== undefined) patch.status = data.status;
-  if (data.seo !== undefined) patch.seo = data.seo;
-  if (data.slug !== undefined) {
-    const cleanSlug = toVietnameseSlug(data.slug || current.name);
-    if (!cleanSlug) return { ok: false, error: "Đường dẫn trang không hợp lệ.", status: 400 };
-    if (cleanSlug !== current.slug) {
-      const conflict = await repo.findCategoryBySlug(cleanSlug);
-      if (conflict && conflict.id !== id) {
-        return { ok: false, error: `Đường dẫn "${cleanSlug}" đã được sử dụng.`, status: 409 };
-      }
-      patch.slug = cleanSlug;
-    }
-  }
-  if (data.parentId !== undefined) {
-    const nextParentId = data.parentId || null;
-    if (nextParentId === id) {
-      return { ok: false, error: "Chuyên mục không thể là chuyên mục cha của chính nó.", status: 400 };
-    }
-    if (nextParentId) {
-      const allCats = await repo.findAllCategories();
-      let cursor: string | null = nextParentId;
-      const visited = new Set<string>([id]);
-      while (cursor) {
-        if (visited.has(cursor)) {
-          return { ok: false, error: "Không thể chọn chuyên mục con làm chuyên mục cha.", status: 400 };
-        }
-        visited.add(cursor);
-        cursor = allCats.find((c) => c.id === cursor)?.parentId ?? null;
-      }
-    }
-    patch.parentId = nextParentId;
-  }
-  if (data.enData !== undefined) {
-    patch.enData = data.enData;
-    patch.enStatus = hasCategoryEnContent(data.enData) ? "legacy_import" : "none";
-  }
-
-  const updated = await repo.updateCategory(id, patch);
-  if (!updated) return { ok: false, error: "Không tìm thấy chuyên mục.", status: 404 };
-  return { ok: true, item: updated };
-}
-
-export async function deleteArticleCategoryAdmin(
-  id: string,
-): Promise<{ ok: true } | { ok: false; error: string; status: 400 | 404 }> {
-  if (id === "1") {
-    return { ok: false, error: "Không thể xóa chuyên mục gốc Tin tức.", status: 400 };
-  }
-  const deleted = await getArticleRepo().deleteCategory(id);
-  if (!deleted) return { ok: false, error: "Không tìm thấy chuyên mục.", status: 404 };
-  return { ok: true };
-}
-
-const bulkArticlesActionSchema = z.object({
-  ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 bài viết.").max(100),
-  action: z.enum(["publish", "draft", "delete"]),
-});
 
 export async function bulkActionArticlesAdmin(
   rawInput: unknown,
@@ -391,11 +326,22 @@ export async function bulkActionArticlesAdmin(
     };
   }
   const repo = getArticleRepo();
+  let targetCat: ArticleCategory | null = null;
+  if (parsed.data.action === "move_category" && parsed.data.targetCategoryId) {
+    targetCat = await repo.findCategoryById(parsed.data.targetCategoryId);
+    if (!targetCat) {
+      return { ok: false, error: "Chuyên mục đích không tồn tại.", status: 400 };
+    }
+  }
   const uniqueIds = Array.from(new Set(parsed.data.ids));
   let affected = 0;
   for (const id of uniqueIds) {
     if (parsed.data.action === "delete") {
       if (await repo.delete(id)) affected++;
+    } else if (parsed.data.action === "move_category" && targetCat) {
+      if (await repo.update(id, { categoryId: targetCat.id, categorySlug: targetCat.slug })) {
+        affected++;
+      }
     } else {
       const nextStatus = parsed.data.action === "publish" ? "published" : "draft";
       if (await repo.update(id, { status: nextStatus })) affected++;

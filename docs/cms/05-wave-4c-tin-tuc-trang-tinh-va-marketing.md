@@ -11,12 +11,13 @@
   - **Bảo vệ dữ liệu lõi:** chặn xóa chuyên mục gốc `"1"` (`Tin tức`); chặn xóa và đổi `slug` của 3 trang hệ thống (`footer`, `hotline`, `contact`).
   - **Tự chuẩn hóa liên hệ hỗ trợ (`supports/service.ts`):** tự tạo `phoneHref` (`tel:...`) từ `phone` và chuẩn hóa số điện thoại Zalo sang `https://zalo.me/...`.
 - **12 Admin API Route Handlers Zero-Trust (`src/app/api/admin/**`):**
-  - `/api/admin/articles`, `/api/admin/articles/[id]`, `/api/admin/articles/bulk` (thao tác hàng loạt `Hiển thị` / `Ẩn` / `Xóa đã chọn`, tách `article-table-columns.tsx`)
-  - `/api/admin/article-categories`, `/api/admin/article-categories/[id]`
-  - `/api/admin/pages`, `/api/admin/pages/[id]`
-  - `/api/admin/banners`, `/api/admin/banners/[id]`
-  - `/api/admin/partners`, `/api/admin/partners/[id]`
-  - `/api/admin/supports`, `/api/admin/supports/[id]`
+  - `/api/admin/articles`, `/api/admin/articles/[id]`, `/api/admin/articles/bulk` (thao tác hàng loạt `Hiển thị` / `Ẩn` / `Chuyển về Tin tức` / `Xóa đã chọn`, tách `article-table-columns.tsx` & `src/features/articles/category-service.ts`)
+  - `/api/admin/article-categories`, `/api/admin/article-categories/[id]` (chặn xóa `409` kèm `dependencies` khi còn chuyên mục con/bài viết, tự đồng bộ `categorySlug` xuống bài viết khi đổi slug, ẩn chuyên mục tự ẩn bài viết ngoài storefront qua `getActiveArticleCategoryIdSet()`)
+  - `/api/admin/pages`, `/api/admin/pages/[id]`, `/api/admin/pages/bulk` (chặn xóa hàng loạt nếu chọn nhầm 3 trang hệ thống `footer`/`hotline`/`contact`)
+  - `/api/admin/banners`, `/api/admin/banners/[id]`, `/api/admin/banners/bulk`
+  - `/api/admin/partners`, `/api/admin/partners/[id]`, `/api/admin/partners/bulk`
+  - `/api/admin/supports`, `/api/admin/supports/[id]`, `/api/admin/supports/bulk`
+  - Nút **`Lưu & Đóng`** (`<AdminEditorActions>`) cho trang soạn thảo Bài viết và Trang tĩnh; hộp thoại `<AdminDependencyModal>` + `<AdminLinkageBanner>` rõ ràng khi xóa hoặc lọc chuyên mục có bài viết liên kết (kèm nút **`Chuyển về Tin tức`**).
   - 100% kiểm tra `requireAdminApiAuth(request, "editor")`, ghi `recordAuditLog()`, và làm mới cache storefront qua `revalidateStorefrontPaths()`.
 - **Liên kết Storefront mới:**
   - `src/components/pages/static-page-view.tsx`, `src/app/trang/[slug]/page.tsx`, `src/app/en/pages/[slug]/page.tsx` để mọi trang tĩnh tạo mới trong CMS đều mở công khai song ngữ.

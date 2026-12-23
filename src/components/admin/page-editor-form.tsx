@@ -1,11 +1,11 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { StaticPage } from "@/features/pages/schema";
 import { toVietnameseSlug } from "@/lib/slug";
 import { AdminBilingualTabs } from "./admin-bilingual-tabs";
+import { AdminEditorActions } from "./admin-editor-actions";
 import { AdminEditorHeader } from "./admin-editor-header";
 import { AdminSeoBox } from "./admin-seo-box";
 import { useAdminToast } from "./admin-toast";
@@ -39,6 +39,7 @@ export function PageEditorForm({ initialPage = null }: PageEditorFormProps) {
   const [seo, setSeo] = useState(initialPage?.seo ?? EMPTY_SEO);
   const [seoEn, setSeoEn] = useState(initialPage?.enData.seo ?? EMPTY_SEO);
   const [busy, setBusy] = useState(false);
+  const submitModeRef = useRef<"stay" | "close">("close");
 
   const showBranches =
     slug === "footer" ||
@@ -78,14 +79,18 @@ export function PageEditorForm({ initialPage = null }: PageEditorFormProps) {
         setBusy(false);
         return;
       }
-      if (isEdit) {
+      if (submitModeRef.current === "close") {
+        showToast(isEdit ? "Đã cập nhật trang tĩnh." : "Đã tạo trang tĩnh mới.");
+        router.push("/admin/pages");
+        router.refresh();
+      } else if (isEdit) {
         showToast("Đã cập nhật trang tĩnh.");
         setSlug(json.item.slug);
         setBusy(false);
         router.refresh();
       } else {
         showToast("Đã tạo trang tĩnh mới.");
-        router.push("/admin/pages");
+        router.push(`/admin/pages/${json.item.id}`);
         router.refresh();
       }
     } catch {
@@ -103,22 +108,14 @@ export function PageEditorForm({ initialPage = null }: PageEditorFormProps) {
         subtitle="Biên tập nội dung song ngữ Việt – Anh và thông tin hiển thị Google."
         previewHref={previewHref}
         actions={
-          <>
-            <Link
-              href="/admin/pages"
-              className="inline-flex h-10 items-center border border-line-input bg-white px-4 text-[13.5px] font-semibold text-brand-navy transition-colors hover:bg-surface-soft"
-            >
-              Hủy bỏ
-            </Link>
-            <button
-              type="submit"
-              form={FORM_ID}
-              disabled={busy}
-              className="btn-cic min-h-[40px] px-5 py-2 text-[13.5px] disabled:opacity-50"
-            >
-              {busy ? "Đang lưu..." : isEdit ? "Lưu thay đổi" : "Tạo trang tĩnh"}
-            </button>
-          </>
+          <AdminEditorActions
+            cancelHref="/admin/pages"
+            formId={FORM_ID}
+            busy={busy}
+            primaryLabel={isEdit ? "Lưu thay đổi" : "Tạo trang tĩnh"}
+            onSaveAndClose={() => { submitModeRef.current = "close"; }}
+            onSaveStay={() => { submitModeRef.current = "stay"; }}
+          />
         }
       />
 

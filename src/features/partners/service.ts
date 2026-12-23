@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import { compareByPriorityAndRecency } from "@/lib/types";
 import { getPartnerRepo } from "@/lib/repo-factory";
 import { isSafeImageUrl, isSafeLinkUrl } from "@/lib/sanitize-html";
@@ -75,4 +76,34 @@ export async function updatePartnerAdmin(
 
 export async function deletePartnerAdmin(id: string): Promise<boolean> {
   return getPartnerRepo().delete(id);
+}
+
+const bulkPartnersActionSchema = z.object({
+  ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 đối tác.").max(100),
+  action: z.enum(["publish", "draft", "delete"]),
+});
+
+export async function bulkActionPartnersAdmin(
+  rawInput: unknown,
+): Promise<{ ok: true; affected: number } | { ok: false; error: string; status: 400 }> {
+  const parsed = bulkPartnersActionSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu thao tác hàng loạt không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getPartnerRepo();
+  const uniqueIds = Array.from(new Set(parsed.data.ids));
+  let affected = 0;
+  for (const id of uniqueIds) {
+    if (parsed.data.action === "delete") {
+      if (await repo.delete(id)) affected++;
+    } else {
+      const status = parsed.data.action === "publish" ? "published" : "draft";
+      if (await repo.update(id, { status })) affected++;
+    }
+  }
+  return { ok: true, affected };
 }

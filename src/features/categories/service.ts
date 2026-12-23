@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import { compareByPriorityAndRecency } from "@/lib/types";
 import { getCategoryRepo, getProductRepo } from "@/lib/repo-factory";
 import { sanitizeHtml } from "@/lib/sanitize-html";
@@ -10,6 +11,90 @@ import {
   type MenuCategoryNode,
   type MenuProductLink,
 } from "./schema";
+
+export interface DependencyLinkItem {
+  id: string;
+  name: string;
+  slug: string;
+  href: string;
+}
+
+export interface CategoryDependencies {
+  children: DependencyLinkItem[];
+  products: DependencyLinkItem[];
+}
+
+export interface BlockedCategoryDelete {
+  id: string;
+  name: string;
+  error: string;
+  dependencies: CategoryDependencies;
+}
+
+/**
+ * Returns IDs of all published categories whose entire ancestor chain is also published.
+ */
+export async function getActiveCategoryIdSet(): Promise<Set<string>> {
+  const all = await getCategoryRepo().findAll();
+  const byId = new Map(all.map((c) => [c.id, c]));
+  const active = new Set<string>();
+
+  for (const cat of all) {
+    if (cat.status !== "published") continue;
+    let cursor: Category | undefined = cat;
+    const visited = new Set<string>();
+    let ok = true;
+    while (cursor) {
+      if (visited.has(cursor.id)) {
+        ok = false;
+        break;
+      }
+      visited.add(cursor.id);
+      if (cursor.status !== "published") {
+        ok = false;
+        break;
+      }
+      cursor = cursor.parentId ? byId.get(cursor.parentId) : undefined;
+    }
+    if (ok) active.add(cat.id);
+  }
+  return active;
+}
+
+export async function getCategoryDependenciesAdmin(
+  id: string,
+): Promise<CategoryDependencies> {
+  const [allCats, allProducts] = await Promise.all([
+    getCategoryRepo().findAll(),
+    getProductRepo().findAll(),
+  ]);
+  const children = allCats
+    .filter((c) => c.parentId === id)
+    .sort((a, b) => a.name.localeCompare(b.name, "vi"))
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      slug: c.slug,
+      href: `/admin/categories/${c.id}`,
+    }));
+  const products = allProducts
+    .filter((p) => p.categoryId === id)
+    .sort((a, b) => a.name.localeCompare(b.name, "vi"))
+    .map((p) => ({
+      id: p.id,
+      name: p.name,
+      slug: p.slug,
+      href: `/admin/products/${p.id}`,
+    }));
+  return { children, products };
+}
+
+function formatCategoryBlockMessage(deps: CategoryDependencies): string {
+  const parts: string[] = [];
+  if (deps.children.length > 0) parts.push(`${deps.children.length} danh mục con`);
+  if (deps.products.length > 0) parts.push(`${deps.products.length} sản phẩm`);
+  return `Không thể xóa vì danh mục đang liên kết với ${parts.join(" và ")}. Vui lòng gỡ liên kết trước.`;
+}
 
 export async function listPublishedCategories(): Promise<Category[]> {
   const all = await getCategoryRepo().findAll();
@@ -251,9 +336,102 @@ export async function updateCategoryAdmin(
   if (!updated) {
     return { ok: false, error: "Không tìm thấy danh mục.", status: 404 };
   }
+
+  // Sync category_slug onto all directly linked products when category slug changes
+  if (patch.slug && patch.slug !== current.slug) {
+    const productRepo = getProductRepo();
+    const allProducts = await productRepo.findAll();
+    const linked = allProducts.filter((p) => p.categoryId === id);
+    for (const p of linked) {
+      await productRepo.update(p.id, { categorySlug: patch.slug });
+    }
+  }
+
   return { ok: true, item: updated };
 }
 
-export async function deleteCategoryAdmin(id: string): Promise<boolean> {
-  return getCategoryRepo().delete(id);
+export async function deleteCategoryAdmin(
+  id: string,
+): Promise<
+  | { ok: true }
+  | { ok: false; status: 404; error: string }
+  | { ok: false; status: 409; error: string; dependencies: CategoryDependencies }
+> {
+  const repo = getCategoryRepo();
+  const existing = await repo.findById(id);
+  if (!existing) {
+    return { ok: false, status: 404, error: "Không tìm thấy danh mục." };
+  }
+
+  const dependencies = await getCategoryDependenciesAdmin(id);
+  if (dependencies.children.length > 0 || dependencies.products.length > 0) {
+    return {
+      ok: false,
+      status: 409,
+      error: formatCategoryBlockMessage(dependencies),
+      dependencies,
+    };
+  }
+
+  await repo.delete(id);
+  return { ok: true };
+}
+
+const bulkCategoriesActionSchema = z.object({
+  ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 danh mục.").max(100),
+  action: z.enum(["publish", "draft", "delete"]),
+});
+
+export async function bulkActionCategoriesAdmin(
+  rawInput: unknown,
+): Promise<
+  | { ok: true; affected: number; blocked: BlockedCategoryDelete[] }
+  | { ok: false; status: 400; error: string }
+  | { ok: false; status: 409; error: string; blocked: BlockedCategoryDelete[] }
+> {
+  const parsed = bulkCategoriesActionSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      status: 400,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu thao tác hàng loạt không hợp lệ.",
+    };
+  }
+
+  const repo = getCategoryRepo();
+  const uniqueIds = Array.from(new Set(parsed.data.ids));
+  let affected = 0;
+  const blocked: BlockedCategoryDelete[] = [];
+
+  for (const id of uniqueIds) {
+    if (parsed.data.action === "delete") {
+      const cat = await repo.findById(id);
+      if (!cat) continue;
+      const res = await deleteCategoryAdmin(id);
+      if (res.ok) {
+        affected++;
+      } else if (res.status === 409) {
+        blocked.push({
+          id,
+          name: cat.name,
+          error: res.error,
+          dependencies: res.dependencies,
+        });
+      }
+    } else {
+      const status = parsed.data.action === "publish" ? "published" : "draft";
+      if (await repo.update(id, { status })) affected++;
+    }
+  }
+
+  if (parsed.data.action === "delete" && affected === 0 && blocked.length > 0) {
+    return {
+      ok: false,
+      status: 409,
+      error: blocked[0].error,
+      blocked,
+    };
+  }
+
+  return { ok: true, affected, blocked };
 }

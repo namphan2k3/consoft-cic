@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { ExternalLink, Unlink } from "lucide-react";
 import type { Category } from "@/features/categories/schema";
 import { toVietnameseSlug } from "@/lib/slug";
 import { AdminBilingualTabs } from "./admin-bilingual-tabs";
+import { AdminEditorActions } from "./admin-editor-actions";
 import { AdminEditorHeader } from "./admin-editor-header";
 import { AdminImageField } from "./admin-image-field";
 import { AdminSeoBox } from "./admin-seo-box";
@@ -68,6 +70,7 @@ export function CategoryEditorForm({
   const [seo, setSeo] = useState(initialCategory?.seo ?? EMPTY_SEO);
   const [seoEn, setSeoEn] = useState(initialCategory?.enData.seo ?? EMPTY_SEO);
   const [busy, setBusy] = useState(false);
+  const submitModeRef = useRef<"stay" | "close">("close");
 
   const parentOptions = useMemo(() => {
     const blocked = initialCategory
@@ -119,14 +122,18 @@ export function CategoryEditorForm({
         setBusy(false);
         return;
       }
-      if (isEdit) {
+      if (submitModeRef.current === "close") {
+        showToast(isEdit ? "Đã cập nhật danh mục." : "Đã thêm danh mục mới.");
+        router.push("/admin/categories");
+        router.refresh();
+      } else if (isEdit) {
         showToast("Đã cập nhật danh mục.");
         setSlug(json.item.slug);
         setBusy(false);
         router.refresh();
       } else {
         showToast("Đã thêm danh mục mới.");
-        router.push("/admin/categories");
+        router.push(`/admin/categories/${json.item.id}`);
         router.refresh();
       }
     } catch {
@@ -150,26 +157,14 @@ export function CategoryEditorForm({
           initialCategory ? `/san-pham/${initialCategory.slug}` : undefined
         }
         actions={
-          <>
-            <Link
-              href="/admin/categories"
-              className="inline-flex h-10 items-center border border-line-input bg-white px-4 text-[13.5px] font-semibold text-brand-navy transition-colors hover:bg-surface-soft"
-            >
-              Hủy bỏ
-            </Link>
-            <button
-              type="submit"
-              form={FORM_ID}
-              disabled={busy}
-              className="btn-cic min-h-[40px] px-5 py-2 text-[13.5px] disabled:opacity-50"
-            >
-              {busy
-                ? "Đang lưu..."
-                : isEdit
-                  ? "Lưu thay đổi"
-                  : "Tạo danh mục"}
-            </button>
-          </>
+          <AdminEditorActions
+            cancelHref="/admin/categories"
+            formId={FORM_ID}
+            busy={busy}
+            primaryLabel={isEdit ? "Lưu thay đổi" : "Tạo danh mục"}
+            onSaveAndClose={() => { submitModeRef.current = "close"; }}
+            onSaveStay={() => { submitModeRef.current = "stay"; }}
+          />
         }
       />
 
@@ -313,9 +308,30 @@ export function CategoryEditorForm({
             </div>
 
             <div>
-              <label className="mb-1 block text-[12.5px] font-bold text-brand-navy">
-                Thuộc danh mục cha
-              </label>
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <label className="block text-[12.5px] font-bold text-brand-navy">
+                  Thuộc danh mục cha
+                </label>
+                {parentId && (
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/admin/categories/${parentId}`}
+                      className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-brand-primary hover:underline"
+                    >
+                      <span>Mở</span>
+                      <ExternalLink className="h-3 w-3" />
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setParentId("")}
+                      className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-amber-800 hover:underline"
+                    >
+                      <Unlink className="h-3 w-3" />
+                      <span>Gỡ liên kết</span>
+                    </button>
+                  </div>
+                )}
+              </div>
               <select
                 value={parentId}
                 onChange={(e) => setParentId(e.target.value)}

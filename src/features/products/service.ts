@@ -4,7 +4,10 @@ import { normalizeVietnameseSearch, type Locale } from "@/lib/types";
 import { getCategoryRepo, getProductRepo } from "@/lib/repo-factory";
 import { normalizeVideoEmbedInput, sanitizeHtml } from "@/lib/sanitize-html";
 import { toVietnameseSlug } from "@/lib/slug";
-import { getDescendantCategoryIds } from "@/features/categories/service";
+import {
+  getActiveCategoryIdSet,
+  getDescendantCategoryIds,
+} from "@/features/categories/service";
 import {
   createProductFeatureInputSchema,
   createProductInputSchema,
@@ -26,8 +29,17 @@ function compareCatalogOrder<
 }
 
 export async function listPublishedProducts(): Promise<Product[]> {
-  const all = await getProductRepo().findAll();
-  return all.filter((p) => p.status === "published").sort(compareCatalogOrder);
+  const [all, activeCatIds] = await Promise.all([
+    getProductRepo().findAll(),
+    getActiveCategoryIdSet(),
+  ]);
+  return all
+    .filter(
+      (p) =>
+        p.status === "published" &&
+        (!p.categoryId || p.categoryId === "0" || activeCatIds.has(p.categoryId)),
+    )
+    .sort(compareCatalogOrder);
 }
 
 /**
@@ -56,8 +68,14 @@ export async function getProductDetailWithFeatures(slug: string): Promise<{
   related: Product[];
 } | null> {
   const repo = getProductRepo();
-  const product = await repo.findBySlug(slug);
+  const [product, activeCatIds] = await Promise.all([
+    repo.findBySlug(slug),
+    getActiveCategoryIdSet(),
+  ]);
   if (!product || product.status !== "published") return null;
+  if (product.categoryId && product.categoryId !== "0" && !activeCatIds.has(product.categoryId)) {
+    return null;
+  }
 
   const [rawFeatures, all] = await Promise.all([
     repo.findFeaturesByProductId(product.id),
@@ -364,7 +382,7 @@ export async function deleteProductFeatureAdmin(
 
 const bulkProductsActionSchema = z.object({
   ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 sản phẩm.").max(100),
-  action: z.enum(["publish", "draft", "delete"]),
+  action: z.enum(["publish", "draft", "delete", "unlink_category"]),
 });
 
 export async function bulkActionProductsAdmin(
@@ -384,6 +402,8 @@ export async function bulkActionProductsAdmin(
   for (const id of uniqueIds) {
     if (parsed.data.action === "delete") {
       if (await repo.delete(id)) affected++;
+    } else if (parsed.data.action === "unlink_category") {
+      if (await repo.update(id, { categoryId: null, categorySlug: "sp-khac" })) affected++;
     } else {
       const nextStatus = parsed.data.action === "publish" ? "published" : "draft";
       if (await repo.update(id, { status: nextStatus })) affected++;

@@ -6,6 +6,7 @@ import type { ColumnDef } from "@tanstack/react-table";
 import { ExternalLink, Handshake, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Partner } from "@/features/partners/schema";
 import { normalizeVietnameseText } from "@/lib/admin-labels";
+import { AdminBulkActionBar } from "./admin-bulk-action-bar";
 import { AdminConfirmDialog } from "./admin-confirm-dialog";
 import { AdminDataTable } from "./admin-data-table";
 import { AdminOrderInput } from "./admin-order-input";
@@ -19,6 +20,9 @@ export function PartnersManager({ initialPartners }: { initialPartners: Partner[
   const [items, setItems] = useState<Partner[]>(initialPartners);
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
+  const [bulkBusy, setBulkBusy] = useState(false);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Partner | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -60,6 +64,36 @@ export function PartnersManager({ initialPartners }: { initialPartners: Partner[
     }
   };
 
+  const handleBulkAction = async (action: "publish" | "draft" | "delete") => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+    setBulkBusy(true);
+    try {
+      const res = await fetch("/api/admin/partners/bulk", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ids, action }),
+      });
+      const json = (await res.json()) as { ok?: boolean; affected?: number; error?: string };
+      if (!res.ok || !json.ok) throw new Error(json.error ?? "Thao tác hàng loạt thất bại.");
+      const idSet = new Set(ids);
+      if (action === "delete") {
+        setItems((cur) => cur.filter((x) => !idSet.has(x.id)));
+        setBulkDeleteOpen(false);
+        showToast(`Đã xóa ${json.affected ?? ids.length} đối tác.`);
+      } else {
+        const status = action === "publish" ? "published" : "draft";
+        setItems((cur) => cur.map((x) => (idSet.has(x.id) ? { ...x, status } : x)));
+        showToast(`Đã chuyển ${json.affected ?? ids.length} đối tác sang ${status === "published" ? "Đang hiển thị" : "Đang ẩn"}.`);
+      }
+      setSelectedIds(new Set());
+    } catch (err) {
+      showToast(err instanceof Error ? err.message : "Lỗi thao tác hàng loạt.", "error");
+    } finally {
+      setBulkBusy(false);
+    }
+  };
+
   const confirmDelete = async () => {
     if (!deleteTarget) return;
     setDeleting(true);
@@ -68,6 +102,7 @@ export function PartnersManager({ initialPartners }: { initialPartners: Partner[
       const json = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !json.ok) throw new Error(json.error ?? "Không thể xóa đối tác.");
       setItems((cur) => cur.filter((x) => x.id !== deleteTarget.id));
+      setSelectedIds((prev) => { const n = new Set(prev); n.delete(deleteTarget.id); return n; });
       showToast(`Đã xóa "${deleteTarget.name}".`);
       setDeleteTarget(null);
     } catch (err) {
@@ -208,6 +243,21 @@ export function PartnersManager({ initialPartners }: { initialPartners: Partner[
         searchValue={search}
         onSearchChange={setSearch}
         searchPlaceholder="Tìm theo tên hoặc website..."
+        getRowId={(p) => p.id}
+        selectedIds={selectedIds}
+        onSelectionChange={setSelectedIds}
+        bulkBar={
+          <AdminBulkActionBar
+            selectedCount={selectedIds.size}
+            busy={bulkBusy}
+            onClear={() => setSelectedIds(new Set())}
+            actions={[
+              { label: "Hiển thị", onClick: () => void handleBulkAction("publish") },
+              { label: "Ẩn", onClick: () => void handleBulkAction("draft") },
+              { label: "Xóa đã chọn", danger: true, onClick: () => setBulkDeleteOpen(true) },
+            ]}
+          />
+        }
         toolbarExtra={
           <select
             aria-label="Lọc theo trạng thái"
@@ -284,6 +334,15 @@ export function PartnersManager({ initialPartners }: { initialPartners: Partner[
         busy={deleting}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void confirmDelete()}
+      />
+
+      <AdminConfirmDialog
+        open={bulkDeleteOpen}
+        title={`Xóa ${selectedIds.size} đối tác đã chọn?`}
+        description="Toàn bộ logo đối tác đang chọn sẽ bị xóa vĩnh viễn."
+        busy={bulkBusy}
+        onCancel={() => setBulkDeleteOpen(false)}
+        onConfirm={() => void handleBulkAction("delete")}
       />
     </div>
   );

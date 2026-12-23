@@ -54,10 +54,12 @@ export async function PATCH(
   });
 
   revalidateStorefrontPaths([
+    "/",
     "/san-pham",
     `/san-pham/${result.item.slug}`,
     "/en/products",
     `/en/products/${result.item.slug}`,
+    "/tim-kiem",
   ]);
 
   return NextResponse.json({ ok: true, item: result.item });
@@ -71,9 +73,14 @@ export async function DELETE(
   if (!auth.ok) return auth.response;
 
   const existing = await getCategoryByIdAdmin(context.params.id);
-  const deleted = await deleteCategoryAdmin(context.params.id);
-  if (!deleted) {
-    return NextResponse.json({ ok: false, error: "Không tìm thấy danh mục." }, { status: 404 });
+  const result = await deleteCategoryAdmin(context.params.id);
+  if (!result.ok) {
+    return NextResponse.json(
+      result.status === 409
+        ? { ok: false, error: result.error, dependencies: result.dependencies }
+        : { ok: false, error: result.error },
+      { status: result.status },
+    );
   }
 
   await recordAuditLog({
@@ -85,6 +92,6 @@ export async function DELETE(
     details: existing ? { name: existing.name, slug: existing.slug } : {},
   });
 
-  revalidateStorefrontPaths(["/san-pham", "/en/products"]);
+  revalidateStorefrontPaths(["/", "/san-pham", "/en/products", "/tim-kiem"]);
   return NextResponse.json({ ok: true, id: context.params.id });
 }

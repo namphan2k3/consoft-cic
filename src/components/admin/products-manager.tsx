@@ -2,13 +2,15 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Layers, Pencil, Plus, Trash2 } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Layers, Pencil, Plus, Trash2, Unlink } from "lucide-react";
 import type { Category } from "@/features/categories/schema";
 import type { Product } from "@/features/products/schema";
 import { normalizeVietnameseText } from "@/lib/admin-labels";
 import { AdminBulkActionBar } from "./admin-bulk-action-bar";
 import { AdminConfirmDialog } from "./admin-confirm-dialog";
 import { AdminDataTable } from "./admin-data-table";
+import { AdminLinkageBanner } from "./admin-linkage-banner";
 import { AdminOrderInput } from "./admin-order-input";
 import { AdminPageHeader } from "./admin-page-header";
 import { AdminStatusToggle } from "./admin-status-badge";
@@ -18,14 +20,17 @@ import { buildProductColumns } from "./product-table-columns";
 export function ProductsManager({
   initialProducts,
   categories,
+  initialCategoryFilter = "all",
 }: {
   initialProducts: Product[];
   categories: Category[];
+  initialCategoryFilter?: string;
 }) {
+  const router = useRouter();
   const { showToast } = useAdminToast();
   const [items, setItems] = useState<Product[]>(initialProducts);
   const [search, setSearch] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState(initialCategoryFilter);
   const [featuredFilter, setFeaturedFilter] = useState<"all" | "featured">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
@@ -53,7 +58,7 @@ export function ProductsManager({
 
   const patchProduct = async (
     prod: Product,
-    patch: Partial<Pick<Product, "status" | "sortOrder" | "isFeaturedHome">>,
+    patch: Partial<Pick<Product, "status" | "sortOrder" | "isFeaturedHome" | "categoryId">>,
     msg: string,
   ) => {
     const prev = items;
@@ -103,8 +108,11 @@ export function ProductsManager({
     }
   };
 
-  const handleBulkAction = async (action: "publish" | "draft" | "delete") => {
-    const ids = Array.from(selectedIds);
+  const handleBulkAction = async (
+    action: "publish" | "draft" | "delete" | "unlink_category",
+    explicitIds?: string[],
+  ) => {
+    const ids = explicitIds ?? Array.from(selectedIds);
     if (ids.length === 0) return;
     setBulkBusy(true);
     try {
@@ -120,12 +128,18 @@ export function ProductsManager({
         setItems((cur) => cur.filter((x) => !idSet.has(x.id)));
         setBulkDeleteOpen(false);
         showToast(`Đã xóa ${json.affected ?? ids.length} sản phẩm.`);
+      } else if (action === "unlink_category") {
+        setItems((cur) =>
+          cur.map((x) => (idSet.has(x.id) ? { ...x, categoryId: "0", categorySlug: "sp-khac" } : x)),
+        );
+        showToast(`Đã gỡ ${json.affected ?? ids.length} sản phẩm khỏi danh mục.`);
       } else {
         const status = action === "publish" ? "published" : "draft";
         setItems((cur) => cur.map((x) => (idSet.has(x.id) ? { ...x, status } : x)));
         showToast(`Đã chuyển ${json.affected ?? ids.length} sản phẩm sang ${status === "published" ? "Đang hiển thị" : "Đang ẩn"}.`);
       }
       setSelectedIds(new Set());
+      router.refresh();
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Lỗi thao tác hàng loạt.", "error");
     } finally {
@@ -133,10 +147,16 @@ export function ProductsManager({
     }
   };
 
+  const activeCategory =
+    categoryFilter !== "all" ? categories.find((c) => c.id === categoryFilter) ?? null : null;
+
   const columns = buildProductColumns({
     categoryNameById,
     busyId,
+    activeCategoryId: activeCategory?.id ?? null,
     onPatch: (prod, patch, msg) => void patchProduct(prod, patch, msg),
+    onUnlinkCategory: (prod) =>
+      void patchProduct(prod, { categoryId: "0" }, `Đã gỡ "${prod.name}" khỏi danh mục.`),
     onDelete: (prod) => setDeleteTarget(prod),
   });
 
@@ -156,6 +176,27 @@ export function ProductsManager({
         }
       />
 
+      {activeCategory && (
+        <AdminLinkageBanner
+          message={`Đang lọc ${filtered.length} sản phẩm liên kết với danh mục “${activeCategory.name}”`}
+          count={filtered.length}
+          unlinkLabel="Gỡ tất cả khỏi danh mục này"
+          busy={bulkBusy}
+          backHref="/admin/categories"
+          backLabel="Về danh mục"
+          onUnlinkAll={() =>
+            void handleBulkAction(
+              "unlink_category",
+              filtered.map((p) => p.id),
+            )
+          }
+          onClearFilter={() => {
+            setCategoryFilter("all");
+            router.replace("/admin/products");
+          }}
+        />
+      )}
+
       <AdminDataTable
         data={filtered}
         columns={columns}
@@ -173,6 +214,9 @@ export function ProductsManager({
             actions={[
               { label: "Hiển thị", onClick: () => void handleBulkAction("publish") },
               { label: "Ẩn", onClick: () => void handleBulkAction("draft") },
+              ...(activeCategory
+                ? [{ label: "Gỡ khỏi danh mục", onClick: () => void handleBulkAction("unlink_category") }]
+                : []),
               { label: "Xóa đã chọn", danger: true, onClick: () => setBulkDeleteOpen(true) },
             ]}
           />
@@ -241,6 +285,16 @@ export function ProductsManager({
                 }
               />
               <div className="flex items-center gap-1.5">
+                {activeCategory && p.categoryId === activeCategory.id && (
+                  <button
+                    type="button"
+                    onClick={() => void patchProduct(p, { categoryId: "0" }, `Đã gỡ "${p.name}" khỏi danh mục.`)}
+                    className="inline-flex h-8 items-center gap-1 border border-amber-400 bg-amber-50 px-2 text-[12px] font-semibold text-amber-800"
+                  >
+                    <Unlink className="h-3.5 w-3.5" />
+                    <span>Gỡ DM</span>
+                  </button>
+                )}
                 <Link
                   href={`/admin/products/${p.id}/features`}
                   className="inline-flex h-8 items-center gap-1 border border-line px-2.5 text-[12px] font-semibold text-brand-primary"

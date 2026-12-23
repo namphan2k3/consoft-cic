@@ -23,6 +23,7 @@
   - `/admin` (KPI tổng quan + 8 leads mới nhất)
   - `/admin/leads` (Tạo mới, tìm kiếm/lọc loại + trạng thái, đổi nhanh trạng thái bằng **Atomic Partial PATCH** có rollback, **chọn nhiều dòng thao tác hàng loạt** — Đang xử lý / Hoàn thành / Thư rác / Xóa đã chọn qua `POST /api/admin/leads/bulk`, xem/sửa chi tiết, xóa có xác nhận, xuất CSV chống formula injection).
   - **Badge `"Yêu cầu mới"` thời gian thực:** `src/app/admin/(workspace)/layout.tsx` truy vấn `countNewLeads()` truyền xuống `AdminWorkspaceShell`, hiển thị số lượng `status = 'new'` ở cả thanh menu trái (`Yêu cầu khách hàng`) và thanh tiêu đề trên mọi màn hình `/admin/**`. Tự đồng bộ lại qua `router.refresh()` sau mọi thao tác đổi trạng thái/thêm/xóa trên `/admin/leads`.
+  - **Tự đánh dấu đang xử lý khi mở xem chi tiết:** bấm nút **Xem & Sửa** trên yêu cầu có trạng thái `Mới` tự động chuyển sang `Đang xử lý` (gọi Atomic Partial PATCH và trừ ngay badge ở cả Sidebar & Header), vẫn có thể đổi lại `Mới` bên trong hộp thoại nếu chưa kịp liên hệ.
 
 ## 2. API Routes
 | Method & Path | Quyền tối thiểu | Chức năng |

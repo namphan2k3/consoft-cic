@@ -8,9 +8,9 @@ export async function POST(request: Request) {
   const auth = await requireAdminApiAuth(request, "editor");
   if (!auth.ok) return auth.response;
 
-  let body: { action?: string; ids?: string[] };
+  let body: { action?: string; ids?: string[]; targetCategoryId?: string };
   try {
-    body = (await request.json()) as { action?: string; ids?: string[] };
+    body = (await request.json()) as { action?: string; ids?: string[]; targetCategoryId?: string };
   } catch {
     return NextResponse.json({ ok: false, error: "Dữ liệu gửi lên không hợp lệ." }, { status: 400 });
   }

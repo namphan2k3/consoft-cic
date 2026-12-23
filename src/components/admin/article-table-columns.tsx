@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { ColumnDef } from "@tanstack/react-table";
-import { ExternalLink, Pencil, Trash2 } from "lucide-react";
+import { ExternalLink, Pencil, Trash2, Unlink } from "lucide-react";
 import type { Article, ArticleCategory } from "@/features/articles/schema";
 import { formatAdminDate } from "@/lib/admin-labels";
 import { AdminOrderInput } from "./admin-order-input";
@@ -11,20 +11,24 @@ import { AdminStatusToggle } from "./admin-status-badge";
 interface BuildArticleColumnsParams {
   catById: Map<string, ArticleCategory>;
   busyId: string | null;
+  activeCategoryId: string | null;
   getPublicHref: (a: Article) => string;
   onPatch: (
     item: Article,
-    patch: Partial<Pick<Article, "status" | "sortOrder">>,
+    patch: Partial<Pick<Article, "status" | "sortOrder" | "categoryId">>,
     msg: string,
   ) => void;
+  onMoveToNews: (a: Article) => void;
   onDelete: (a: Article) => void;
 }
 
 export function buildArticleColumns({
   catById,
   busyId,
+  activeCategoryId,
   getPublicHref,
   onPatch,
+  onMoveToNews,
   onDelete,
 }: BuildArticleColumnsParams): ColumnDef<Article, unknown>[] {
   return [
@@ -123,6 +127,18 @@ export function buildArticleColumns({
         const a = row.original;
         return (
           <div className="flex items-center gap-1">
+            {activeCategoryId && activeCategoryId !== "1" && a.categoryId === activeCategoryId && (
+              <button
+                type="button"
+                disabled={busyId === a.id}
+                title="Chuyển về Tin tức"
+                aria-label={`Chuyển ${a.title} về Tin tức`}
+                onClick={() => onMoveToNews(a)}
+                className="flex h-8 w-8 items-center justify-center border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+              >
+                <Unlink className="h-4 w-4" />
+              </button>
+            )}
             <Link
               href={`/admin/articles/${a.id}`}
               title="Sửa bài viết"

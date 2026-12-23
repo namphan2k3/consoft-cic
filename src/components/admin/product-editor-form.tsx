@@ -1,12 +1,12 @@
 "use client";
 
-import { useMemo, useState, type FormEvent } from "react";
-import Link from "next/link";
+import { useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { Category } from "@/features/categories/schema";
 import type { Product, ProductDocument } from "@/features/products/schema";
 import { toVietnameseSlug } from "@/lib/slug";
 import { AdminBilingualTabs } from "./admin-bilingual-tabs";
+import { AdminEditorActions } from "./admin-editor-actions";
 import { AdminEditorHeader } from "./admin-editor-header";
 import { AdminSeoBox } from "./admin-seo-box";
 import { useAdminToast } from "./admin-toast";
@@ -92,6 +92,7 @@ export function ProductEditorForm({
   const [seo, setSeo] = useState(initialProduct?.seo ?? EMPTY_SEO);
   const [seoEn, setSeoEn] = useState(initialProduct?.enData.seo ?? EMPTY_SEO);
   const [busy, setBusy] = useState(false);
+  const submitModeRef = useRef<"stay" | "close">("stay");
 
   const sortedCategories = useMemo(
     () => [...categories].sort((a, b) => a.name.localeCompare(b.name, "vi")),
@@ -151,7 +152,11 @@ export function ProductEditorForm({
         setBusy(false);
         return;
       }
-      if (isEdit) {
+      if (submitModeRef.current === "close") {
+        showToast(isEdit ? "Đã cập nhật sản phẩm." : "Đã thêm sản phẩm mới.");
+        router.push("/admin/products");
+        router.refresh();
+      } else if (isEdit) {
         showToast("Đã cập nhật sản phẩm.");
         setSlug(json.item.slug);
         setBusy(false);
@@ -201,26 +206,14 @@ export function ProductEditorForm({
             : undefined
         }
         actions={
-          <>
-            <Link
-              href="/admin/products"
-              className="inline-flex h-10 items-center border border-line-input bg-white px-4 text-[13.5px] font-semibold text-brand-navy transition-colors hover:bg-surface-soft"
-            >
-              Hủy bỏ
-            </Link>
-            <button
-              type="submit"
-              form={FORM_ID}
-              disabled={busy}
-              className="btn-cic min-h-[40px] px-5 py-2 text-[13.5px] disabled:opacity-50"
-            >
-              {busy
-                ? "Đang lưu..."
-                : isEdit
-                  ? "Lưu thay đổi"
-                  : "Tạo sản phẩm"}
-            </button>
-          </>
+          <AdminEditorActions
+            cancelHref="/admin/products"
+            formId={FORM_ID}
+            busy={busy}
+            primaryLabel={isEdit ? "Lưu thay đổi" : "Tạo sản phẩm"}
+            onSaveAndClose={() => { submitModeRef.current = "close"; }}
+            onSaveStay={() => { submitModeRef.current = "stay"; }}
+          />
         }
       />
 

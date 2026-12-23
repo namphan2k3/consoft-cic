@@ -174,13 +174,25 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
     showToast(`Đã xuất ${filtered.length} dòng ra file Excel (CSV).`);
   };
 
+  const handleOpenLead = (lead: Lead) => {
+    if (lead.status === "new") {
+      const updated = { ...lead, status: "processing" as const };
+      setEditingLead(updated);
+      setModalOpen(true);
+      void handleQuickStatus(
+        lead,
+        "processing",
+      );
+      return;
+    }
+    setEditingLead(lead);
+    setModalOpen(true);
+  };
+
   const columns = buildLeadColumns({
     patchingId,
     onQuickStatus: (lead, nextStatus) => void handleQuickStatus(lead, nextStatus),
-    onEdit: (lead) => {
-      setEditingLead(lead);
-      setModalOpen(true);
-    },
+    onEdit: handleOpenLead,
     onDelete: (lead) => setDeleteTarget(lead),
   });
 
@@ -299,10 +311,7 @@ export function LeadsManager({ initialLeads }: { initialLeads: Lead[] }) {
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
-                  onClick={() => {
-                    setEditingLead(l);
-                    setModalOpen(true);
-                  }}
+                  onClick={() => handleOpenLead(l)}
                   className="inline-flex h-8 items-center gap-1 border border-line px-2.5 text-[12px] font-semibold text-brand-navy hover:border-brand-primary"
                 >
                   <Eye className="h-3.5 w-3.5" />

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ColumnDef } from "@tanstack/react-table";
-import { ExternalLink, Layers, Package, Pencil, Star, Trash2 } from "lucide-react";
+import { ExternalLink, Layers, Package, Pencil, Star, Trash2, Unlink } from "lucide-react";
 import type { Product } from "@/features/products/schema";
 import { AdminOrderInput } from "./admin-order-input";
 import { AdminStatusToggle } from "./admin-status-badge";
@@ -11,18 +11,22 @@ import { AdminStatusToggle } from "./admin-status-badge";
 interface BuildProductColumnsParams {
   categoryNameById: Map<string, string>;
   busyId: string | null;
+  activeCategoryId: string | null;
   onPatch: (
     prod: Product,
-    patch: Partial<Pick<Product, "status" | "sortOrder" | "isFeaturedHome">>,
+    patch: Partial<Pick<Product, "status" | "sortOrder" | "isFeaturedHome" | "categoryId">>,
     msg: string,
   ) => void;
+  onUnlinkCategory: (prod: Product) => void;
   onDelete: (prod: Product) => void;
 }
 
 export function buildProductColumns({
   categoryNameById,
   busyId,
+  activeCategoryId,
   onPatch,
+  onUnlinkCategory,
   onDelete,
 }: BuildProductColumnsParams): ColumnDef<Product, unknown>[] {
   return [
@@ -145,6 +149,18 @@ export function buildProductColumns({
         const p = row.original;
         return (
           <div className="flex items-center gap-1">
+            {activeCategoryId && p.categoryId === activeCategoryId && (
+              <button
+                type="button"
+                disabled={busyId === p.id}
+                title="Gỡ khỏi danh mục"
+                aria-label={`Gỡ ${p.name} khỏi danh mục`}
+                onClick={() => onUnlinkCategory(p)}
+                className="flex h-8 w-8 items-center justify-center border border-amber-400 bg-amber-50 text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+              >
+                <Unlink className="h-4 w-4" />
+              </button>
+            )}
             <Link
               href={`/admin/products/${p.id}/features`}
               title="Quản lý tính năng"

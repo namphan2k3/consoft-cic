@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import { compareByPriorityAndRecency } from "@/lib/types";
 import { getBannerRepo } from "@/lib/repo-factory";
 import { isSafeImageUrl, isSafeLinkUrl } from "@/lib/sanitize-html";
@@ -89,4 +90,34 @@ export async function updateBannerAdmin(
 
 export async function deleteBannerAdmin(id: string): Promise<boolean> {
   return getBannerRepo().delete(id);
+}
+
+const bulkBannersActionSchema = z.object({
+  ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 banner.").max(100),
+  action: z.enum(["publish", "draft", "delete"]),
+});
+
+export async function bulkActionBannersAdmin(
+  rawInput: unknown,
+): Promise<{ ok: true; affected: number } | { ok: false; error: string; status: 400 }> {
+  const parsed = bulkBannersActionSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu thao tác hàng loạt không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getBannerRepo();
+  const uniqueIds = Array.from(new Set(parsed.data.ids));
+  let affected = 0;
+  for (const id of uniqueIds) {
+    if (parsed.data.action === "delete") {
+      if (await repo.delete(id)) affected++;
+    } else {
+      const status = parsed.data.action === "publish" ? "published" : "draft";
+      if (await repo.update(id, { status })) affected++;
+    }
+  }
+  return { ok: true, affected };
 }

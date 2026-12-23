@@ -67,7 +67,12 @@ export async function DELETE(
   const existing = await getArticleCategoryByIdAdmin(context.params.id);
   const result = await deleteArticleCategoryAdmin(context.params.id);
   if (!result.ok) {
-    return NextResponse.json({ ok: false, error: result.error }, { status: result.status });
+    return NextResponse.json(
+      result.status === 409
+        ? { ok: false, error: result.error, dependencies: result.dependencies }
+        : { ok: false, error: result.error },
+      { status: result.status },
+    );
   }
 
   await recordAuditLog({

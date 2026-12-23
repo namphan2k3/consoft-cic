@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { ExternalLink, Unlink } from "lucide-react";
 import type { Category } from "@/features/categories/schema";
 import { AdminImageField } from "./admin-image-field";
 
@@ -58,9 +60,31 @@ export function ProductSidebarPanel({
         </div>
 
         <div>
-          <label className="mb-1 block text-[12.5px] font-bold text-brand-navy">
-            Danh mục sản phẩm
-          </label>
+          <div className="mb-1 flex items-center justify-between gap-2">
+            <label className="block text-[12.5px] font-bold text-brand-navy">
+              Danh mục sản phẩm
+            </label>
+            {categoryId && (
+              <div className="flex items-center gap-2">
+                <Link
+                  href={`/admin/categories/${categoryId}`}
+                  title="Mở danh mục đang liên kết"
+                  className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-brand-primary hover:underline"
+                >
+                  <span>Mở</span>
+                  <ExternalLink className="h-3 w-3" />
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => onCategoryChange("")}
+                  className="inline-flex items-center gap-0.5 text-[11.5px] font-semibold text-amber-800 hover:underline"
+                >
+                  <Unlink className="h-3 w-3" />
+                  <span>Gỡ liên kết</span>
+                </button>
+              </div>
+            )}
+          </div>
           <select
             value={categoryId}
             onChange={(e) => onCategoryChange(e.target.value)}

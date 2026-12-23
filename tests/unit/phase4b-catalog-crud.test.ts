@@ -168,8 +168,8 @@ describe("Phase 4B – Categories, Products, Features CRUD & RichText Safety", (
     expect(patched.item.descriptionHtml).toBe("<p>Mô tả gốc</p>");
     expect(patched.item.enData.name).toBe("Structural");
 
-    expect(await deleteCategoryAdmin(child.item.id)).toBe(true);
-    expect(await deleteCategoryAdmin(parent.item.id)).toBe(true);
+    expect(await deleteCategoryAdmin(child.item.id)).toEqual({ ok: true });
+    expect(await deleteCategoryAdmin(parent.item.id)).toEqual({ ok: true });
   });
 
   it("supports full product & feature CRUD with atomic PATCH preserving HTML/subTabs", async () => {
@@ -225,7 +225,7 @@ describe("Phase 4B – Categories, Products, Features CRUD & RichText Safety", (
 
     expect(await deleteProductFeatureAdmin(prod.item.id, feat.item.id)).toBe(true);
     expect(await deleteProductAdmin(prod.item.id)).toBe(true);
-    expect(await deleteCategoryAdmin(cat.item.id)).toBe(true);
+    expect(await deleteCategoryAdmin(cat.item.id)).toEqual({ ok: true });
   });
 
   it("executes strictly partial column updates in dbCategoryRepo and dbProductRepo", async () => {

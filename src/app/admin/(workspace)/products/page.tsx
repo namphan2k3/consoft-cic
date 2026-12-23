@@ -4,10 +4,20 @@ import { ProductsManager } from "@/components/admin/products-manager";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminProductsPage() {
+export default async function AdminProductsPage({
+  searchParams,
+}: {
+  searchParams?: { categoryId?: string };
+}) {
   const [products, categories] = await Promise.all([
     listAllProductsAdmin(),
     listAllCategoriesAdmin(),
   ]);
-  return <ProductsManager initialProducts={products} categories={categories} />;
+  return (
+    <ProductsManager
+      initialProducts={products}
+      categories={categories}
+      initialCategoryFilter={searchParams?.categoryId ?? "all"}
+    />
+  );
 }

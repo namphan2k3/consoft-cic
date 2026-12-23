@@ -1,4 +1,5 @@
 import "server-only";
+import { z } from "zod";
 import { getPageRepo } from "@/lib/repo-factory";
 import { sanitizeHtml } from "@/lib/sanitize-html";
 import { toVietnameseSlug } from "@/lib/slug";
@@ -150,4 +151,46 @@ export async function deletePageAdmin(
   }
   await repo.delete(id);
   return { ok: true };
+}
+
+const bulkPagesActionSchema = z.object({
+  ids: z.array(z.string().trim().min(1)).min(1, "Vui lòng chọn ít nhất 1 trang tĩnh.").max(100),
+  action: z.enum(["publish", "draft", "delete"]),
+});
+
+export async function bulkActionPagesAdmin(
+  rawInput: unknown,
+): Promise<{ ok: true; affected: number } | { ok: false; error: string; status: 400 }> {
+  const parsed = bulkPagesActionSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu thao tác hàng loạt không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getPageRepo();
+  const uniqueIds = Array.from(new Set(parsed.data.ids));
+  if (parsed.data.action === "delete") {
+    for (const id of uniqueIds) {
+      const page = await repo.findById(id);
+      if (page && PROTECTED_PAGE_SLUGS.has(page.slug)) {
+        return {
+          ok: false,
+          error: `Không thể xóa trang hệ thống "${page.title}". Vui lòng bỏ chọn trang hệ thống trước khi xóa.`,
+          status: 400,
+        };
+      }
+    }
+  }
+  let affected = 0;
+  for (const id of uniqueIds) {
+    if (parsed.data.action === "delete") {
+      if (await repo.delete(id)) affected++;
+    } else {
+      const status = parsed.data.action === "publish" ? "published" : "draft";
+      if (await repo.update(id, { status })) affected++;
+    }
+  }
+  return { ok: true, affected };
 }
