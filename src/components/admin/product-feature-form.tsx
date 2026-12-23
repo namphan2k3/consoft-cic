@@ -169,7 +169,7 @@ export function ProductFeatureForm({
           onChange={(html) =>
             lang === "vi" ? setContentHtml(html) : setContentHtmlEn(html)
           }
-          minHeight={200}
+          minHeight={280}
         />
       </div>
 

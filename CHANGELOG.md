@@ -5,6 +5,12 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 ## [Unreleased]
 - Chuẩn bị triển khai Wave 4C (Tin tức, Chuyên mục, Trang tĩnh, Banner, Khách hàng & Hỗ trợ) và Wave 4D (Thư viện ảnh, SEO, Cài đặt, Tài khoản & Lịch sử thao tác).
 
+## [0.4.2] - 2026-12-23
+### Changed
+- **CMS UX Polish:** Làm mới menu sidebar (`w-[264px]`, thanh cuộn tối mảnh `.cic-sidebar-scroll` thay thanh cuộn trắng Windows, active viền cam trái `3px` dịu mắt, rút gọn nhãn không bị `...`, gom các mục chưa ra mắt vào 1 mục đóng/mở gọn mặc định đóng).
+- **Chuyển form dài từ Modal sang Trang riêng 2 cột:** bổ sung `AdminEditorHeader` dùng chung; refactor Danh mục (`/admin/categories/new`, `/admin/categories/[id]`), Sản phẩm (`/admin/products/new`, `/admin/products/[id]`) và Các mục tính năng (`/admin/products/[id]/features`) thành trang riêng thoáng rộng, bỏ hoàn toàn 3 file modal cũ.
+- Bổ sung quy chuẩn Full-Page Editor vs Modal gọn tại `docs/cms/03-quy-chuan-ux-ngon-ngu-va-component-dung-chung.md`, `docs/cms/01-cms-overview-and-modules.md`, `docs/cms/04-wave-4b-danh-muc-va-san-pham.md` và **ADR-010**.
+
 ## [0.4.1] - 2026-12-23
 ### Added
 - **Wave 4B CMS (`/admin/categories`, `/admin/products`):** quản lý cây danh mục đa cấp, sản phẩm 4 tab (`Thông tin chung`, `Mô tả & Cấu hình` với 2 trình soạn thảo TipTap độc lập, `Tài liệu & Video` kèm preview, `Tìm kiếm Google`), hộp thoại quản lý **Các mục tính năng** kèm ảnh minh họa phụ (`subTabs`).

@@ -33,12 +33,15 @@ export function AdminStatusToggle({
   onToggle,
 }: AdminStatusToggleProps) {
   const isPublished = status === "published";
+  const computedLabel =
+    label ?? (isPublished ? "Đang hiển thị, bấm để ẩn" : "Đang ẩn, bấm để hiển thị");
   return (
     <button
       type="button"
       role="switch"
       aria-checked={isPublished}
-      aria-label={label ?? (isPublished ? "Đang hiển thị, bấm để ẩn" : "Đang ẩn, bấm để hiển thị")}
+      aria-label={computedLabel}
+      title={computedLabel}
       disabled={disabled}
       onClick={() => onToggle(isPublished ? "draft" : "published")}
       className={`inline-flex items-center gap-2 border px-2.5 py-1 text-[12px] font-semibold transition-colors disabled:opacity-50 ${

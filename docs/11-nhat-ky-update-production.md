@@ -5,6 +5,13 @@
 
 ---
 
+## [2026-12-23] – Phase 4 Wave 4B (UX Polish): Trang riêng cho form dài & Làm gọn Sidebar CMS
+- **Phạm vi:**
+  - Làm mới `AdminWorkspaceShell` (`w-[264px]`, thanh cuộn tối mảnh `.cic-sidebar-scroll`, active vạch cam trái dịu mắt, nhãn ngắn không cắt chữ, gom mục chưa mở vào `Chức năng sắp ra mắt`).
+  - Thêm `AdminEditorHeader` dùng chung và chuyển toàn bộ form **Danh mục**, **Sản phẩm**, **Các mục tính năng** từ Modal sang các trang riêng 2 cột (`/admin/categories/new`, `/admin/categories/[id]`, `/admin/products/new`, `/admin/products/[id]`, `/admin/products/[id]/features`).
+  - Ghi nhận quy chuẩn Full-Page Editor vs Modal gọn trong `docs/cms/03` và `ADR-010`.
+- **Tác động Production DB:** Không thay đổi schema SQL hay API; chỉ tối ưu giao diện quản trị và routing App Router.
+
 ## [2026-12-23] – Phase 4 Wave 4B: Danh mục, Sản phẩm, Tabs Tính năng & Nâng cấp TipTap v2
 - **Phạm vi:**
   - Nâng cấp `RichTextEditor` (tách `rich-text-toolbar.tsx`), sửa đồng bộ VI/EN, thanh thao tác bảng đầy đủ, đường kẻ ngang, căn đều, xóa định dạng, chế độ toàn màn hình, đếm từ/ký tự và kiểm tra an toàn link/ảnh/YouTube.

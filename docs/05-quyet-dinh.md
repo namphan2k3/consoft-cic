@@ -42,3 +42,10 @@
   - Xây dựng `src/lib/db-client.ts` cung cấp giao diện `DbAdapter` thống nhất hỗ trợ cả `DATABASE_URL` (PostgreSQL thuần qua `pg` `Pool`) lẫn `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` (`.schema('consoft_web')`), kèm kiểm tra regex identifier chống SQL injection và `setDbAdapterForTest()` phục vụ unit/parity test không cần DB sống.
   - Tách hoàn toàn quy tắc redirect `.html` di sản thành module 3 lớp `src/features/redirects/` (`DATA_SOURCE_REDIRECTS`) để `src/app/[...legacy]/page.tsx` không còn import trực tiếp `loadMockJson`.
   - Mọi script vận hành DB (`db:migrate`, `db:seed:legacy`, `db:verify:parity`, `media:audit`, `media:sync`) bắt buộc cô lập trong `consoft_web` và hỗ trợ `--dry-run` an toàn trước khi nạp thật.
+
+## ADR-010: CMS Full-Page Editor cho Form Dài & Sidebar Dark Scrollbar
+- **Ngày:** 2026-12-23 · **Trạng thái:** Đã chốt
+- **Quyết định:**
+  - Mọi biểu mẫu dài, có `RichTextEditor`, song ngữ VI/EN, hộp SEO hoặc danh sách con lồng nhau (Danh mục, Sản phẩm, Tính năng SP, Tin tức, Trang tĩnh, Cài đặt chung) bắt buộc triển khai dưới dạng **trang riêng 2 cột (`xl:grid-cols-[minmax(0,1fr)_320px]`)** dùng chung `<AdminEditorHeader>`, không nhét vào modal.
+  - Chỉ dùng **Modal gọn (`max-w-lg`/`max-w-xl`)** cho các biểu mẫu ≤ 6 trường đơn giản không có `RichTextEditor`/SEO (Leads, Chuyên mục, Banner, Đối tác, Hỗ trợ, Redirect, Tài khoản, `AdminConfirmDialog`).
+  - Sidebar CMS nền navy bắt buộc dùng thanh cuộn tối mảnh `.cic-sidebar-scroll` (`5px`), active bằng vạch cam trái `3px` + nền sáng nhẹ trên navy, nhãn ngắn không cắt chữ `...`, và gom các mục chưa ra mắt vào 1 mục đóng/mở gọn mặc định đóng.

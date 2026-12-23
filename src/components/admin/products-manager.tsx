@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ExternalLink, Layers, Package, Pencil, Plus, Star, Trash2 } from "lucide-react";
 import type { Category } from "@/features/categories/schema";
@@ -13,8 +14,6 @@ import { AdminOrderInput } from "./admin-order-input";
 import { AdminPageHeader } from "./admin-page-header";
 import { AdminStatusToggle } from "./admin-status-badge";
 import { useAdminToast } from "./admin-toast";
-import { ProductFeaturesModal } from "./product-features-modal";
-import { ProductFormModal } from "./product-form-modal";
 
 export function ProductsManager({
   initialProducts,
@@ -29,10 +28,6 @@ export function ProductsManager({
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [featuredFilter, setFeaturedFilter] = useState<"all" | "featured">("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
-  const [modalOpen, setModalOpen] = useState(false);
-  const [editing, setEditing] = useState<Product | null>(null);
-  const [loadingEditId, setLoadingEditId] = useState<string | null>(null);
-  const [featuresProduct, setFeaturesProduct] = useState<Product | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Product | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -52,23 +47,6 @@ export function ProductsManager({
       return normalizeVietnameseText(`${p.name} ${p.enData.name} ${p.code} ${p.slug}`).includes(q);
     });
   }, [items, search, categoryFilter, featuredFilter, statusFilter]);
-
-  const openEdit = async (prod: Product) => {
-    setLoadingEditId(prod.id);
-    try {
-      const res = await fetch(`/api/admin/products/${prod.id}`);
-      const json = (await res.json()) as { ok?: boolean; item?: Product; error?: string };
-      if (!res.ok || !json.ok || !json.item) {
-        throw new Error(json.error ?? "Không thể tải đầy đủ thông tin sản phẩm.");
-      }
-      setEditing(json.item);
-      setModalOpen(true);
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : "Lỗi tải sản phẩm.", "error");
-    } finally {
-      setLoadingEditId(null);
-    }
-  };
 
   const patchProduct = async (
     prod: Product,
@@ -134,7 +112,12 @@ export function ProductsManager({
               )}
             </div>
             <div className="min-w-0">
-              <p className="font-bold text-brand-navy">{p.name}</p>
+              <Link
+                href={`/admin/products/${p.id}`}
+                className="font-bold text-brand-navy transition-colors hover:text-brand-primary"
+              >
+                {p.name}
+              </Link>
               <p className="truncate text-[12px] text-ink-muted">
                 {p.code ? `${p.code} · ` : ""}/{p.categorySlug}/{p.slug}
               </p>
@@ -232,25 +215,22 @@ export function ProductsManager({
         const p = row.original;
         return (
           <div className="flex items-center gap-1">
-            <button
-              type="button"
+            <Link
+              href={`/admin/products/${p.id}/features`}
               title="Quản lý tính năng"
               aria-label={`Tính năng ${p.name}`}
-              onClick={() => setFeaturesProduct(p)}
               className="flex h-8 w-8 items-center justify-center border border-line text-brand-primary hover:border-brand-primary hover:bg-brand-primary-light"
             >
               <Layers className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
+            </Link>
+            <Link
+              href={`/admin/products/${p.id}`}
               title="Sửa sản phẩm"
               aria-label={`Sửa ${p.name}`}
-              disabled={loadingEditId === p.id}
-              onClick={() => void openEdit(p)}
-              className="flex h-8 w-8 items-center justify-center border border-line text-brand-navy hover:border-brand-primary hover:text-brand-primary disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center border border-line text-brand-navy hover:border-brand-primary hover:text-brand-primary"
             >
               <Pencil className="h-4 w-4" />
-            </button>
+            </Link>
             <a
               href={`/san-pham/${p.categorySlug}/${p.slug}`}
               target="_blank"
@@ -282,17 +262,13 @@ export function ProductsManager({
         title="Sản phẩm & Tính năng"
         description={`Quản lý danh sách phần mềm, mô tả, tài liệu, video và các mục tính năng (${items.length} sản phẩm).`}
         actions={
-          <button
-            type="button"
-            onClick={() => {
-              setEditing(null);
-              setModalOpen(true);
-            }}
+          <Link
+            href="/admin/products/new"
             className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]"
           >
             <Plus className="h-4 w-4" />
             <span>Thêm sản phẩm</span>
-          </button>
+          </Link>
         }
       />
 
@@ -366,22 +342,20 @@ export function ProductsManager({
                 }
               />
               <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => setFeaturesProduct(p)}
+                <Link
+                  href={`/admin/products/${p.id}/features`}
                   className="inline-flex h-8 items-center gap-1 border border-line px-2.5 text-[12px] font-semibold text-brand-primary"
                 >
                   <Layers className="h-3.5 w-3.5" />
                   <span>Tính năng</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void openEdit(p)}
+                </Link>
+                <Link
+                  href={`/admin/products/${p.id}`}
                   className="inline-flex h-8 items-center gap-1 border border-line px-2.5 text-[12px] font-semibold text-brand-navy"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>Sửa</span>
-                </button>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(p)}
@@ -394,26 +368,6 @@ export function ProductsManager({
             </div>
           </div>
         )}
-      />
-
-      <ProductFormModal
-        open={modalOpen}
-        editing={editing}
-        categories={categories}
-        onClose={() => setModalOpen(false)}
-        onSaved={(saved, isEdit) => {
-          setItems((cur) =>
-            isEdit ? cur.map((x) => (x.id === saved.id ? saved : x)) : [saved, ...cur],
-          );
-          showToast(isEdit ? "Đã cập nhật sản phẩm." : "Đã thêm sản phẩm mới.");
-        }}
-        onError={(msg) => showToast(msg, "error")}
-      />
-
-      <ProductFeaturesModal
-        product={featuresProduct}
-        onClose={() => setFeaturesProduct(null)}
-        onNotify={(msg, variant) => showToast(msg, variant ?? "success")}
       />
 
       <AdminConfirmDialog

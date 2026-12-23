@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Link from "next/link";
 import type { ColumnDef } from "@tanstack/react-table";
 import { ExternalLink, Pencil, Plus, Trash2 } from "lucide-react";
 import type { Category } from "@/features/categories/schema";
@@ -11,7 +12,6 @@ import { AdminOrderInput } from "./admin-order-input";
 import { AdminPageHeader } from "./admin-page-header";
 import { AdminStatusToggle } from "./admin-status-badge";
 import { useAdminToast } from "./admin-toast";
-import { CategoryFormModal } from "./category-form-modal";
 
 interface TreeRow extends Category {
   depth: number;
@@ -70,8 +70,6 @@ export function CategoriesManager({
   const [search, setSearch] = useState("");
   const [parentFilter, setParentFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
-  const [modalOpen, setModalOpen] = useState(false);
-  const [editing, setEditing] = useState<Category | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Category | null>(null);
   const [deleting, setDeleting] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -155,7 +153,12 @@ export function CategoriesManager({
           <div style={{ paddingLeft: `${c.depth * 18}px` }} className="min-w-0">
             <div className="flex items-center gap-1.5">
               {c.depth > 0 && <span className="text-ink-subtle">└</span>}
-              <span className="font-bold text-brand-navy">{c.name}</span>
+              <Link
+                href={`/admin/categories/${c.id}`}
+                className="font-bold text-brand-navy transition-colors hover:text-brand-primary"
+              >
+                {c.name}
+              </Link>
               {c.enData.name && (
                 <span className="border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
                   EN
@@ -247,18 +250,14 @@ export function CategoriesManager({
         const c = row.original;
         return (
           <div className="flex items-center gap-1">
-            <button
-              type="button"
+            <Link
+              href={`/admin/categories/${c.id}`}
               title="Sửa danh mục"
               aria-label={`Sửa ${c.name}`}
-              onClick={() => {
-                setEditing(c);
-                setModalOpen(true);
-              }}
               className="flex h-8 w-8 items-center justify-center border border-line text-brand-navy hover:border-brand-primary hover:text-brand-primary"
             >
               <Pencil className="h-4 w-4" />
-            </button>
+            </Link>
             <a
               href={`/san-pham/${c.slug}`}
               target="_blank"
@@ -290,17 +289,13 @@ export function CategoriesManager({
         title="Danh mục phần mềm"
         description={`Quản lý cấu trúc menu đa cấp hiển thị trên website (${items.length} danh mục).`}
         actions={
-          <button
-            type="button"
-            onClick={() => {
-              setEditing(null);
-              setModalOpen(true);
-            }}
+          <Link
+            href="/admin/categories/new"
             className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]"
           >
             <Plus className="h-4 w-4" />
             <span>Thêm danh mục</span>
-          </button>
+          </Link>
         }
       />
 
@@ -370,17 +365,13 @@ export function CategoriesManager({
                 }
               />
               <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setEditing(c);
-                    setModalOpen(true);
-                  }}
+                <Link
+                  href={`/admin/categories/${c.id}`}
                   className="inline-flex h-8 items-center gap-1 border border-line px-2.5 text-[12px] font-semibold text-brand-navy"
                 >
                   <Pencil className="h-3.5 w-3.5" />
                   <span>Sửa</span>
-                </button>
+                </Link>
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(c)}
@@ -393,20 +384,6 @@ export function CategoriesManager({
             </div>
           </div>
         )}
-      />
-
-      <CategoryFormModal
-        open={modalOpen}
-        editing={editing}
-        allCategories={items}
-        onClose={() => setModalOpen(false)}
-        onSaved={(saved, isEdit) => {
-          setItems((cur) =>
-            isEdit ? cur.map((x) => (x.id === saved.id ? saved : x)) : [...cur, saved],
-          );
-          showToast(isEdit ? "Đã cập nhật danh mục." : "Đã thêm danh mục mới.");
-        }}
-        onError={(msg) => showToast(msg, "error")}
       />
 
       <AdminConfirmDialog

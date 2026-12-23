@@ -10,6 +10,7 @@ interface AdminImageFieldProps {
   onChange: (url: string) => void;
   folder?: string;
   helperText?: string;
+  compact?: boolean;
   onUploadError?: (msg: string) => void;
 }
 
@@ -23,6 +24,7 @@ export function AdminImageField({
   onChange,
   folder = "general",
   helperText = "Dán đường dẫn ảnh có sẵn hoặc tải ảnh mới lên (JPG, PNG, WebP).",
+  compact = false,
   onUploadError,
 }: AdminImageFieldProps) {
   const fileRef = useRef<HTMLInputElement | null>(null);
@@ -56,8 +58,12 @@ export function AdminImageField({
   return (
     <div className="space-y-2">
       <label className="block text-[12.5px] font-bold text-brand-navy">{label}</label>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-        <div className="relative flex h-24 w-36 shrink-0 items-center justify-center overflow-hidden border border-line bg-surface-soft">
+      <div className={compact ? "flex flex-col gap-2.5" : "flex flex-col gap-3 sm:flex-row sm:items-start"}>
+        <div
+          className={`relative flex shrink-0 items-center justify-center overflow-hidden border border-line bg-surface-soft ${
+            compact ? "h-32 w-full" : "h-24 w-36"
+          }`}
+        >
           {value ? (
             <Image
               src={value}

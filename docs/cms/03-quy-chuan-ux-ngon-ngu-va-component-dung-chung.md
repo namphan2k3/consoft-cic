@@ -23,9 +23,13 @@ Người sử dụng chính là **nhân viên kinh doanh, biên tập viên, qu�
 
 ---
 
-## 2. Quy Chuẩn Màu Sắc Dịu Mắt (Đúng Nhận Diện CIC Option A)
+## 2. Quy Chuẩn Màu Sắc Dịu Mắt & Sidebar (Đúng Nhận Diện CIC Option A)
 - **Nền làm việc chính:** sáng nhẹ (`bg-surface-soft` `#F8FAFC`), khung nội dung trắng sạch (`bg-white`), viền mảnh dịu (`border-line` `#E2E8F0`).
-- **Sidebar:** xanh navy đậm (`bg-brand-navy` `#0B1B36`), chữ trắng dịu (`text-white/85`), mục đang chọn nhấn cam CIC (`bg-brand-primary` `#EA580C`).
+- **Sidebar (`w-[264px]`):** xanh navy đậm (`bg-brand-navy` `#0B1B36`), chữ trắng dịu (`text-white/75`).
+  - **Trạng thái active dịu mắt:** dùng vạch cam trái `3px` + nền sáng nhẹ (`border-l-[3px] border-brand-primary bg-white/[0.12] font-semibold text-white`) kèm icon màu cam (`text-brand-primary`). Không dùng mảng cam đặc tràn cả dòng gây chói.
+  - **Thanh cuộn tối mảnh (`.cic-sidebar-scroll`):** bắt buộc dùng thanh cuộn mỏng trong suốt `5px` (`scrollbar-width: thin`, thumb `rgba(255,255,255,0.16)`). **Cấm** để thanh cuộn trắng mặc định của Windows xuất hiện trên nền tối.
+  - **Nhãn ngắn gọn, không cắt chữ `...`:** tên mục menu phải súc tích để hiển thị trọn vẹn (VD: `Tin tức`, `SEO & Chuyển hướng`).
+  - **Gom nhóm mục chưa ra mắt:** các chức năng chưa mở không được rải chữ `"Sắp có"` chi chít bên cạnh từng dòng (gây dài menu và rối mắt). Phải gom vào **1 mục đóng/mở gọn** ở cuối menu (`Chức năng sắp ra mắt (N)`, mặc định **đóng**).
 - **Nút hành động chính:** mỗi màn hình chỉ 1 nút cam chính (`Thêm mới`, `Lưu thay đổi`); nút phụ dùng nền trắng viền xám.
 - **Trạng thái (màu pastel dễ nhìn, không chói):**
   - *Mới / Chờ xử lý:* nền cam rất nhạt `bg-brand-primary-light` + chữ cam đậm `text-brand-primary`.
@@ -36,7 +40,25 @@ Người sử dụng chính là **nhân viên kinh doanh, biên tập viên, qu�
 
 ---
 
-## 3. Đủ Chức Năng Như `AdminCP` Cũ (Không Ôm Tính Năng Thừa)
+## 3. Quy Chuẩn Trang Riêng (Full-Page Editor) vs Hộp Thoại (Modal)
+
+> **Nguyên tắc chọn kiểu màn hình:** Chỉ dùng **Modal** cho các biểu mẫu ngắn, thao tác nhanh. Mọi biểu mẫu dài, có trình soạn thảo văn bản (`RichTextEditor`), song ngữ VI/EN, hoặc hộp SEO **bắt buộc mở thành trang riêng toàn màn hình** với bố cục 2 cột thoáng (`xl:grid-cols-[minmax(0,1fr)_320px]`).
+
+### Lý do ưu tiên Trang riêng cho form dài
+1. **Rộng rãi, dễ biên tập:** `RichTextEditor` (bảng, ảnh, video, chữ đậm/nghiêng) và các mục tài liệu/ảnh phụ cần toàn bộ chiều rộng màn hình để không bị gò bó.
+2. **An toàn khi nhập liệu:** tránh người dùng lỡ bấm ra ngoài nền mờ hoặc ấn `Escape` làm đóng hộp thoại và mất nội dung đang soạn dở.
+3. **Có đường dẫn riêng (URL):** mở nhiều tab song song để đối chiếu giữa hai sản phẩm, F5 tải lại không mất ngữ cảnh, chia sẻ link trực tiếp cho đồng nghiệp kiểm duyệt được.
+4. **Dễ cuộn, không bị cuộn lồng nhau (nested scroll):** bỏ hẳn tình trạng trang ngoài cuộn một kiểu, hộp thoại giữa cuộn một kiểu.
+
+### Tiêu chí phân loại áp dụng cho Wave 4A → 4D
+| Kiểu màn hình | Tiêu chí | Áp dụng cho các phân hệ |
+| :--- | :--- | :--- |
+| **Trang riêng (Full-Page Editor)** | > 6 trường dữ liệu, **hoặc** có `RichTextEditor`, **hoặc** có song ngữ VI/EN + SEO, **hoặc** có danh sách con lồng nhau (tài liệu, ảnh phụ). | • **Danh mục phần mềm:** `/admin/categories/new`, `/admin/categories/[id]` *(4B)*<br>• **Sản phẩm:** `/admin/products/new`, `/admin/products/[id]` *(4B)*<br>• **Các mục tính năng SP:** `/admin/products/[id]/features` *(4B)*<br>• **Tin tức / Bài viết:** `/admin/articles/new`, `/admin/articles/[id]` *(4C)*<br>• **Trang tĩnh:** `/admin/pages/[id]` *(4C)*<br>• **Cài đặt chung:** `/admin/settings` *(4D)* |
+| **Hộp thoại gọn (Modal `max-w-lg`/`max-w-xl`)** | ≤ 6 trường đơn giản, **không có** `RichTextEditor` lớn, **không có** hộp SEO, thao tác thêm/sửa nhanh tại chỗ. | • **Yêu cầu khách hàng:** xem/đổi trạng thái nhanh *(4A)*<br>• **Chuyên mục tin tức** *(4C)*<br>• **Banner & Slide** *(4C)*<br>• **Khách hàng & Đối tác** *(4C)*<br>• **Nhân viên hỗ trợ** *(4C)*<br>• **Chuyển hướng link** *(4D)*<br>• **Tài khoản quản trị** *(4D)*<br>• **Xác nhận xóa** (`AdminConfirmDialog`) |
+
+---
+
+## 4. Đủ Chức Năng Như `AdminCP` Cũ (Không Ôm Tính Năng Thừa)
 Đối chiếu trực tiếp để nhân viên quen tay dùng ngay:
 1. **Tổng quan (`/admin`):** số liệu nhanh & các yêu cầu mới nhất.
 2. **Yêu cầu khách hàng (`/admin/leads`):** thay `AdminCP/contacts` — xem, lọc, đổi trạng thái, thêm/sửa/xóa, xuất Excel (CSV).
@@ -54,7 +76,7 @@ Người sử dụng chính là **nhân viên kinh doanh, biên tập viên, qu�
 
 ---
 
-## 4. Kiến Trúc Dùng Chung (Xây 1 Lần, Tái Sử Dụng Cho Mọi Phân Hệ 4B → 4D)
+## 5. Kiến Trúc Dùng Chung (Xây 1 Lần, Tái Sử Dụng Cho Mọi Phân Hệ 4B → 4D)
 
 ### A. Tiện ích logic dùng chung (`src/lib/`)
 | File | Nhiệm vụ |
@@ -67,8 +89,9 @@ Người sử dụng chính là **nhân viên kinh doanh, biên tập viên, qu�
 ### B. Thành phần giao diện dùng chung (`src/components/admin/`)
 | Component | Dùng cho | Trạng thái |
 | :--- | :--- | :--- |
-| `AdminWorkspaceShell` | Khung menu trái & thanh tiêu đề mọi trang CMS | ✅ Đã có (đang làm sạch từ ngữ) |
-| `AdminPageHeader` | Tiêu đề + mô tả ngắn + nút `Thêm mới` / hành động phụ | ✅ Xây mới ngay đợt này |
+| `AdminWorkspaceShell` | Khung menu trái (`w-[264px]`, thanh cuộn tối mảnh, active viền cam trái dịu, gom mục sắp ra mắt) & thanh tiêu đề | ✅ Đã nâng cấp |
+| `AdminPageHeader` | Tiêu đề + mô tả ngắn + nút `Thêm mới` / hành động phụ cho trang danh sách | ✅ Đã có |
+| `AdminEditorHeader` | Thanh đầu trang soạn thảo (link quay lại, tiêu đề, nút xem ngoài website, nút Lưu/Hủy, tab chuyển mục) | ✅ Xây mới cho 4B/4C/4D |
 | `AdminStatusBadge` & `AdminStatusToggle` | Nhãn trạng thái & nút gạt `Đang hiển thị / Đang ẩn` 1 chạm | ✅ Xây mới ngay đợt này |
 | `AdminDataTable` | Bảng danh sách, tìm kiếm, sắp xếp, phân trang, tự chuyển thẻ `< 960px` | ✅ Đã có |
 | `AdminConfirmDialog` | Hộp thoại xác nhận trước khi xóa (không dùng popup mặc định trình duyệt) | ✅ Đã có |
