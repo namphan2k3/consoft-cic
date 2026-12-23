@@ -1,4 +1,5 @@
 import "server-only";
+import crypto from "node:crypto";
 import { getDbAdapter } from "@/lib/db-client";
 import {
   productFeatureSchema,
@@ -93,9 +94,72 @@ export const dbProductRepo: ProductRepository = {
     });
     return rows.map(toProduct);
   },
+  async findById(id: string) {
+    const row = await getDbAdapter().selectOne("products", { id });
+    return row ? toProduct(row) : null;
+  },
   async findBySlug(slug: string) {
     const row = await getDbAdapter().selectOne("products", { slug });
     return row ? toProduct(row) : null;
+  },
+  async create(input) {
+    const inserted = await getDbAdapter().insertOne("products", {
+      id: `prod-${crypto.randomUUID()}`,
+      legacy_id: null,
+      category_id: input.categoryId || null,
+      category_slug: input.categorySlug,
+      code: input.code,
+      slug: input.slug,
+      name: input.name,
+      short_feature: input.shortFeature,
+      description_html: input.descriptionHtml,
+      system_config_html: input.systemConfigHtml,
+      video_embed_html: input.videoEmbedHtml,
+      banner_url: input.bannerUrl,
+      image_url: input.imageUrl,
+      documents_json: JSON.stringify(input.documents),
+      download_file: input.downloadFile,
+      is_featured_home: input.isFeaturedHome,
+      sort_order: input.sortOrder,
+      status: input.status,
+      seo_title: input.seo.title,
+      seo_description: input.seo.description,
+      seo_keywords: input.seo.keywords,
+      en_status: input.enStatus,
+      en_data: JSON.stringify(input.enData),
+    });
+    return toProduct(inserted);
+  },
+  async update(id, patch) {
+    const values: Record<string, unknown> = {};
+    if (patch.categoryId !== undefined) values.category_id = patch.categoryId || null;
+    if (patch.categorySlug !== undefined) values.category_slug = patch.categorySlug;
+    if (patch.code !== undefined) values.code = patch.code;
+    if (patch.slug !== undefined) values.slug = patch.slug;
+    if (patch.name !== undefined) values.name = patch.name;
+    if (patch.shortFeature !== undefined) values.short_feature = patch.shortFeature;
+    if (patch.descriptionHtml !== undefined) values.description_html = patch.descriptionHtml;
+    if (patch.systemConfigHtml !== undefined) values.system_config_html = patch.systemConfigHtml;
+    if (patch.videoEmbedHtml !== undefined) values.video_embed_html = patch.videoEmbedHtml;
+    if (patch.bannerUrl !== undefined) values.banner_url = patch.bannerUrl;
+    if (patch.imageUrl !== undefined) values.image_url = patch.imageUrl;
+    if (patch.documents !== undefined) values.documents_json = JSON.stringify(patch.documents);
+    if (patch.downloadFile !== undefined) values.download_file = patch.downloadFile;
+    if (patch.isFeaturedHome !== undefined) values.is_featured_home = patch.isFeaturedHome;
+    if (patch.sortOrder !== undefined) values.sort_order = patch.sortOrder;
+    if (patch.status !== undefined) values.status = patch.status;
+    if (patch.seo !== undefined) {
+      values.seo_title = patch.seo.title;
+      values.seo_description = patch.seo.description;
+      values.seo_keywords = patch.seo.keywords;
+    }
+    if (patch.enStatus !== undefined) values.en_status = patch.enStatus;
+    if (patch.enData !== undefined) values.en_data = JSON.stringify(patch.enData);
+    const updated = await getDbAdapter().updateOne("products", { id }, values);
+    return updated ? toProduct(updated) : null;
+  },
+  async delete(id) {
+    return getDbAdapter().deleteOne("products", { id });
   },
   async findFeaturesByProductId(productId: string) {
     const rows = await getDbAdapter().selectAll("product_features", {
@@ -103,5 +167,43 @@ export const dbProductRepo: ProductRepository = {
       orderBy: [{ column: "sort_order", ascending: true }],
     });
     return rows.map(toProductFeature);
+  },
+  async findFeatureById(featureId: string) {
+    const row = await getDbAdapter().selectOne("product_features", { id: featureId });
+    return row ? toProductFeature(row) : null;
+  },
+  async createFeature(productId, input) {
+    const inserted = await getDbAdapter().insertOne("product_features", {
+      id: `feat-${crypto.randomUUID()}`,
+      legacy_id: null,
+      product_id: productId,
+      slug: input.slug,
+      title: input.title,
+      content_html: input.contentHtml,
+      icon_url: input.iconUrl,
+      sub_tabs_json: JSON.stringify(input.subTabs),
+      sort_order: input.sortOrder,
+      status: input.status,
+      en_status: input.enStatus,
+      en_data: JSON.stringify(input.enData),
+    });
+    return toProductFeature(inserted);
+  },
+  async updateFeature(featureId, patch) {
+    const values: Record<string, unknown> = {};
+    if (patch.slug !== undefined) values.slug = patch.slug;
+    if (patch.title !== undefined) values.title = patch.title;
+    if (patch.contentHtml !== undefined) values.content_html = patch.contentHtml;
+    if (patch.iconUrl !== undefined) values.icon_url = patch.iconUrl;
+    if (patch.subTabs !== undefined) values.sub_tabs_json = JSON.stringify(patch.subTabs);
+    if (patch.sortOrder !== undefined) values.sort_order = patch.sortOrder;
+    if (patch.status !== undefined) values.status = patch.status;
+    if (patch.enStatus !== undefined) values.en_status = patch.enStatus;
+    if (patch.enData !== undefined) values.en_data = JSON.stringify(patch.enData);
+    const updated = await getDbAdapter().updateOne("product_features", { id: featureId }, values);
+    return updated ? toProductFeature(updated) : null;
+  },
+  async deleteFeature(featureId) {
+    return getDbAdapter().deleteOne("product_features", { id: featureId });
   },
 };

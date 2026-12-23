@@ -68,8 +68,8 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: "Nội dung website",
     items: [
-      { label: "Danh mục phần mềm", href: "/admin/categories", Icon: FolderTree, minRole: "editor", wave: "Sắp có" },
-      { label: "Sản phẩm & Tính năng", href: "/admin/products", Icon: Package, minRole: "editor", wave: "Sắp có" },
+      { label: "Danh mục phần mềm", href: "/admin/categories", Icon: FolderTree, minRole: "editor" },
+      { label: "Sản phẩm & Tính năng", href: "/admin/products", Icon: Package, minRole: "editor" },
       { label: "Tin tức & Chuyên mục", href: "/admin/articles", Icon: Newspaper, minRole: "editor", wave: "Sắp có" },
       { label: "Trang tĩnh", href: "/admin/pages", Icon: FileText, minRole: "editor", wave: "Sắp có" },
       { label: "Banner & Slide", href: "/admin/banners", Icon: ImageIcon, minRole: "editor", wave: "Sắp có" },

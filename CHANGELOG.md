@@ -3,7 +3,17 @@
 Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn Keep a Changelog.
 
 ## [Unreleased]
-- Chuẩn bị nạp dữ liệu vào DB sống (`DATABASE_URL` / `SUPABASE_URL`) và triển khai Phase 4 (CMS `/admin` Zero-Trust).
+- Chuẩn bị triển khai Wave 4C (Tin tức, Chuyên mục, Trang tĩnh, Banner, Khách hàng & Hỗ trợ) và Wave 4D (Thư viện ảnh, SEO, Cài đặt, Tài khoản & Lịch sử thao tác).
+
+## [0.4.1] - 2026-12-23
+### Added
+- **Wave 4B CMS (`/admin/categories`, `/admin/products`):** quản lý cây danh mục đa cấp, sản phẩm 4 tab (`Thông tin chung`, `Mô tả & Cấu hình` với 2 trình soạn thảo TipTap độc lập, `Tài liệu & Video` kèm preview, `Tìm kiếm Google`), hộp thoại quản lý **Các mục tính năng** kèm ảnh minh họa phụ (`subTabs`).
+- **Nâng cấp `RichTextEditor` (TipTap v2):** tách `rich-text-toolbar.tsx`, đồng bộ song ngữ VI/EN (kể cả chế độ `Mã HTML`), thanh thao tác bảng đầy đủ (thêm/xóa hàng/cột, gộp/tách ô, hàng tiêu đề), đường kẻ ngang, căn đều, xóa định dạng, chế độ toàn màn hình, đếm từ/ký tự và kiểm tra an toàn link/ảnh/YouTube.
+- Thêm 6 API routes `/api/admin/categories/**` & `/api/admin/products/**`, Atomic Partial PATCH bảo toàn dữ liệu giàu/song ngữ và unit test `tests/unit/phase4b-catalog-crud.test.ts`.
+
+## [0.4.0] - 2026-12-23
+### Added
+- **Wave 4A CMS (`/admin/login`, `/admin`, `/admin/leads`):** xác thực Zero-Trust (`scrypt` + HMAC-SHA256 + RBAC), `admin_users`, `audit_logs`, CLI `admin:create-user`, TipTap v2 `RichTextEditor`, và bộ component/helper dùng chung (`admin-labels.ts`, `slug.ts`, `csv.ts`, `revalidate-storefront.ts`, `AdminPageHeader`, `AdminModal`, `AdminStatusToggle`, `AdminBilingualTabs`, `AdminImageField`, `AdminOrderInput`).
 
 ## [0.3.4] - 2026-12-22
 ### Changed

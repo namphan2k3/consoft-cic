@@ -5,6 +5,14 @@
 
 ---
 
+## [2026-12-23] – Phase 4 Wave 4B: Danh mục, Sản phẩm, Tabs Tính năng & Nâng cấp TipTap v2
+- **Phạm vi:**
+  - Nâng cấp `RichTextEditor` (tách `rich-text-toolbar.tsx`), sửa đồng bộ VI/EN, thanh thao tác bảng đầy đủ, đường kẻ ngang, căn đều, xóa định dạng, chế độ toàn màn hình, đếm từ/ký tự và kiểm tra an toàn link/ảnh/YouTube.
+  - Bổ sung `normalizeVideoEmbedInput`, `extractYouTubeVideoId`, `isSafeLinkUrl`, `isSafeImageUrl` trong `src/lib/sanitize-html.ts`.
+  - Hoàn thiện CRUD 3 lớp + **Atomic Partial PATCH** cho `categories`, `products`, `product_features`; thêm 6 API route `/api/admin/categories/**` & `/api/admin/products/**` (`requireAdminApiAuth(req, "editor")`).
+  - Thêm `/admin/categories`, `/admin/products` (4 tab form + 2 editor TipTap độc lập + quản lý tài liệu/video/tính năng & ảnh phụ).
+- **Tác động Production DB:** Không thay đổi schema SQL; sử dụng trực tiếp các bảng `consoft_web.categories`, `products`, `product_features`, `audit_logs`.
+
 ## [2026-12-23] – Phase 4 Wave 4A: CMS Auth Zero-Trust, TipTap RichTextEditor, Dashboard & Leads CRUD
 - **Phạm vi:**
   - Cài đặt bộ **TipTap v2** (`@tiptap/react`, starter-kit, table, image, link, youtube, underline, text-align, color).

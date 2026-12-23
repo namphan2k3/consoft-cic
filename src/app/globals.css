@@ -110,6 +110,12 @@ select:focus-visible {
   .cic-tiptap h3 {
     @apply mb-2 mt-3 text-[17px] font-bold text-brand-navy;
   }
+  .cic-tiptap h4 {
+    @apply mb-1.5 mt-3 text-[15px] font-bold text-brand-navy;
+  }
+  .cic-tiptap hr {
+    @apply my-4 border-t border-line-input;
+  }
   .cic-tiptap p {
     @apply my-2;
   }
@@ -129,17 +135,24 @@ select:focus-visible {
     @apply my-3 max-w-full border border-line;
   }
   .cic-tiptap table {
-    @apply my-3 w-full border-collapse;
+    @apply my-3 w-full table-fixed border-collapse;
   }
   .cic-tiptap th,
   .cic-tiptap td {
-    @apply border border-line-input px-3 py-2 text-left text-[13.5px];
+    @apply relative border border-line-input px-3 py-2 text-left text-[13.5px] align-top;
   }
   .cic-tiptap th {
     @apply bg-surface-soft font-bold text-brand-navy;
   }
+  .cic-tiptap .selectedCell::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: rgba(234, 88, 12, 0.12);
+  }
   .cic-tiptap iframe {
-    @apply my-3 aspect-video w-full max-w-2xl border-0;
+    @apply my-3 aspect-video h-auto w-full max-w-2xl border-0;
   }
 }
 

@@ -4,9 +4,18 @@ import {
   normalizeVietnameseSearch,
   type Locale,
 } from "@/lib/types";
-import { getProductRepo } from "@/lib/repo-factory";
+import { getCategoryRepo, getProductRepo } from "@/lib/repo-factory";
+import { normalizeVideoEmbedInput, sanitizeHtml } from "@/lib/sanitize-html";
+import { toVietnameseSlug } from "@/lib/slug";
 import { getDescendantCategoryIds } from "@/features/categories/service";
-import type { Product, ProductFeature } from "./schema";
+import {
+  createProductFeatureInputSchema,
+  createProductInputSchema,
+  updateProductFeatureInputSchema,
+  updateProductInputSchema,
+  type Product,
+  type ProductFeature,
+} from "./schema";
 
 export async function listPublishedProducts(): Promise<Product[]> {
   const all = await getProductRepo().findAll();
@@ -85,4 +94,271 @@ export async function searchProducts(
     );
     return hay.includes(needle);
   });
+}
+
+function hasProductEnContent(enData?: Product["enData"]): boolean {
+  if (!enData) return false;
+  return Boolean(
+    enData.name.trim() ||
+      enData.shortFeature.trim() ||
+      enData.descriptionHtml.trim() ||
+      enData.systemConfigHtml.trim() ||
+      enData.documents.length > 0 ||
+      enData.seo.title.trim(),
+  );
+}
+
+function hasFeatureEnContent(enData?: ProductFeature["enData"]): boolean {
+  if (!enData) return false;
+  return Boolean(enData.title.trim() || enData.contentHtml.trim());
+}
+
+export async function listAllProductsAdmin(): Promise<Product[]> {
+  const all = await getProductRepo().findAll();
+  return [...all].sort((a, b) => {
+    const orderDiff = (a.sortOrder ?? 999) - (b.sortOrder ?? 999);
+    if (orderDiff !== 0) return orderDiff;
+    return a.name.localeCompare(b.name, "vi");
+  });
+}
+
+export async function getProductByIdAdmin(id: string): Promise<Product | null> {
+  return getProductRepo().findById(id);
+}
+
+export async function createProductAdmin(
+  rawInput: unknown,
+): Promise<{ ok: true; item: Product } | { ok: false; error: string; status: 400 | 409 }> {
+  const parsed = createProductInputSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu sản phẩm không hợp lệ.",
+      status: 400,
+    };
+  }
+  const data = parsed.data;
+  const slug = toVietnameseSlug(data.slug || data.name);
+  if (!slug) {
+    return { ok: false, error: "Đường dẫn trang không hợp lệ.", status: 400 };
+  }
+
+  const repo = getProductRepo();
+  const conflict = await repo.findBySlug(slug);
+  if (conflict) {
+    return {
+      ok: false,
+      error: `Đường dẫn "${slug}" đã tồn tại. Vui lòng chọn tên hoặc đường dẫn khác.`,
+      status: 409,
+    };
+  }
+
+  let categorySlug = data.categorySlug || "sp-khac";
+  const categoryId = data.categoryId && data.categoryId !== "0" ? data.categoryId : null;
+  if (categoryId) {
+    const cat = await getCategoryRepo().findById(categoryId);
+    if (cat) categorySlug = cat.slug;
+  }
+
+  const enData = {
+    ...data.enData,
+    descriptionHtml: sanitizeHtml(data.enData.descriptionHtml),
+    systemConfigHtml: sanitizeHtml(data.enData.systemConfigHtml),
+  };
+
+  const created = await repo.create({
+    ...data,
+    slug,
+    categoryId,
+    categorySlug,
+    descriptionHtml: sanitizeHtml(data.descriptionHtml),
+    systemConfigHtml: sanitizeHtml(data.systemConfigHtml),
+    videoEmbedHtml: normalizeVideoEmbedInput(data.videoEmbedHtml),
+    enData,
+    enStatus: hasProductEnContent(enData) ? "legacy_import" : "none",
+  });
+  return { ok: true, item: created };
+}
+
+export async function updateProductAdmin(
+  id: string,
+  rawPatch: unknown,
+): Promise<{ ok: true; item: Product } | { ok: false; error: string; status: 400 | 404 | 409 }> {
+  const parsed = updateProductInputSchema.safeParse(rawPatch);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.",
+      status: 400,
+    };
+  }
+
+  const repo = getProductRepo();
+  const current = await repo.findById(id);
+  if (!current) {
+    return { ok: false, error: "Không tìm thấy sản phẩm.", status: 404 };
+  }
+
+  const data = parsed.data;
+  const patch: Parameters<typeof repo.update>[1] = {};
+
+  if (data.name !== undefined) patch.name = data.name;
+  if (data.code !== undefined) patch.code = data.code;
+  if (data.shortFeature !== undefined) patch.shortFeature = data.shortFeature;
+  if (data.descriptionHtml !== undefined) patch.descriptionHtml = sanitizeHtml(data.descriptionHtml);
+  if (data.systemConfigHtml !== undefined) patch.systemConfigHtml = sanitizeHtml(data.systemConfigHtml);
+  if (data.videoEmbedHtml !== undefined) patch.videoEmbedHtml = normalizeVideoEmbedInput(data.videoEmbedHtml);
+  if (data.bannerUrl !== undefined) patch.bannerUrl = data.bannerUrl;
+  if (data.imageUrl !== undefined) patch.imageUrl = data.imageUrl;
+  if (data.documents !== undefined) patch.documents = data.documents;
+  if (data.downloadFile !== undefined) patch.downloadFile = data.downloadFile;
+  if (data.isFeaturedHome !== undefined) patch.isFeaturedHome = data.isFeaturedHome;
+  if (data.sortOrder !== undefined) patch.sortOrder = data.sortOrder;
+  if (data.status !== undefined) patch.status = data.status;
+  if (data.seo !== undefined) patch.seo = data.seo;
+
+  if (data.slug !== undefined) {
+    const cleanSlug = toVietnameseSlug(data.slug || current.name);
+    if (!cleanSlug) {
+      return { ok: false, error: "Đường dẫn trang không hợp lệ.", status: 400 };
+    }
+    if (cleanSlug !== current.slug) {
+      const conflict = await repo.findBySlug(cleanSlug);
+      if (conflict && conflict.id !== id) {
+        return {
+          ok: false,
+          error: `Đường dẫn "${cleanSlug}" đã được dùng bởi sản phẩm khác.`,
+          status: 409,
+        };
+      }
+      patch.slug = cleanSlug;
+    }
+  }
+
+  if (data.categoryId !== undefined) {
+    const nextCatId = data.categoryId && data.categoryId !== "0" ? data.categoryId : null;
+    patch.categoryId = nextCatId;
+    if (nextCatId) {
+      const cat = await getCategoryRepo().findById(nextCatId);
+      if (cat) patch.categorySlug = cat.slug;
+    } else {
+      patch.categorySlug = "sp-khac";
+    }
+  } else if (data.categorySlug !== undefined) {
+    patch.categorySlug = data.categorySlug;
+  }
+
+  if (data.enData !== undefined) {
+    const cleanEn = {
+      ...data.enData,
+      descriptionHtml: sanitizeHtml(data.enData.descriptionHtml),
+      systemConfigHtml: sanitizeHtml(data.enData.systemConfigHtml),
+    };
+    patch.enData = cleanEn;
+    patch.enStatus = hasProductEnContent(cleanEn) ? "legacy_import" : "none";
+  }
+
+  const updated = await repo.update(id, patch);
+  if (!updated) {
+    return { ok: false, error: "Không tìm thấy sản phẩm.", status: 404 };
+  }
+  return { ok: true, item: updated };
+}
+
+export async function deleteProductAdmin(id: string): Promise<boolean> {
+  return getProductRepo().delete(id);
+}
+
+export async function listProductFeaturesAdmin(productId: string): Promise<ProductFeature[]> {
+  const rows = await getProductRepo().findFeaturesByProductId(productId);
+  return [...rows].sort((a, b) => (a.sortOrder ?? 999) - (b.sortOrder ?? 999));
+}
+
+export async function createProductFeatureAdmin(
+  productId: string,
+  rawInput: unknown,
+): Promise<{ ok: true; item: ProductFeature } | { ok: false; error: string; status: 400 | 404 }> {
+  const parsed = createProductFeatureInputSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu tính năng không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getProductRepo();
+  const product = await repo.findById(productId);
+  if (!product) {
+    return { ok: false, error: "Không tìm thấy sản phẩm.", status: 404 };
+  }
+
+  const data = parsed.data;
+  const slug = toVietnameseSlug(data.slug || data.title) || `tinh-nang-${Date.now()}`;
+  const enData = {
+    ...data.enData,
+    contentHtml: sanitizeHtml(data.enData.contentHtml),
+  };
+
+  const created = await repo.createFeature(productId, {
+    ...data,
+    slug,
+    contentHtml: sanitizeHtml(data.contentHtml),
+    enData,
+    enStatus: hasFeatureEnContent(enData) ? "legacy_import" : "none",
+  });
+  return { ok: true, item: created };
+}
+
+export async function updateProductFeatureAdmin(
+  productId: string,
+  featureId: string,
+  rawPatch: unknown,
+): Promise<{ ok: true; item: ProductFeature } | { ok: false; error: string; status: 400 | 404 }> {
+  const parsed = updateProductFeatureInputSchema.safeParse(rawPatch);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getProductRepo();
+  const current = await repo.findFeatureById(featureId);
+  if (!current || current.productId !== productId) {
+    return { ok: false, error: "Không tìm thấy mục tính năng.", status: 404 };
+  }
+
+  const data = parsed.data;
+  const patch: Parameters<typeof repo.updateFeature>[1] = {};
+  if (data.title !== undefined) patch.title = data.title;
+  if (data.slug !== undefined) patch.slug = toVietnameseSlug(data.slug || current.title) || current.slug;
+  if (data.contentHtml !== undefined) patch.contentHtml = sanitizeHtml(data.contentHtml);
+  if (data.iconUrl !== undefined) patch.iconUrl = data.iconUrl;
+  if (data.subTabs !== undefined) patch.subTabs = data.subTabs;
+  if (data.sortOrder !== undefined) patch.sortOrder = data.sortOrder;
+  if (data.status !== undefined) patch.status = data.status;
+  if (data.enData !== undefined) {
+    const cleanEn = {
+      ...data.enData,
+      contentHtml: sanitizeHtml(data.enData.contentHtml),
+    };
+    patch.enData = cleanEn;
+    patch.enStatus = hasFeatureEnContent(cleanEn) ? "legacy_import" : "none";
+  }
+
+  const updated = await repo.updateFeature(featureId, patch);
+  if (!updated) {
+    return { ok: false, error: "Không tìm thấy mục tính năng.", status: 404 };
+  }
+  return { ok: true, item: updated };
+}
+
+export async function deleteProductFeatureAdmin(
+  productId: string,
+  featureId: string,
+): Promise<boolean> {
+  const repo = getProductRepo();
+  const current = await repo.findFeatureById(featureId);
+  if (!current || current.productId !== productId) return false;
+  return repo.deleteFeature(featureId);
 }

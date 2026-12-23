@@ -35,14 +35,14 @@ export default async function AdminDashboardPage() {
       value: m.productsTotal,
       hint: "Đang quản lý trên website",
       Icon: Package,
-      href: null,
+      href: "/admin/products",
     },
     {
       label: "Danh mục sản phẩm",
       value: m.categoriesTotal,
       hint: "Phân nhóm menu tối đa 3 cấp",
       Icon: FolderTree,
-      href: null,
+      href: "/admin/categories",
     },
     {
       label: "Tin tức & Giới thiệu",
