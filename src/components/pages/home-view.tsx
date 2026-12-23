@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { Locale } from "@/lib/types";
 import { getHeroSlides } from "@/features/banners/service";
 import { getFeaturedHomeProducts } from "@/features/products/service";
@@ -13,6 +14,9 @@ export async function HomeView({ locale }: { locale: Locale }) {
 
   return (
     <StorefrontShell locale={locale}>
+      <h1 className="sr-only">
+        {locale === "en" ? siteConfig.companyNameEn : siteConfig.companyName}
+      </h1>
       <HeroSlider locale={locale} slides={slides} />
       <FeaturedProductsGrid locale={locale} products={featured} />
     </StorefrontShell>

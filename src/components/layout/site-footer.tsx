@@ -35,8 +35,8 @@ export function SiteFooter({
   return (
     <footer className="border-t-[3px] border-brand-primary bg-brand-navy text-white/90">
       <div className="wrap py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-12">
-          <div className="lg:col-span-2">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-[230px_150px_1fr_1fr]">
+          <div>
             <h3 className="mb-4 text-[20px] font-normal text-white">
               {t.introduction}
             </h3>
@@ -65,7 +65,7 @@ export function SiteFooter({
             </ul>
           </div>
 
-          <div className="lg:col-span-2">
+          <div>
             <h3 className="mb-4 text-[20px] font-normal text-white">
               {t.categories}
             </h3>
@@ -88,7 +88,7 @@ export function SiteFooter({
             </ul>
           </div>
 
-          <div className="lg:col-span-4">
+          <div>
             <h3 className="mb-4 text-[20px] font-normal text-white">
               {t.contact}
             </h3>
@@ -130,7 +130,7 @@ export function SiteFooter({
             </div>
           </div>
 
-          <div className="lg:col-span-4">
+          <div>
             <h3 className="mb-4 text-[20px] font-normal text-white">
               {locale === "en" ? hcm.titleEn : hcm.title}
             </h3>

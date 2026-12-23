@@ -16,11 +16,19 @@ export async function listPublishedProducts(): Promise<Product[]> {
 }
 
 /**
- * Exact 3x2 featured grid on Homepage (`home = 1`, `position ASC`, limit 6).
+ * Exact 3x2 featured grid on Homepage (`home = 1`, `position ASC, id ASC`, limit 6)
+ * matching live `consoft.vn` order (SAP2000, SACS, ETABS, PLAXIS 3D, OpenRail, OpenBridge).
  */
 export async function getFeaturedHomeProducts(limit = 6): Promise<Product[]> {
   const all = await listPublishedProducts();
-  return all.filter((p) => p.isFeaturedHome).slice(0, limit);
+  return all
+    .filter((p) => p.isFeaturedHome)
+    .sort((a, b) => {
+      const orderDiff = (a.sortOrder ?? 9999) - (b.sortOrder ?? 9999);
+      if (orderDiff !== 0) return orderDiff;
+      return (a.legacyId ?? 999999) - (b.legacyId ?? 999999);
+    })
+    .slice(0, limit);
 }
 
 export async function listProductsByCategoryId(

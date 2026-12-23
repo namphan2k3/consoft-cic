@@ -73,30 +73,35 @@ select:focus-visible {
 }
 
 /* Safe fluid styling for migrated legacy CKEditor HTML */
-.legacy-html-content {
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
+@layer components {
+  .legacy-html-content {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
 
-.legacy-html-content img {
-  display: block;
-  max-width: 100% !important;
-  height: auto !important;
-  margin-inline: auto;
-}
+  .legacy-html-content img {
+    display: block;
+    max-width: 100% !important;
+    height: auto !important;
+    margin-inline: auto;
+  }
 
-.legacy-html-content table {
-  display: block;
-  width: 100% !important;
-  overflow-x: auto;
-  border-collapse: collapse;
-}
+  .legacy-html-content table {
+    display: block;
+    width: 100% !important;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
 
-.legacy-html-content iframe {
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 0;
+  .legacy-html-content iframe {
+    display: block;
+    width: 100% !important;
+    max-width: 100%;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    border: 0;
+  }
 }
 
 @layer components {

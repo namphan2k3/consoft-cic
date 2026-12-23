@@ -105,7 +105,10 @@ export function HeroSlider({ locale, slides }: HeroSliderProps) {
       })}
 
       <div className="wrap relative z-10 flex h-full items-center">
-        <div key={current.id} className="animate-hero-fade-up max-w-xl text-white">
+        <div
+          key={current.id}
+          className="animate-hero-fade-up max-w-xl px-12 text-white sm:px-14"
+        >
           {title && (
             <h2 className="mb-3 text-[24px] font-bold leading-tight drop-shadow-sm sm:text-[32px]">
               {title}
