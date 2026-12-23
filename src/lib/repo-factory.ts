@@ -30,6 +30,12 @@ import { dbLeadRepo } from "@/features/leads/db.repo";
 import type { RedirectRepository } from "@/features/redirects/repository";
 import { mockRedirectRepo } from "@/features/redirects/mock.repo";
 import { dbRedirectRepo } from "@/features/redirects/db.repo";
+import type { AdminUserRepository } from "@/features/admin-users/repository";
+import { mockAdminUserRepo } from "@/features/admin-users/mock.repo";
+import { dbAdminUserRepo } from "@/features/admin-users/db.repo";
+import type { AuditLogRepository } from "@/features/audit-logs/repository";
+import { mockAuditLogRepo } from "@/features/audit-logs/mock.repo";
+import { dbAuditLogRepo } from "@/features/audit-logs/db.repo";
 
 export type EntityDataSourceKey =
   | "CATEGORIES"
@@ -42,6 +48,8 @@ export type EntityDataSourceKey =
   | "SETTINGS"
   | "LEADS"
   | "REDIRECTS"
+  | "ADMIN_USERS"
+  | "AUDIT_LOGS"
   | "MEDIA";
 
 export function resolveDataSource(entity: EntityDataSourceKey): "mock" | "db" {
@@ -97,4 +105,12 @@ export function getLeadRepo(): LeadRepository {
 
 export function getRedirectRepo(): RedirectRepository {
   return selectRepository("REDIRECTS", { mock: mockRedirectRepo, db: dbRedirectRepo });
+}
+
+export function getAdminUserRepo(): AdminUserRepository {
+  return selectRepository("ADMIN_USERS", { mock: mockAdminUserRepo, db: dbAdminUserRepo });
+}
+
+export function getAuditLogRepo(): AuditLogRepository {
+  return selectRepository("AUDIT_LOGS", { mock: mockAuditLogRepo, db: dbAuditLogRepo });
 }

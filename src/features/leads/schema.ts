@@ -33,5 +33,18 @@ export const createLeadInputSchema = z.object({
   website: z.string().max(200).optional(),
 });
 
+export const updateLeadInputSchema = z.object({
+  status: leadStatusSchema.optional(),
+  fullName: z.string().trim().min(2, "Vui lòng nhập họ và tên.").max(150).optional(),
+  company: z.string().trim().max(200).optional(),
+  email: z.string().trim().email("Địa chỉ email chưa hợp lệ.").max(150).optional(),
+  phone: z.string().trim().max(40).optional(),
+  address: z.string().trim().max(250).optional(),
+  subject: z.string().trim().max(200).optional(),
+  message: z.string().trim().max(3000).optional(),
+  leadType: leadTypeSchema.optional(),
+});
+
 export type Lead = z.infer<typeof leadSchema>;
 export type CreateLeadInput = z.infer<typeof createLeadInputSchema>;
+export type UpdateLeadInput = z.infer<typeof updateLeadInputSchema>;

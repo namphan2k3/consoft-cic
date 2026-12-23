@@ -13,3 +13,5 @@
    - Toàn bộ bảng, index, function, trigger, RLS đặt trong schema `consoft_web`. Cấm động vào `public.*`, `auth.*` hay `altus_web.*`.
 6. **Xử lý HTML di sản an toàn (XSS Prevention):**
    - Mọi nội dung HTML từ CKEditor cũ (`products`, `product_tabs`, `articles`, `static_pages`) bắt buộc đi qua sanitizer (loại bỏ `<script>`, `on*=` handlers, `javascript:` URLs — đặc biệt loại bỏ PureChat `<script>` nhúng sẵn trong `static_pages` id=45) trước khi render.
+7. **UX thân thiện & hạn chế từ kỹ thuật trên giao diện CMS:**
+   - Tuân thủ đầy đủ `docs/cms/03-quy-chuan-ux-ngon-ngu-va-component-dung-chung.md`: chỉ làm đủ chức năng như `AdminCP` cũ nhưng dễ dùng hơn; không đưa thuật ngữ kỹ thuật (`Zero-Trust`, `HMAC`, `RBAC`, `Audit`, `Slug`, `Leads`, `Schema`, `Wave`) ra UI người dùng; tái sử dụng bộ utility & component dùng chung (`admin-labels.ts`, `slug.ts`, `csv.ts`, `revalidate-storefront.ts`, `AdminPageHeader`, `AdminModal`, `AdminStatusToggle`, `AdminBilingualTabs`, `AdminImageField`, `AdminOrderInput`).

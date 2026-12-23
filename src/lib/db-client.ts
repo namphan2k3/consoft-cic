@@ -19,6 +19,9 @@ export interface DbAdapter {
   selectOne(table: string, where: Record<string, DbWhereValue>): Promise<DbRow | null>;
   insertOne(table: string, values: DbRow): Promise<DbRow>;
   upsertOne(table: string, values: DbRow, conflictColumn: string): Promise<DbRow>;
+  updateOne(table: string, where: Record<string, DbWhereValue>, values: DbRow): Promise<DbRow | null>;
+  deleteOne(table: string, where: Record<string, DbWhereValue>): Promise<boolean>;
+  count(table: string, where?: Record<string, DbWhereValue>): Promise<number>;
 }
 
 const IDENTIFIER_REGEX = /^[a-z_][a-z0-9_]*$/;
@@ -201,6 +204,44 @@ function createPgAdapter(databaseUrl: string): DbAdapter {
       }
       return res.rows[0];
     },
+
+    async updateOne(table, where, values) {
+      const safeTable = assertIdentifier(table, "table");
+      const updateCols = Object.keys(values).map((c) => assertIdentifier(c, "column"));
+      if (updateCols.length === 0) {
+        return this.selectOne(table, where);
+      }
+      const params: unknown[] = updateCols.map((c) => values[c]);
+      const setClause = updateCols.map((c, i) => `"${c}" = $${i + 1}`).join(", ");
+      const whereClause = buildWhereClause(where, params);
+      if (!whereClause) {
+        throw new Error(`[consoft-web db] updateOne on "${safeTable}" requires a WHERE clause.`);
+      }
+      const sql = `UPDATE "${schema}"."${safeTable}" SET ${setClause}${whereClause} RETURNING *`;
+      const res = await pool.query<DbRow>(sql, params);
+      return res.rows[0] ?? null;
+    },
+
+    async deleteOne(table, where) {
+      const safeTable = assertIdentifier(table, "table");
+      const params: unknown[] = [];
+      const whereClause = buildWhereClause(where, params);
+      if (!whereClause) {
+        throw new Error(`[consoft-web db] deleteOne on "${safeTable}" requires a WHERE clause.`);
+      }
+      const sql = `DELETE FROM "${schema}"."${safeTable}"${whereClause}`;
+      const res = await pool.query(sql, params);
+      return (res.rowCount ?? 0) > 0;
+    },
+
+    async count(table, where) {
+      const safeTable = assertIdentifier(table, "table");
+      const params: unknown[] = [];
+      const whereClause = buildWhereClause(where, params);
+      const sql = `SELECT COUNT(*)::int AS cnt FROM "${schema}"."${safeTable}"${whereClause}`;
+      const res = await pool.query<{ cnt: number }>(sql, params);
+      return Number(res.rows[0]?.cnt ?? 0);
+    },
   };
 }
 
@@ -279,6 +320,56 @@ function createSupabaseAdapter(url: string, serviceRoleKey: string): DbAdapter {
         throw new Error(`[consoft-web supabase] upsert ${safeTable}: ${error?.message ?? "No row"}`);
       }
       return data as DbRow;
+    },
+
+    async updateOne(table, where, values) {
+      const safeTable = assertIdentifier(table, "table");
+      if (Object.keys(where).length === 0) {
+        throw new Error(`[consoft-web supabase] updateOne on "${safeTable}" requires a WHERE clause.`);
+      }
+      let query = client.schema(schema).from(safeTable).update(values);
+      for (const [col, val] of Object.entries(where)) {
+        const safeCol = assertIdentifier(col, "column");
+        query = val === null ? query.is(safeCol, null) : query.eq(safeCol, val);
+      }
+      const { data, error } = await query.select("*").maybeSingle();
+      if (error) {
+        throw new Error(`[consoft-web supabase] update ${safeTable}: ${error.message}`);
+      }
+      return (data as DbRow | null) ?? null;
+    },
+
+    async deleteOne(table, where) {
+      const safeTable = assertIdentifier(table, "table");
+      if (Object.keys(where).length === 0) {
+        throw new Error(`[consoft-web supabase] deleteOne on "${safeTable}" requires a WHERE clause.`);
+      }
+      let query = client.schema(schema).from(safeTable).delete({ count: "exact" });
+      for (const [col, val] of Object.entries(where)) {
+        const safeCol = assertIdentifier(col, "column");
+        query = val === null ? query.is(safeCol, null) : query.eq(safeCol, val);
+      }
+      const { error, count } = await query;
+      if (error) {
+        throw new Error(`[consoft-web supabase] delete ${safeTable}: ${error.message}`);
+      }
+      return (count ?? 0) > 0;
+    },
+
+    async count(table, where) {
+      const safeTable = assertIdentifier(table, "table");
+      let query = client.schema(schema).from(safeTable).select("*", { count: "exact", head: true });
+      if (where) {
+        for (const [col, val] of Object.entries(where)) {
+          const safeCol = assertIdentifier(col, "column");
+          query = val === null ? query.is(safeCol, null) : query.eq(safeCol, val);
+        }
+      }
+      const { error, count } = await query;
+      if (error) {
+        throw new Error(`[consoft-web supabase] count ${safeTable}: ${error.message}`);
+      }
+      return count ?? 0;
     },
   };
 }

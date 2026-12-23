@@ -1,9 +1,18 @@
 import "server-only";
 import { getLeadRepo } from "@/lib/repo-factory";
-import { createLeadInputSchema, type CreateLeadInput, type Lead } from "./schema";
+import {
+  createLeadInputSchema,
+  updateLeadInputSchema,
+  type CreateLeadInput,
+  type Lead,
+} from "./schema";
 
 export async function listLeads(): Promise<Lead[]> {
   return getLeadRepo().findAll();
+}
+
+export async function getLeadById(id: string): Promise<Lead | null> {
+  return getLeadRepo().findById(id);
 }
 
 export async function submitLead(
@@ -26,4 +35,24 @@ export async function submitLead(
   };
   const lead = await getLeadRepo().create(cleanInput);
   return { ok: true, lead };
+}
+
+export async function updateLeadAdmin(
+  id: string,
+  rawPatch: unknown,
+): Promise<{ ok: true; lead: Lead } | { ok: false; error: string; status: 400 | 404 }> {
+  const parsed = updateLeadInputSchema.safeParse(rawPatch);
+  if (!parsed.success) {
+    const firstMsg = parsed.error.issues[0]?.message ?? "Dữ liệu cập nhật không hợp lệ.";
+    return { ok: false, error: firstMsg, status: 400 };
+  }
+  const updated = await getLeadRepo().update(id, parsed.data);
+  if (!updated) {
+    return { ok: false, error: "Không tìm thấy yêu cầu tư vấn.", status: 404 };
+  }
+  return { ok: true, lead: updated };
+}
+
+export async function deleteLeadAdmin(id: string): Promise<boolean> {
+  return getLeadRepo().delete(id);
 }

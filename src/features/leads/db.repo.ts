@@ -1,7 +1,7 @@
 import "server-only";
 import crypto from "node:crypto";
 import { getDbAdapter } from "@/lib/db-client";
-import { leadSchema, type CreateLeadInput, type Lead } from "./schema";
+import { leadSchema, type CreateLeadInput, type Lead, type UpdateLeadInput } from "./schema";
 import type { LeadRepository } from "./repository";
 
 function toIsoString(val: unknown): string {
@@ -37,6 +37,10 @@ export const dbLeadRepo: LeadRepository = {
     });
     return rows.map(toLead);
   },
+  async findById(id: string) {
+    const row = await getDbAdapter().selectOne("leads", { id });
+    return row ? toLead(row) : null;
+  },
   async create(input: CreateLeadInput) {
     const inserted = await getDbAdapter().insertOne("leads", {
       id: `lead-${crypto.randomUUID()}`,
@@ -53,5 +57,22 @@ export const dbLeadRepo: LeadRepository = {
       status: "new",
     });
     return toLead(inserted);
+  },
+  async update(id: string, patch: UpdateLeadInput) {
+    const values: Record<string, unknown> = {};
+    if (patch.status !== undefined) values.status = patch.status;
+    if (patch.leadType !== undefined) values.lead_type = patch.leadType;
+    if (patch.fullName !== undefined) values.full_name = patch.fullName;
+    if (patch.company !== undefined) values.company = patch.company;
+    if (patch.email !== undefined) values.email = patch.email;
+    if (patch.phone !== undefined) values.phone = patch.phone;
+    if (patch.address !== undefined) values.address = patch.address;
+    if (patch.subject !== undefined) values.subject = patch.subject;
+    if (patch.message !== undefined) values.message = patch.message;
+    const updated = await getDbAdapter().updateOne("leads", { id }, values);
+    return updated ? toLead(updated) : null;
+  },
+  async delete(id: string) {
+    return getDbAdapter().deleteOne("leads", { id });
   },
 };

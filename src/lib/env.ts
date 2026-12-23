@@ -18,6 +18,8 @@ const serverEnvSchema = z.object({
   DATA_SOURCE_SETTINGS: dataSourceEnum.optional(),
   DATA_SOURCE_LEADS: dataSourceEnum.optional(),
   DATA_SOURCE_REDIRECTS: dataSourceEnum.optional(),
+  DATA_SOURCE_ADMIN_USERS: dataSourceEnum.optional(),
+  DATA_SOURCE_AUDIT_LOGS: dataSourceEnum.optional(),
   DATA_SOURCE_MEDIA: dataSourceEnum.optional(),
   NEXT_PUBLIC_SITE_URL: z.string().default("http://localhost:3030"),
   LEGACY_DATA_ROOT: z.string().default("D:/Workspace/consoft"),

@@ -98,6 +98,33 @@ function createInMemoryAdapter(initialTables: Record<string, DbRow[]>): DbAdapte
       store.set(table, rows);
       return next;
     },
+    async updateOne(table, where, values) {
+      const rows = store.get(table) ?? [];
+      const idx = rows.findIndex((row) =>
+        Object.entries(where).every(([col, val]) =>
+          val === null ? row[col] === null || row[col] === undefined : row[col] === val,
+        ),
+      );
+      if (idx === -1) return null;
+      rows[idx] = { ...rows[idx], ...values };
+      store.set(table, rows);
+      return rows[idx];
+    },
+    async deleteOne(table, where) {
+      const rows = store.get(table) ?? [];
+      const idx = rows.findIndex((row) =>
+        Object.entries(where).every(([col, val]) =>
+          val === null ? row[col] === null || row[col] === undefined : row[col] === val,
+        ),
+      );
+      if (idx === -1) return false;
+      rows.splice(idx, 1);
+      store.set(table, rows);
+      return true;
+    },
+    async count(table, where) {
+      return filterRows(table, where).length;
+    },
   };
 }
 

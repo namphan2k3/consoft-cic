@@ -102,6 +102,45 @@ select:focus-visible {
     margin-inline: auto;
     border: 0;
   }
+
+  /* TipTap CMS editor typography & table styling */
+  .cic-tiptap h2 {
+    @apply mb-2 mt-4 text-[20px] font-bold text-brand-navy;
+  }
+  .cic-tiptap h3 {
+    @apply mb-2 mt-3 text-[17px] font-bold text-brand-navy;
+  }
+  .cic-tiptap p {
+    @apply my-2;
+  }
+  .cic-tiptap ul {
+    @apply my-2 list-disc pl-6;
+  }
+  .cic-tiptap ol {
+    @apply my-2 list-decimal pl-6;
+  }
+  .cic-tiptap blockquote {
+    @apply my-3 border-l-4 border-brand-primary bg-surface-soft px-4 py-2 italic text-ink-body;
+  }
+  .cic-tiptap a {
+    @apply text-brand-primary underline;
+  }
+  .cic-tiptap img {
+    @apply my-3 max-w-full border border-line;
+  }
+  .cic-tiptap table {
+    @apply my-3 w-full border-collapse;
+  }
+  .cic-tiptap th,
+  .cic-tiptap td {
+    @apply border border-line-input px-3 py-2 text-left text-[13.5px];
+  }
+  .cic-tiptap th {
+    @apply bg-surface-soft font-bold text-brand-navy;
+  }
+  .cic-tiptap iframe {
+    @apply my-3 aspect-video w-full max-w-2xl border-0;
+  }
 }
 
 @layer components {

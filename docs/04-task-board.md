@@ -41,7 +41,8 @@
 - [ ] ⬜ *(Chờ biến kết nối DB từ user)* Điền `DATABASE_URL` (PostgreSQL 18) hoặc `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY` vào `.env.local`, chạy `npm run db:migrate && npm run db:seed:legacy && npm run db:verify:parity`, sau đó bật `DATA_SOURCE=db` (hoặc từng `DATA_SOURCE_<ENTITY>=db`).
 
 ## Phase 4: CMS `/admin` Zero-Trust, Kiểm Toán & Golive
-- [ ] ⬜ Admin Auth HMAC + RBAC (`super_admin | editor | sales`) + `requireAdminApiAuth` trên 100% API quản trị.
-- [ ] ⬜ CMS UI System (`<AdminWorkspaceShell />`, `<AdminDataTable />` cấm cuộn ngang `<= 960px`, `<AdminConfirmDialog />`, `<AdminSeoBox />` 3 cấp).
-- [ ] ⬜ Hoàn thiện các màn hình quản trị thay thế `AdminCP` cũ (Leads, Products + Tabs, Categories, Articles, Banners, Partners, Supports, Pages, Media, SEO/Redirects, Settings, Users/Audit Logs).
+- [x] 🔄 **Wave 4A — Core CMS, Auth Zero-Trust, TipTap RichTextEditor, Dashboard & Leads CRUD:** `DbAdapter` CRUD, HMAC-SHA256 + `scrypt` RBAC, `admin_users`, `audit_logs`, `AdminWorkspaceShell`, `AdminDataTable`, `AdminConfirmDialog`, `AdminSeoBox`, `RichTextEditor` (TipTap v2), `/admin/login`, `/admin`, `/admin/leads`. Docs: `docs/cms/02-wave-4a-core-auth-va-leads.md`.
+- [ ] ⬜ **Wave 4B — Danh mục, Sản phẩm & Tabs tính năng** (`/admin/categories`, `/admin/products`).
+- [ ] ⬜ **Wave 4C — Tin tức, Chuyên mục, Trang tĩnh, Banner, Đối tác & Hỗ trợ**.
+- [ ] ⬜ **Wave 4D — Media dual-mode, SEO/Redirects, Settings, Users & Audit Logs**.
 - [ ] ⬜ Kiểm toán bảo mật, đối chiếu 301 Redirects & Cutover Production.

@@ -1,19 +1,19 @@
 # CMS 01 – Tổng Quan & Các Phân Hệ Quản Trị (`/admin`)
 
-Giao diện CMS cố định **100% Tiếng Việt**, bảo mật Zero-Trust (`requireAdminApiAuth` trên 100% API quản trị trừ login), phân quyền RBAC `super_admin | editor | sales`.
+Giao diện CMS cố định **100% Tiếng Việt tự nhiên (hạn chế từ kỹ thuật)**, đủ chức năng như `AdminCP` cũ nhưng gọn nhẹ và dễ dùng hơn. Quy chuẩn chi tiết xem tại `docs/cms/03-quy-chuan-ux-ngon-ngu-va-component-dung-chung.md`.
 
-| Route | Phân hệ | Thay thế `AdminCP` cũ | Quyền tối thiểu |
+| Route | Tên hiển thị trên CMS | Thay thế `AdminCP` cũ | Vai trò tối thiểu |
 | :--- | :--- | :--- | :--- |
-| `/admin` | Tổng quan & thống kê nhanh | `AdminCP/home` | `sales` |
-| `/admin/leads` | Hộp thư Yêu cầu tư vấn / Báo giá | `AdminCP/contacts` | `sales` |
-| `/admin/products` | Quản lý Sản phẩm + Tabs tính năng (`product_tabs`) | `AdminCP/products`, `factories` | `editor` |
-| `/admin/categories` | Quản lý Danh mục phần mềm đa cấp | `AdminCP/productcategories` | `editor` |
-| `/admin/articles` | Quản lý Tin tức & Đào tạo + Chuyên mục | `AdminCP/articles`, `categories` | `editor` |
-| `/admin/banners` | Quản lý Slider & Banner trang trong | `AdminCP/ads`, `adsgroups` | `editor` |
-| `/admin/partners` | Quản lý Đối tác / Hãng phần mềm | `AdminCP/partners` | `editor` |
-| `/admin/supports` | Quản lý Chuyên viên hỗ trợ Bắc/Nam | `AdminCP/supports` | `editor` |
-| `/admin/pages` | Quản lý Trang tĩnh & Menu điều hướng | `AdminCP/staticpages`, `menu` | `editor` |
-| `/admin/media` | Thư viện Media (`consoft-media`) | `ckfinder` cũ | `editor` |
-| `/admin/seo` | SEO & Quản lý bảng 301 Redirects `.html` | Mới | `editor` |
-| `/admin/settings` | Cấu hình chung site & liên hệ | `AdminCP/configs` | `super_admin` |
-| `/admin/users` & `/admin/logs` | Tài khoản RBAC & Nhật ký Audit | `AdminCP/users` | `super_admin` |
+| `/admin` | Tổng quan | `AdminCP/home` | Kinh doanh |
+| `/admin/leads` | Yêu cầu khách hàng | `AdminCP/contacts` | Kinh doanh |
+| `/admin/products` | Sản phẩm & Tính năng | `AdminCP/products`, `factories` | Biên tập viên |
+| `/admin/categories` | Danh mục phần mềm | `AdminCP/productcategories` | Biên tập viên |
+| `/admin/articles` | Tin tức & Chuyên mục | `AdminCP/articles`, `categories` | Biên tập viên |
+| `/admin/banners` | Banner & Slide trang chủ | `AdminCP/ads`, `adsgroups` | Biên tập viên |
+| `/admin/partners` | Khách hàng & Đối tác | `AdminCP/partners` | Biên tập viên |
+| `/admin/supports` | Nhân viên hỗ trợ | `AdminCP/supports` | Biên tập viên |
+| `/admin/pages` | Trang tĩnh | `AdminCP/staticpages` | Biên tập viên |
+| `/admin/media` | Thư viện ảnh | `ckfinder` cũ | Biên tập viên |
+| `/admin/seo` | SEO & Chuyển hướng link | Mới | Biên tập viên |
+| `/admin/settings` | Cài đặt chung | `AdminCP/configs` | Quản trị viên |
+| `/admin/users` & `/admin/logs` | Tài khoản quản trị & Lịch sử thao tác | `AdminCP/users` | Quản trị viên |

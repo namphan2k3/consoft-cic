@@ -5,6 +5,15 @@
 
 ---
 
+## [2026-12-23] – Phase 4 Wave 4A: CMS Auth Zero-Trust, TipTap RichTextEditor, Dashboard & Leads CRUD
+- **Phạm vi:**
+  - Cài đặt bộ **TipTap v2** (`@tiptap/react`, starter-kit, table, image, link, youtube, underline, text-align, color).
+  - Bổ sung `updateOne`, `deleteOne`, `count` vào `src/lib/db-client.ts`.
+  - Thêm `admin-password.ts` (`scrypt`), `admin-session.ts` (`HMAC-SHA256`), `admin-auth.ts` (`requireAdminApiAuth` / `getServerAdminSession`), CLI `scripts/admin-create-user.mjs` (`npm run admin:create-user`).
+  - Thêm module 3 lớp `admin-users`, `audit-logs`, `dashboard`, nâng cấp CRUD cho `leads`.
+  - Thêm 6 API route `/api/admin/**` (100% kiểm tra auth trừ `/auth/login`) và 3 màn hình `/admin/login`, `/admin`, `/admin/leads`.
+- **Tác động Production DB:** Không thêm/sửa migration; sử dụng trực tiếp các bảng `consoft_web.admin_users`, `consoft_web.audit_logs`, `consoft_web.leads` đã có.
+
 ## [2026-12-21] – Phase 3: SQL Migrations `0001..0006` (`consoft_web`), Dual DB Adapter, CLI Scripts & API Hardening
 - **Phạm vi:**
   - Thêm `supabase/migrations/0001_init_schema_and_enums.sql` đến `0006_rls_and_grants.sql` (cô lập 100% trong schema `consoft_web`, 16 bảng, 100% bật RLS, không đụng schema khác).
