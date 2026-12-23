@@ -9,6 +9,7 @@ import {
   Package,
 } from "lucide-react";
 import { getDashboardMetrics } from "@/features/dashboard/service";
+import { getServerAdminSession } from "@/lib/admin-auth";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import {
   LEAD_STATUS_BADGE_CLASSES,
@@ -21,6 +22,8 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   const m = await getDashboardMetrics();
+  const session = getServerAdminSession();
+  const canManageContent = session?.role === "editor" || session?.role === "super_admin";
 
   const cards = [
     {
@@ -35,35 +38,35 @@ export default async function AdminDashboardPage() {
       value: m.productsTotal,
       hint: "Đang quản lý trên website",
       Icon: Package,
-      href: "/admin/products",
+      href: canManageContent ? "/admin/products" : null,
     },
     {
       label: "Danh mục sản phẩm",
       value: m.categoriesTotal,
       hint: "Phân nhóm menu tối đa 3 cấp",
       Icon: FolderTree,
-      href: "/admin/categories",
+      href: canManageContent ? "/admin/categories" : null,
     },
     {
       label: "Tin tức & Giới thiệu",
       value: m.articlesTotal,
       hint: "Hỗ trợ tiếng Việt & tiếng Anh",
       Icon: Newspaper,
-      href: "/admin/articles",
+      href: canManageContent ? "/admin/articles" : null,
     },
     {
       label: "Khách hàng & Đối tác",
       value: m.partnersTotal,
       hint: "Logo hiển thị ở cuối trang",
       Icon: Handshake,
-      href: "/admin/partners",
+      href: canManageContent ? "/admin/partners" : null,
     },
     {
       label: "Chuyển hướng link cũ",
       value: m.redirectsTotal,
       hint: "Tự động chuyển sang link mới",
       Icon: Globe,
-      href: "/admin/seo",
+      href: canManageContent ? "/admin/seo" : null,
     },
   ];
 

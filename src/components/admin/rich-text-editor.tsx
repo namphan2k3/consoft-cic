@@ -24,6 +24,7 @@ import {
   RichTextToolbar,
   type InsertDialogMode,
 } from "./rich-text-toolbar";
+import { AdminMediaLibraryModal } from "./admin-media-library-modal";
 
 interface RichTextEditorProps {
   value: string;
@@ -69,6 +70,7 @@ export function RichTextEditor({
   const [dialogAlt, setDialogAlt] = useState("");
   const [dialogError, setDialogError] = useState("");
   const [uploading, setUploading] = useState(false);
+  const [libraryOpen, setLibraryOpen] = useState(false);
   const lastEmittedRef = useRef<string>(value);
 
   const editor = useEditor({
@@ -159,12 +161,6 @@ export function RichTextEditor({
       formData.append("file", file);
       formData.append("folder", "editor");
       const res = await fetch("/api/upload", { method: "POST", body: formData });
-      if (res.status === 404) {
-        setDialogError(
-          "Tính năng tải ảnh trực tiếp sẽ được bật ở đợt hoàn thiện thư viện ảnh. Hiện bạn có thể dán đường dẫn ảnh.",
-        );
-        return;
-      }
       const json = (await res.json()) as { ok?: boolean; url?: string; error?: string };
       if (!res.ok || !json.ok || !json.url) {
         setDialogError(json.error ?? "Không thể tải ảnh lên.");
@@ -244,6 +240,7 @@ export function RichTextEditor({
         }}
         onAltChange={setDialogAlt}
         onUploadImage={(file) => void handleUploadImage(file)}
+        onOpenLibrary={() => setLibraryOpen(true)}
         onApply={applyInsertDialog}
         onRemoveLink={
           editor?.isActive("link")
@@ -287,6 +284,16 @@ export function RichTextEditor({
           {stats.words} từ · {stats.chars} ký tự
         </span>
       </div>
+
+      <AdminMediaLibraryModal
+        open={libraryOpen}
+        folder="editor"
+        onClose={() => setLibraryOpen(false)}
+        onSelect={(url) => {
+          setDialogUrl(url);
+          setDialogError("");
+        }}
+      />
     </div>
   );
 }

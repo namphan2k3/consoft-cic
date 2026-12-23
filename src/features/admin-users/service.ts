@@ -17,6 +17,50 @@ const updateAdminUserPatchSchema = z.object({
   password: z.string().min(8, "Mật khẩu mới tối thiểu 8 ký tự.").max(128).optional(),
 });
 
+export const changeOwnPasswordInputSchema = z
+  .object({
+    currentPassword: z.string().min(1, "Vui lòng nhập mật khẩu hiện tại."),
+    newPassword: z
+      .string()
+      .min(8, "Mật khẩu mới tối thiểu 8 ký tự.")
+      .max(128, "Mật khẩu mới tối đa 128 ký tự."),
+    confirmPassword: z.string().min(1, "Vui lòng nhập lại mật khẩu mới."),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    message: "Mật khẩu nhập lại không khớp.",
+    path: ["confirmPassword"],
+  })
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    message: "Mật khẩu mới phải khác mật khẩu hiện tại.",
+    path: ["newPassword"],
+  });
+
+export async function changeOwnAdminPassword(
+  userId: string,
+  rawInput: unknown,
+): Promise<{ ok: true } | { ok: false; error: string; status: 400 | 404 }> {
+  const parsed = changeOwnPasswordInputSchema.safeParse(rawInput);
+  if (!parsed.success) {
+    return {
+      ok: false,
+      error: parsed.error.issues[0]?.message ?? "Dữ liệu đổi mật khẩu không hợp lệ.",
+      status: 400,
+    };
+  }
+  const repo = getAdminUserRepo();
+  const user = await repo.findById(userId);
+  if (!user || !user.isActive) {
+    return { ok: false, error: "Không tìm thấy tài khoản đang hoạt động.", status: 404 };
+  }
+  const valid = await verifyAdminPassword(parsed.data.currentPassword, user.passwordHash);
+  if (!valid) {
+    return { ok: false, error: "Mật khẩu hiện tại không chính xác.", status: 400 };
+  }
+  const passwordHash = await hashAdminPassword(parsed.data.newPassword);
+  await repo.update(userId, { passwordHash });
+  return { ok: true };
+}
+
 function toPublic(u: AdminUser): PublicAdminUser {
   return publicAdminUserSchema.parse({
     id: u.id,

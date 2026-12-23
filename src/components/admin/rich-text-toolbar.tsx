@@ -8,6 +8,7 @@ import {
   AlignRight,
   Bold,
   Code2,
+  FolderOpen,
   Heading2,
   Heading3,
   Heading4,
@@ -211,6 +212,7 @@ interface RichTextInsertDialogProps {
   onUrlChange: (v: string) => void;
   onAltChange: (v: string) => void;
   onUploadImage: (file: File) => void;
+  onOpenLibrary?: () => void;
   onApply: () => void;
   onRemoveLink?: () => void;
   onCancel: () => void;
@@ -225,6 +227,7 @@ export function RichTextInsertDialog({
   onUrlChange,
   onAltChange,
   onUploadImage,
+  onOpenLibrary,
   onApply,
   onRemoveLink,
   onCancel,
@@ -283,6 +286,16 @@ export function RichTextInsertDialog({
                 }}
               />
             </label>
+            {onOpenLibrary && (
+              <button
+                type="button"
+                onClick={onOpenLibrary}
+                className="inline-flex h-8 items-center gap-1 border border-line-input bg-white px-2.5 text-[12px] font-semibold text-brand-navy hover:border-brand-primary"
+              >
+                <FolderOpen className="h-3.5 w-3.5" />
+                <span>Thư viện</span>
+              </button>
+            )}
           </>
         )}
         <button

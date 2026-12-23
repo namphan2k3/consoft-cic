@@ -16,6 +16,7 @@ import {
   Handshake,
   Image as ImageIcon,
   Inbox,
+  KeyRound,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -29,6 +30,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { ROLE_LABELS } from "@/lib/admin-labels";
+import { AdminChangePasswordModal } from "./admin-change-password-modal";
 import { AdminToastProvider } from "./admin-toast";
 
 export type ClientAdminRole = "sales" | "editor" | "super_admin";
@@ -106,6 +108,7 @@ export function AdminWorkspaceShell({ user, children }: AdminWorkspaceShellProps
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [showUpcoming, setShowUpcoming] = useState(false);
+  const [changePassOpen, setChangePassOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const canAccess = (minRole: ClientAdminRole) =>
@@ -299,6 +302,14 @@ export function AdminWorkspaceShell({ user, children }: AdminWorkspaceShellProps
               </div>
               <button
                 type="button"
+                onClick={() => setChangePassOpen(true)}
+                className="inline-flex h-9 items-center gap-1.5 border border-line-input bg-white px-3 text-[12.5px] font-semibold text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary"
+              >
+                <KeyRound className="h-4 w-4" />
+                <span className="hidden sm:inline">Đổi mật khẩu</span>
+              </button>
+              <button
+                type="button"
                 disabled={loggingOut}
                 onClick={handleLogout}
                 className="inline-flex h-9 items-center gap-1.5 border border-line-input bg-white px-3 text-[12.5px] font-semibold text-brand-navy transition-colors hover:border-brand-primary hover:text-brand-primary disabled:opacity-50"
@@ -312,6 +323,10 @@ export function AdminWorkspaceShell({ user, children }: AdminWorkspaceShellProps
           <main className="min-w-0 flex-1 p-4 sm:p-6">{children}</main>
         </div>
       </div>
+      <AdminChangePasswordModal
+        open={changePassOpen}
+        onClose={() => setChangePassOpen(false)}
+      />
     </AdminToastProvider>
   );
 }

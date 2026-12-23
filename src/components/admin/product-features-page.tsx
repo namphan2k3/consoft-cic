@@ -117,7 +117,7 @@ export function ProductFeaturesPage({
           },
         ]}
         actions={
-          editing === null ? (
+          editing === null && features.length > 0 ? (
             <button
               type="button"
               onClick={() => setEditing("new")}

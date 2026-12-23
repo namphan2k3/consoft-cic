@@ -17,3 +17,6 @@ Giao diện CMS cố định **100% Tiếng Việt tự nhiên (hạn chế từ
 | `/admin/seo` | SEO & Chuyển hướng | Modal gọn | Mới | Biên tập viên |
 | `/admin/settings` | Cài đặt chung | Trang riêng | `AdminCP/configs` | Quản trị viên |
 | `/admin/users` & `/admin/logs` | Tài khoản quản trị & Lịch sử thao tác | Modal gọn (tài khoản) | `AdminCP/users` | Quản trị viên |
+| *(Thanh tiêu đề mọi trang)* | Tự đổi mật khẩu cá nhân | Modal gọn | `AdminCP/users/changePass` | Kinh doanh |
+
+> Xem báo cáo đối chiếu 1-1 với `AdminCP` cũ, đánh giá hiệu quả vận hành và kết quả kiểm thử MCP edge-case toàn diện tại [`docs/cms/07-doi-chieu-cms-cu-va-kiem-thu-toan-dien.md`](07-doi-chieu-cms-cu-va-kiem-thu-toan-dien.md).

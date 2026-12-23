@@ -374,6 +374,7 @@ export function ProductEditorForm({
             onDocumentsEnChange={setDocumentsEn}
             onDownloadFileChange={setDownloadFile}
             onVideoEmbedChange={setVideoEmbedHtml}
+            onUploadError={(msg) => showToast(msg, "error")}
           />
 
           <section
