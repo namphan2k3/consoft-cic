@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { ZaloIcon } from "@/components/ui/brand-icons";
+import { RecaptchaWidget } from "@/components/ui/recaptcha-widget";
 import type { Locale } from "@/lib/types";
 
 interface OnlineSupportWidgetProps {
@@ -41,11 +42,14 @@ export function OnlineSupportWidget({
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState("");
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
+  const recaptchaSiteKey = (process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "").trim();
 
   useEffect(() => {
     const onFloatingOpen = (e: Event) => {
@@ -72,6 +76,15 @@ export function OnlineSupportWidget({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (recaptchaSiteKey && !captchaToken) {
+      setFeedback({
+        type: "error",
+        text: isEn
+          ? "Please complete the Captcha verification before submitting."
+          : "Vui lòng tick vào ô xác nhận Captcha trước khi gửi.",
+      });
+      return;
+    }
     setSubmitting(true);
     setFeedback(null);
     try {
@@ -87,6 +100,8 @@ export function OnlineSupportWidget({
           message,
           sourcePage: "widget:online-support",
           website,
+          recaptchaToken: captchaToken,
+          locale,
         }),
       });
       const data = (await res.json()) as { ok: boolean; error?: string };
@@ -111,11 +126,19 @@ export function OnlineSupportWidget({
         setPhone("");
         setMessage("");
       }
+      if (recaptchaSiteKey) {
+        setCaptchaResetKey((k) => k + 1);
+        setCaptchaToken("");
+      }
     } catch {
       setFeedback({
         type: "error",
         text: isEn ? "Connection error." : "Lỗi kết nối. Vui lòng thử lại.",
       });
+      if (recaptchaSiteKey) {
+        setCaptchaResetKey((k) => k + 1);
+        setCaptchaToken("");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -294,6 +317,14 @@ export function OnlineSupportWidget({
           }
           className="w-full border border-line-input p-2.5 focus:border-brand-primary focus:outline-none"
         />
+        <div className="flex justify-center">
+          <RecaptchaWidget
+            locale={locale}
+            compact
+            resetKey={captchaResetKey}
+            onTokenChange={setCaptchaToken}
+          />
+        </div>
         <button
           type="submit"
           disabled={submitting}

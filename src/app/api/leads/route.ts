@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
 import { submitLead } from "@/features/leads/service";
 import { checkRateLimit, extractClientIp } from "@/lib/rate-limit";
-import { notifyNewLead, verifyTurnstileToken } from "@/lib/lead-notifications";
+import {
+  notifyNewLead,
+  verifyRecaptchaToken,
+  verifyTurnstileToken,
+} from "@/lib/lead-notifications";
 
 export async function POST(request: Request) {
   const clientIp = extractClientIp(request);
@@ -26,17 +30,32 @@ export async function POST(request: Request) {
     );
   }
 
-  const rawToken =
-    body && typeof body === "object" && "turnstileToken" in body
-      ? String((body as { turnstileToken?: unknown }).turnstileToken ?? "")
-      : undefined;
-  const captcha = await verifyTurnstileToken(rawToken, clientIp);
+  const obj = body && typeof body === "object" ? (body as Record<string, unknown>) : {};
+  const recaptchaToken =
+    typeof obj.recaptchaToken === "string"
+      ? obj.recaptchaToken
+      : typeof obj["g-recaptcha-response"] === "string"
+        ? obj["g-recaptcha-response"]
+        : undefined;
+  const recaptcha = await verifyRecaptchaToken(recaptchaToken, clientIp);
+  if (!recaptcha.ok) {
+    return NextResponse.json(
+      { ok: false, error: recaptcha.error ?? "Xác minh Captcha thất bại." },
+      { status: 403 },
+    );
+  }
+
+  const rawTurnstile =
+    typeof obj.turnstileToken === "string" ? obj.turnstileToken : undefined;
+  const captcha = await verifyTurnstileToken(rawTurnstile, clientIp);
   if (!captcha.ok) {
     return NextResponse.json(
       { ok: false, error: captcha.error ?? "Xác minh bảo mật thất bại." },
       { status: 403 },
     );
   }
+
+  const locale: "vi" | "en" = obj.locale === "en" ? "en" : "vi";
 
   const result = await submitLead(body);
   if (!result.ok) {
@@ -45,7 +64,7 @@ export async function POST(request: Request) {
 
   // Non-blocking notification hook (keeps HTTP 201 resilient if relay fails).
   try {
-    await notifyNewLead(result.lead);
+    await notifyNewLead(result.lead, locale);
   } catch {
     // intentionally swallowed after structured logging
   }

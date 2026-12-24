@@ -35,3 +35,15 @@
 | `GET, POST /api/admin/leads` | `sales` | Danh sách & tạo mới lead thủ công |
 | `GET, PATCH, DELETE /api/admin/leads/[id]` | `sales` | Xem chi tiết, cập nhật nguyên tử & xóa lead + ghi audit |
 | `POST /api/admin/leads/bulk` | `sales` | Đổi trạng thái (`processing`/`done`/`spam`/`new`) hoặc xóa hàng loạt tối đa 100 leads + ghi audit |
+| `POST /api/admin/settings/test-email` | `super_admin` | Kiểm tra bắt tay & xác thực máy chủ SMTP (`transporter.verify()`, không gửi thư rác) |
+
+## 3. Chống Spam Google reCAPTCHA v2 & Gửi Email Thông Báo SMTP (Parity Web Cũ)
+- **Google reCAPTCHA v2 (`src/components/ui/recaptcha-widget.tsx`, `src/lib/lead-notifications.ts`):**
+  - Tải script singleton `https://www.google.com/recaptcha/api.js?render=explicit` kèm hàng đợi callback để hỗ trợ nhiều form cùng trang (`LeadForm` tab Dùng thử / Báo giá + `OnlineSupportWidget` compact).
+  - Đã bổ sung allowlist CSP cho `https://www.google.com/recaptcha/`, `https://www.gstatic.com/recaptcha/` và `https://recaptcha.google.com/recaptcha/` trong `next.config.mjs`.
+  - Phía client chặn gửi bằng thông báo tiếng Việt/Anh inline (không dùng `window.alert`); phía server `POST /api/leads` xác minh `recaptchaToken`/`g-recaptcha-response` qua Google `siteverify` và trả HTTP `403` nếu không hợp lệ.
+  - Cấu hình cặp khóa `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` / `RECAPTCHA_SECRET_KEY` **chỉ đặt trong `.env.local` / biến môi trường server** (không lưu trong Git).
+- **Email SMTP (`src/lib/lead-mailer.ts`):**
+  - Dùng `nodemailer` gửi song song **2 email** sau khi lưu lead thành công: (1) thông báo quản trị viên tới `settings.leadNotificationEmail` (hỗ trợ nhiều email cách nhau bằng dấu phẩy, `replyTo` là email khách), và (2) thư tự động xác nhận cho khách theo ngôn ngữ VI/EN (lấy hotline/email từ `site_settings`).
+  - Escape HTML toàn bộ trường người dùng nhập để chống XSS/HTML injection; lỗi gửi mail được ghi nhận JSON log an toàn mà không làm mất dữ liệu lead (`201`).
+  - Trên `/admin/settings` hiển thị trạng thái cấu hình SMTP / reCAPTCHA (không lộ mật khẩu hay khóa bí mật) kèm ô chỉnh `leadNotificationEmail` và nút **Kiểm tra kết nối SMTP**.

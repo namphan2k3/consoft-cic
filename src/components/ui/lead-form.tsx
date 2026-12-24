@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { AlertCircle, CheckCircle2, Download, Loader2, Send } from "lucide-react";
 import { getUiText } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
+import { RecaptchaWidget } from "./recaptcha-widget";
 
 interface LeadFormProps {
   locale: Locale;
@@ -27,14 +28,27 @@ export function LeadForm({
   const [software, setSoftware] = useState(defaultSoftware);
   const [message, setMessage] = useState("");
   const [website, setWebsite] = useState(""); // honeypot
+  const [captchaToken, setCaptchaToken] = useState("");
+  const [captchaResetKey, setCaptchaResetKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
     text: string;
   } | null>(null);
+  const recaptchaSiteKey = (process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "").trim();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (recaptchaSiteKey && !captchaToken) {
+      setFeedback({
+        type: "error",
+        text:
+          locale === "en"
+            ? "Please complete the Captcha verification before submitting."
+            : "Vui lòng tick vào ô xác nhận Captcha trước khi gửi.",
+      });
+      return;
+    }
     setSubmitting(true);
     setFeedback(null);
 
@@ -60,6 +74,8 @@ export function LeadForm({
           message,
           sourcePage,
           website,
+          recaptchaToken: captchaToken,
+          locale,
         }),
       });
       const data = (await res.json()) as { ok: boolean; error?: string };
@@ -77,11 +93,19 @@ export function LeadForm({
         setAddress("");
         setMessage("");
       }
+      if (recaptchaSiteKey) {
+        setCaptchaResetKey((k) => k + 1);
+        setCaptchaToken("");
+      }
     } catch {
       setFeedback({
         type: "error",
         text: "Lỗi kết nối. Vui lòng thử lại sau.",
       });
+      if (recaptchaSiteKey) {
+        setCaptchaResetKey((k) => k + 1);
+        setCaptchaToken("");
+      }
     } finally {
       setSubmitting(false);
     }
@@ -220,7 +244,12 @@ export function LeadForm({
         </label>
       )}
 
-      <div className="flex justify-end pt-1">
+      <div className="flex flex-col items-end gap-3 pt-1">
+        <RecaptchaWidget
+          locale={locale}
+          resetKey={captchaResetKey}
+          onTokenChange={setCaptchaToken}
+        />
         <button
           type="submit"
           disabled={submitting}

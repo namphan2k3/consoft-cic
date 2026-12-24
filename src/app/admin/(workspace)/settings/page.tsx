@@ -1,4 +1,6 @@
 import { getServerAdminSession } from "@/lib/admin-auth";
+import { getSafeSmtpSummary } from "@/lib/lead-mailer";
+import { isRecaptchaConfigured } from "@/lib/lead-notifications";
 import { getSiteSettings } from "@/features/settings/service";
 import { SettingsEditorForm } from "@/components/admin/settings-editor-form";
 
@@ -17,5 +19,16 @@ export default async function AdminSettingsPage() {
     );
   }
   const settings = await getSiteSettings();
-  return <SettingsEditorForm initialSettings={settings} />;
+  const smtp = getSafeSmtpSummary();
+  return (
+    <SettingsEditorForm
+      initialSettings={settings}
+      integrationStatus={{
+        smtpConfigured: smtp.configured,
+        smtpHost: smtp.host,
+        smtpFrom: smtp.from,
+        recaptchaConfigured: isRecaptchaConfigured(),
+      }}
+    />
+  );
 }

@@ -208,6 +208,7 @@ describe("Phase 4D – Media Upload Safety, Redirects, Settings, RBAC Users & Au
       hotlineSecondary: "",
       telephone: "",
       email: "info@cic.com.vn",
+      leadNotificationEmail: "",
       facebookUrl: "https://facebook.com/cic",
       youtubeUrl: "",
       zaloUrl: "",

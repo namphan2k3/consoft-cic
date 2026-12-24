@@ -5,6 +5,10 @@ import { useRouter } from "next/navigation";
 import type { SiteSettings } from "@/features/settings/schema";
 import { AdminBilingualTabs } from "./admin-bilingual-tabs";
 import { AdminPageHeader } from "./admin-page-header";
+import {
+  SettingsIntegrationsCard,
+  type SettingsIntegrationStatus,
+} from "./settings-integrations-card";
 import { useAdminToast } from "./admin-toast";
 
 const FORM_ID = "admin-settings-form";
@@ -103,8 +107,10 @@ function OfficeFields({
 
 export function SettingsEditorForm({
   initialSettings,
+  integrationStatus,
 }: {
   initialSettings: SiteSettings;
+  integrationStatus: SettingsIntegrationStatus;
 }) {
   const router = useRouter();
   const { showToast } = useAdminToast();
@@ -330,6 +336,14 @@ export function SettingsEditorForm({
             onChange={(hcmOffice) => setData((p) => ({ ...p, hcmOffice }))}
           />
         </div>
+
+        <SettingsIntegrationsCard
+          status={integrationStatus}
+          leadNotificationEmail={data.leadNotificationEmail}
+          onLeadNotificationEmailChange={(leadNotificationEmail) =>
+            setData((p) => ({ ...p, leadNotificationEmail }))
+          }
+        />
       </form>
     </div>
   );

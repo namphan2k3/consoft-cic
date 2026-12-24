@@ -24,6 +24,7 @@ export const siteSettingsSchema = z.object({
   hotlineSecondary: z.string().default(""),
   telephone: z.string().default(""),
   email: z.string().default(""),
+  leadNotificationEmail: z.string().default(""),
   facebookUrl: z.string().default(""),
   youtubeUrl: z.string().default(""),
   zaloUrl: z.string().default(""),
