@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type SyntheticEvent } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -17,6 +17,7 @@ import { UkFlagIcon, VietnamFlagIcon } from "@/components/ui/brand-icons";
 import { getUiText, localePrefix } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import type { MenuCategoryNode } from "@/features/categories/schema";
+import { computeFlyoutPlacement, shouldAlignDropdownRight } from "./nav-flyout-position";
 
 interface SiteNavBarProps {
   locale: Locale;
@@ -70,6 +71,42 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
 
   const isHome = pathname === "/" || pathname === "/en";
 
+  const alignLevel2Dropdown = (e: SyntheticEvent<HTMLLIElement>) => {
+    const dropdown = e.currentTarget.querySelector<HTMLElement>('[data-dropdown="l2"]');
+    if (!dropdown) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const panelWidth = Math.max(dropdown.offsetWidth, 250);
+    const alignRight = shouldAlignDropdownRight({
+      anchorLeft: rect.left,
+      panelWidth,
+      viewportWidth: window.innerWidth,
+    });
+    dropdown.style.left = alignRight ? "auto" : "0px";
+    dropdown.style.right = alignRight ? "0px" : "auto";
+  };
+
+  const positionLevel3Flyout = (e: SyntheticEvent<HTMLLIElement>) => {
+    const flyout = e.currentTarget.querySelector<HTMLElement>('[data-flyout="l3"]');
+    if (!flyout) return;
+    const anchor = e.currentTarget.getBoundingClientRect();
+    const panelHeight = flyout.scrollHeight || flyout.offsetHeight;
+    const panelWidth = Math.max(flyout.offsetWidth, 230);
+    const placement = computeFlyoutPlacement({
+      anchorTop: anchor.top,
+      anchorLeft: anchor.left,
+      anchorRight: anchor.right,
+      panelHeight,
+      panelWidth,
+      viewportHeight: window.innerHeight,
+      viewportWidth: window.innerWidth,
+      minTop: 60,
+      margin: 12,
+    });
+    flyout.style.top = `${placement.topOffset}px`;
+    flyout.style.maxHeight = `${placement.maxHeight}px`;
+    flyout.dataset.flipX = placement.flipLeft ? "true" : "false";
+  };
+
   return (
     <nav
       aria-label="Primary navigation"
@@ -117,8 +154,16 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
               const catHref = `${productsBase}/${cat.slug}`;
               const label = locale === "en" ? cat.nameEn : cat.name;
               const hasMenu = cat.children.length > 0 || cat.products.length > 0;
+              const hasLevel3 = cat.children.some(
+                (sub) => sub.products.length > 0 || sub.children.length > 0,
+              );
               return (
-                <li key={cat.id} className="group/l1 relative h-full">
+                <li
+                  key={cat.id}
+                  onMouseEnter={alignLevel2Dropdown}
+                  onFocus={alignLevel2Dropdown}
+                  className="group/l1 relative h-full"
+                >
                   <Link
                     href={catHref}
                     className={`flex h-full items-center gap-1 whitespace-nowrap px-3.5 text-[13px] font-bold uppercase tracking-[0.03em] transition-colors ${
@@ -132,13 +177,23 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                   </Link>
 
                   {hasMenu && (
-                    <div className="invisible absolute left-0 top-full z-50 min-w-[250px] translate-y-1.5 border border-t-2 border-line border-t-brand-primary bg-white py-1.5 text-ink-primary opacity-0 shadow-card transition-all duration-150 group-hover/l1:visible group-hover/l1:translate-y-0 group-hover/l1:opacity-100">
+                    <div
+                      data-dropdown="l2"
+                      className={`invisible absolute left-0 top-full z-50 min-w-[250px] translate-y-1.5 border border-t-2 border-line border-t-brand-primary bg-white py-1.5 text-ink-primary opacity-0 shadow-card transition-all duration-150 group-hover/l1:visible group-hover/l1:translate-y-0 group-hover/l1:opacity-100 ${
+                        hasLevel3 ? "" : "cic-menu-scroll max-h-[calc(100vh-76px)] overflow-y-auto"
+                      }`}
+                    >
                       <ul>
                         {cat.children.map((sub) => {
                           const subLabel = locale === "en" ? sub.nameEn : sub.name;
                           const hasSubProds = sub.products.length > 0 || sub.children.length > 0;
                           return (
-                            <li key={sub.id} className="group/l2 relative">
+                            <li
+                              key={sub.id}
+                              onMouseEnter={positionLevel3Flyout}
+                              onFocus={positionLevel3Flyout}
+                              className="group/l2 relative"
+                            >
                               <Link
                                 href={`${productsBase}/${sub.slug}`}
                                 className="flex items-center justify-between gap-3 px-4 py-2 text-[13px] font-medium text-brand-navy transition-colors hover:bg-brand-primary-light hover:text-brand-primary"
@@ -147,7 +202,11 @@ export function SiteNavBar({ locale, menuTree }: SiteNavBarProps) {
                                 {hasSubProds && <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-60" />}
                               </Link>
                               {hasSubProds && (
-                                <div className="invisible absolute left-full top-0 z-50 min-w-[230px] -translate-x-1 border border-l-2 border-line border-l-brand-primary bg-white py-1.5 opacity-0 shadow-card transition-all duration-150 group-hover/l2:visible group-hover/l2:translate-x-0 group-hover/l2:opacity-100">
+                                <div
+                                  data-flyout="l3"
+                                  data-flip-x="false"
+                                  className="cic-menu-scroll invisible absolute left-full top-0 z-50 min-w-[230px] -translate-x-1 overflow-y-auto border border-l-2 border-line border-l-brand-primary bg-white py-1.5 opacity-0 shadow-card transition-all duration-150 data-[flip-x=true]:left-auto data-[flip-x=true]:right-full data-[flip-x=true]:translate-x-1 data-[flip-x=true]:border-l data-[flip-x=true]:border-r-2 data-[flip-x=true]:border-l-line data-[flip-x=true]:border-r-brand-primary group-hover/l2:visible group-hover/l2:translate-x-0 group-hover/l2:opacity-100"
+                                >
                                   <ul>
                                     {sub.children.map((sub3) => (
                                       <li key={sub3.id}>
