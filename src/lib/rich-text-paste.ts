@@ -1,7 +1,43 @@
+const STRIPPED_STYLE_PROPS = new Set([
+  "font-family",
+  "font-size",
+  "line-height",
+  "letter-spacing",
+  "background-color",
+  "background",
+  "box-sizing",
+  "margin",
+  "margin-top",
+  "margin-bottom",
+  "margin-left",
+  "margin-right",
+  "padding",
+  "padding-top",
+  "padding-bottom",
+  "padding-left",
+  "padding-right",
+  "border",
+]);
+
+function filterInlineStyle(rawStyle: string): string {
+  const kept: string[] = [];
+  for (const decl of rawStyle.split(";")) {
+    const colon = decl.indexOf(":");
+    if (colon <= 0) continue;
+    const prop = decl.slice(0, colon).trim().toLowerCase();
+    const val = decl.slice(colon + 1).trim();
+    if (!prop || !val) continue;
+    if (STRIPPED_STYLE_PROPS.has(prop)) continue;
+    if (val === "!important") continue;
+    kept.push(`${prop}: ${val}`);
+  }
+  return kept.join("; ");
+}
+
 /**
  * Normalizes HTML pasted from external websites/CMS into TipTap RichTextEditor
  * so headings, anchor IDs, tables, lists, links, and images survive intact
- * while stripping UI chrome (buttons, SVGs, empty decorative spans, scripts).
+ * while locking font/spacing to the site's uniform editorial stylesheet.
  */
 export function transformPastedRichHtml(html: string): string {
   if (!html) return "";
@@ -20,9 +56,11 @@ export function transformPastedRichHtml(html: string): string {
   // Preserve pasted <h1> as <h2> so title hierarchy isn't flattened to <p>
   s = s.replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>");
 
-  // Clean malformed inline CSS fragments like `margin-left:!important`
-  s = s.replace(/margin-left\s*:\s*!important\s*;?/gi, "");
-  s = s.replace(/\sstyle="\s*"/gi, "");
+  // Strip foreign inline typography/spacing/background styles while keeping text-align & color
+  s = s.replace(/\sstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (_m, quote: string, body: string) => {
+    const cleaned = filterInlineStyle(body);
+    return cleaned ? ` style=${quote}${cleaned}${quote}` : "";
+  });
 
   return s.trim();
 }

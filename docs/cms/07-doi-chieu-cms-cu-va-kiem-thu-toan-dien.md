@@ -197,3 +197,24 @@ Nguồn: `https://robotcongtrinh.vn/tin-tuc-cong-nghe/robot-gat-phang-be-tong-ba
 | 11 | **Thư viện ảnh** (`/admin/media`) | Upload PNG `1×1` hợp lệ → Xóa qua confirm | `0` tệp QA sót |
 
 *(Dọn sạch **46** dòng `audit_logs` tạm của phiên QA, `0` bản ghi test sót trên cả 13 bảng.)*
+
+### 10.4. Khóa cứng kiểu chữ bài viết, kiểm thử trường thiếu/đầy đủ, tải ảnh thật và hiển thị Danh sách/Chi tiết
+
+1. **Khóa cứng định dạng kiểu chữ đồng bộ (`src/lib/rich-text-paste.ts`, `src/app/globals.css`):**
+   - Khi dán nội dung từ nguồn ngoài (`transformPastedHTML`), tự động loại bỏ các inline CSS dễ gây lệch chuẩn (`font-family`, `font-size`, `line-height`, `letter-spacing`, `background-color`, `background`, `box-sizing`, `margin*`, `padding*`, `border`), chỉ giữ lại `text-align` và `color`.
+   - Khóa cứng kiểu chữ hiển thị trong `.legacy-html-content` (`Noto Sans !important`; `p/li/span/div`: `16px / line-height 1.75 / text-align: justify`; `h2`: `21px`, `h3`: `17.5px`, `h4`: `15.5px`, `th/td`: `14px` căn trái nền header `#F8FAFC`, `figcaption`: `13px` căn giữa; vẫn tôn trọng `[style*="text-align: ..."]` khi người dùng chủ động căn chỉnh) và đồng bộ 1:1 với vùng soạn thảo `.cic-tiptap`.
+   - Kiểm chứng thực tế `getComputedStyle()` trên Chrome DevTools MCP: bài mới dán HTML lẫn font (`Times New Roman`, `Comic Sans`, `Verdana`, nền vàng) khớp tuyệt đối với bài cũ đã di trú (`/tin-tuc/hoi-thao-ngay-hoi-phan-mem-ket-cau-csi`) — đều là `Noto Sans`, `16px / 28px / justify`, không còn font ngoại lai (`rawHtmlHasMessyFont: false`).
+
+2. **Chống lỗi bỏ sót trường song ngữ & fallback ảnh trống (`src/components/admin/*-editor-form.tsx`, `src/components/pages/news-list-view.tsx`):**
+   - Bổ sung kiểm tra ở `handleSubmit` của 4 form (`article`, `product`, `category`, `page`): khi người dùng đang đứng ở tab `English` mà bấm lưu nhưng chưa nhập tiêu đề/tên `Tiếng Việt`, form tự chuyển về tab `Tiếng Việt` và hiển thị thông báo tiếng Việt rõ ràng.
+   - Khi bài viết không có ảnh đại diện (`imageUrl` trống), trang danh sách `/tin-tuc` hiển thị icon `<Newspaper />` căn giữa thay vì thẻ `<img>` lỗi.
+
+3. **Kết quả kiểm thử thủ công qua Chrome DevTools MCP (không seed sẵn) & dọn dẹp:**
+   - **Thiếu trường:** gửi form trống bị chặn; chỉ nhập tab EN bị kéo về tab VI kèm toast lỗi; bài VI tối giản hiển thị bình thường ở `/tin-tuc` (icon fallback) và `/tin-tuc/qa-bai-thieu-truong` (`200`), sau đó đã xóa.
+   - **Đầy đủ trường + tải ảnh thật (`POST /api/upload` `201`, PNG `120×80`):**
+     - **Bài viết:** ảnh đại diện và ảnh nhúng trong TipTap đều tải tốt; `/tin-tuc` hiện đúng tiêu đề/sapo/ảnh ở vị trí đầu; `/en/news` hiện đúng bản EN; `/tin-tuc/qa-bai-day-du-robot-laser` hiển thị đúng kiểu chữ khóa cứng & ảnh `[200]`; sửa cập nhật cả Danh sách lẫn Chi tiết; xóa xong biến mất khỏi Danh sách và Chi tiết trả `404`.
+     - **Sản phẩm:** tải ảnh thật (`201`) + 2 trình soạn thảo TipTap; `/san-pham/sp-khac/qa-phan-mem-day-du` trả `200` kèm bảng cấu hình (`16 GB`); xóa xong trả `404`.
+     - **Đối tác:** chặn lưu khi để trống; tải ảnh thật (`201`) và hiển thị trên trang chủ `/`; xóa về đúng `45` đơn vị.
+     - **Thư viện ảnh (`/admin/media`):** xóa toàn bộ ảnh QA qua hộp thoại xác nhận (`media_assets = 0`, `0` tệp QA sót trên ổ đĩa).
+   - **Dọn dữ liệu:** `0` bản ghi QA sót trên `articles`, `products`, `partners`, `media_assets`; đã xóa `18` dòng `audit_logs` tạm. Giữ nguyên `admin_users = 5` và sản phẩm `'test'` (`prod-05cb410d-1d2f-4203-baf8-b1ab6cf4bb8b`) do người dùng tạo sẵn.
+   - **Kiểm tra tự động (`npm run ci:gate`):** Secret Scan **378 file, 0 secrets**, `tsc --noEmit` **0 lỗi**, `next lint --max-warnings=0` **0 cảnh báo/lỗi**, Vitest **14/14 file, 66/66 test PASS** (`tests/unit/rich-text-paste.test.ts` đã mở rộng kiểm tra lọc inline CSS).

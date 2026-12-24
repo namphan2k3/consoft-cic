@@ -56,6 +56,11 @@ export function PageEditorForm({ initialPage = null }: PageEditorFormProps) {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!title.trim()) {
+      setLang("vi");
+      showToast("Vui lòng nhập tiêu đề tiếng Việt trước khi lưu.", "error");
+      return;
+    }
     setBusy(true);
     try {
       const payload = {

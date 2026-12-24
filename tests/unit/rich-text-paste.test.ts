@@ -5,9 +5,10 @@ import {
 } from "@/lib/rich-text-paste";
 
 describe("rich-text-paste helpers", () => {
-  it("normalizes H1 to H2, strips buttons/SVGs/empty spans/scripts, and keeps heading IDs, tables, images, links, lists", () => {
+  it("normalizes H1 to H2, strips UI chrome and foreign fonts/spacing while keeping text-align, color, heading IDs, tables, images, links, lists", () => {
     const raw = `
-      <h1 id="main-title">Tiêu đề chính</h1>
+      <h1 id="main-title" style="font-family: Arial; font-size: 32px; color: #ea580c">Tiêu đề chính</h1>
+      <p style="font-family: Times New Roman; font-size: 18px; line-height: 2; background-color: yellow; margin-top: 20px; padding: 10px; text-align: center; color: #0b1b36">Đoạn căn giữa</p>
       <button type="button">Ẩn mục lục</button>
       <svg><path d="M0 0"/></svg>
       <script>alert(1)</script>
@@ -19,7 +20,14 @@ describe("rich-text-paste helpers", () => {
     `;
 
     const clean = transformPastedRichHtml(raw);
-    expect(clean).toContain('<h2 id="main-title">Tiêu đề chính</h2>');
+    expect(clean).toContain('<h2 id="main-title" style="color: #ea580c">Tiêu đề chính</h2>');
+    expect(clean).toContain('<p style="text-align: center; color: #0b1b36">Đoạn căn giữa</p>');
+    expect(clean).not.toContain("font-family");
+    expect(clean).not.toContain("font-size");
+    expect(clean).not.toContain("line-height");
+    expect(clean).not.toContain("background-color");
+    expect(clean).not.toContain("margin-top");
+    expect(clean).not.toContain("padding");
     expect(clean).toContain('<h2 id="sec-1">Mục 1</h2>');
     expect(clean).not.toContain("<button");
     expect(clean).not.toContain("<svg");

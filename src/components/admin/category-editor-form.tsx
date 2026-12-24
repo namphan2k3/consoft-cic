@@ -83,6 +83,11 @@ export function CategoryEditorForm({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) {
+      setLang("vi");
+      showToast("Vui lòng nhập tên danh mục tiếng Việt trước khi lưu.", "error");
+      return;
+    }
     setBusy(true);
     try {
       const payload = {

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Newspaper } from "lucide-react";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { listNews } from "@/features/articles/service";
@@ -50,9 +50,9 @@ export async function NewsListView({
               >
                 <Link
                   href={href}
-                  className="relative block h-[200px] w-full overflow-hidden bg-surface-soft"
+                  className="relative flex h-[200px] w-full items-center justify-center overflow-hidden bg-surface-soft"
                 >
-                  {item.imageUrl && (
+                  {item.imageUrl ? (
                     <Image
                       src={item.imageUrl}
                       alt={title}
@@ -60,6 +60,8 @@ export async function NewsListView({
                       unoptimized
                       className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
+                  ) : (
+                    <Newspaper className="h-10 w-10 text-ink-subtle" aria-hidden="true" />
                   )}
                 </Link>
                 <div className="flex flex-1 flex-col p-5">

@@ -106,6 +106,11 @@ export function ProductEditorForm({
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!name.trim()) {
+      setLang("vi");
+      showToast("Vui lòng nhập tên sản phẩm tiếng Việt trước khi lưu.", "error");
+      return;
+    }
     setBusy(true);
     try {
       const payload = {
