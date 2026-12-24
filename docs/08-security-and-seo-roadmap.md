@@ -13,6 +13,11 @@
 
 ## 2. Phân Tầng SEO 3 Cấp
 - **Cấp 1 (URL chi tiết riêng):** `products`, `articles`, `pages` → có `seoTitle`, `seoDescription`, `seoKeywords` (xuất thẻ `keywords`), Canonical, `hreflang` (`vi` / `en`), **Open Graph (`og:title`, `og:description`, `og:image`) + Twitter Card**, và JSON-LD (`Organization` / `WebSite` ở trang chủ, `SoftwareApplication` + `BreadcrumbList` ở sản phẩm, `Article` + `BreadcrumbList` ở tin tức) qua helper dùng chung `src/lib/seo-metadata.ts`.
+- **Đồng bộ tiêu đề tab (`<title>`):**
+  - Trang chủ (`/` & `/en`) đọc động `seoTitle` / `seoTitleEn` từ **Cài đặt chung** (`/admin/settings`) với `absoluteTitle: true` để khớp web cũ, không gắn thừa hậu tố `| CIC Consoft`.
+  - Trang Liên hệ (`/lien-he` & `/en/contact`) đọc động `seo.title` từ trang tĩnh `contact`.
+  - Các trang con giữ hậu tố `| CIC Consoft` qua `layout.tsx`, nhưng tự động dùng `title.absolute` khi tiêu đề đã chứa `CIC` hoặc `Consoft` (tránh lặp thương hiệu).
+  - `normalizeSeoTitle()` loại bỏ ký tự ẩn (`\u200B`–`\u200D`, `\uFEFF`) và khoảng trắng thừa; fallback tên công ty trong `site.ts` giữ đúng chữ hoa/thường thay vì IN HOA toàn bộ.
 - **Cấp 2 (Danh mục):** `categories`, `article_categories` → có `<AdminSeoBox />` phục vụ trang chuyên mục kèm Open Graph/Twitter Card & `keywords`.
 - **Cấp 3 (Bản ghi con / khối dùng chung):** `product_tabs`, `banners`, `partners`, `supports` → không có SEO box thừa; đóng góp qua Semantic HTML.
 - **Sitemap & Robots đầy đủ (`src/app/sitemap.ts`, `src/app/robots.ts`):** xuất đầy đủ URL song ngữ VI/EN cho sản phẩm, danh mục, tin tức (kèm `lastmod` từ `publishedAt`), bài Giới thiệu và trang tĩnh tùy biến.

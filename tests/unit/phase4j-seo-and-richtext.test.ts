@@ -6,6 +6,8 @@ import {
   buildOrganizationJsonLd,
   buildPageMetadata,
   buildProductJsonLd,
+  formatDocumentTitle,
+  normalizeSeoTitle,
   parseKeywords,
 } from "@/lib/seo-metadata";
 
@@ -155,5 +157,53 @@ describe("Phase 4J – SEO helpers & strict 3-provider embeds (YouTube, Google M
     ]);
     expect(crumb["@type"]).toBe("BreadcrumbList");
     expect(crumb.itemListElement).toHaveLength(2);
+  });
+
+  it("normalizes invisible chars and deduplicates brand suffix in document titles", () => {
+    expect(
+      normalizeSeoTitle(
+        "CIC Technology and Consultancy JSC\u200b  - Keeping pace with technology",
+      ),
+    ).toBe("CIC Technology and Consultancy JSC - Keeping pace with technology");
+
+    expect(formatDocumentTitle("ETABS 22")).toBe("ETABS 22");
+    expect(
+      formatDocumentTitle("Glodon Cubicost TMEC: 5D BIM Consoft"),
+    ).toEqual({ absolute: "Glodon Cubicost TMEC: 5D BIM Consoft" });
+    expect(
+      formatDocumentTitle("Liên hệ - Công ty Cổ phần Công nghệ và Tư vấn CIC"),
+    ).toEqual({
+      absolute: "Liên hệ - Công ty Cổ phần Công nghệ và Tư vấn CIC",
+    });
+    expect(formatDocumentTitle("Tin tức", { absolute: true })).toEqual({
+      absolute: "Tin tức",
+    });
+
+    const plainMeta = buildPageMetadata({
+      title: "ETABS 22",
+      canonical: "/san-pham/csi/etabs",
+      locale: "vi",
+    });
+    expect(plainMeta.title).toBe("ETABS 22");
+
+    const brandMeta = buildPageMetadata({
+      title: "Glodon Cubicost TMEC Consoft",
+      canonical: "/san-pham/glodon/cubicost-tme",
+      locale: "vi",
+    });
+    expect(brandMeta.title).toEqual({
+      absolute: "Glodon Cubicost TMEC Consoft",
+    });
+
+    const homeEnMeta = buildPageMetadata({
+      title: "Custom Home\u200b",
+      canonical: "/en",
+      locale: "en",
+      absoluteTitle: true,
+    });
+    expect(homeEnMeta.title).toEqual({ absolute: "Custom Home" });
+    expect(homeEnMeta.openGraph?.title).toBe("Custom Home");
+    expect(homeEnMeta.twitter?.title).toBe("Custom Home");
+    expect(homeEnMeta.description).toContain("Authorized provider of engineering software");
   });
 });

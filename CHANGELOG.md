@@ -4,6 +4,11 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 
 ## [Unreleased]
 ### Fixed & Added
+- **Đồng bộ tiêu đề tab trình duyệt (`<title>`) với web cũ:**
+  - Chuyển trang chủ (`/` & `/en`) sang `generateMetadata()` đọc động `seoTitle` / `seoTitleEn` từ **Cài đặt chung** (`/admin/settings`) với `absoluteTitle: true` (bỏ đuôi thừa `| CIC Consoft`).
+  - Chuyển trang Liên hệ (`/lien-he` & `/en/contact`) sang `generateMetadata()` đọc động `seo.title` từ trang tĩnh `contact`.
+  - Bổ sung `normalizeSeoTitle()` (dọn ký tự ẩn `\u200B`) và `formatDocumentTitle()` trong `src/lib/seo-metadata.ts`: giữ hậu tố `| CIC Consoft` trên các trang con nhưng tự động tránh lặp khi tiêu đề đã chứa `CIC` hoặc `Consoft`; cập nhật `src/config/site.ts` và fallback `src/app/layout.tsx` bỏ IN HOA toàn bộ tên công ty và bỏ dấu chấm cuối slogan.
+  - Mở rộng `tests/unit/phase4j-seo-and-richtext.test.ts` và cập nhật `docs/08-security-and-seo-roadmap.md`.
 - **Hiệu ứng xuất hiện nhẹ cho website công khai (`ScrollReveal`, `.animate-page-enter`):**
   - Thêm `src/lib/motion.ts` (`computeStaggerDelay`), `src/components/ui/scroll-reveal.tsx` (`IntersectionObserver`, `once: true`, mặc định SSR `opacity: 1` an toàn LCP/SEO, tôn trọng `prefers-reduced-motion`) và keyframes GPU trong `src/app/globals.css`.
   - Áp dụng cho lưới Sản phẩm nổi bật, Hub Danh mục, Danh mục sản phẩm (tắt khi đang tìm kiếm trực tiếp), Sản phẩm/Bài viết liên quan, Danh sách Tin tức, Chi tiết Tin tức, Giới thiệu, Trang tĩnh và Liên hệ (giữ nguyên Hero, `PageBanner` và không áp dụng trong `/admin/**`).

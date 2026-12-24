@@ -1,10 +1,10 @@
 export const siteConfig = {
   name: "CIC Consoft",
   shortName: "consoft.vn",
-  companyName: "CÔNG TY CỔ PHẦN CÔNG NGHỆ VÀ TƯ VẤN CIC",
-  companyNameEn: "CIC TECHNOLOGY AND CONSULTANCY JSC",
-  slogan: "Nhịp bước cùng công nghệ.",
-  sloganEn: "Keeping pace with technology.",
+  companyName: "Công ty Cổ phần Công nghệ và Tư vấn CIC",
+  companyNameEn: "CIC Technology and Consultancy JSC",
+  slogan: "Nhịp bước cùng công nghệ",
+  sloganEn: "Keeping pace with technology",
   description:
     "Cung cấp phần mềm kỹ thuật bản quyền CSI (ETABS, SAP2000, SAFE), Bentley (PLAXIS, SACS, iTwin), IDEA StatiCa, enjiCAD, ADAPT, Autodesk và dịch vụ đào tạo từ CIC.",
   descriptionEn:
