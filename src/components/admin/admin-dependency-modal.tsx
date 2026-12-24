@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { AlertTriangle, CheckCircle2, ExternalLink, Unlink, X } from "lucide-react";
 
 export interface DependencyItemView {
@@ -41,14 +42,14 @@ export function AdminDependencyModal({
   onClose,
   onConfirmDelete,
 }: AdminDependencyModalProps) {
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
   const nonEmptyGroups = groups.filter((g) => g.items.length > 0);
   const totalRemaining = groups.reduce((sum, g) => sum + g.items.length, 0);
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[115] flex items-center justify-center bg-brand-navy/60 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-[115] !m-0 flex items-center justify-center bg-brand-navy/60 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-dep-title"
@@ -175,6 +176,7 @@ export function AdminDependencyModal({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

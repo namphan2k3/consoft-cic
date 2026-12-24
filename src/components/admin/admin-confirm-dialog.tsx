@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { createPortal } from "react-dom";
 import { AlertTriangle, X } from "lucide-react";
 
 interface AdminConfirmDialogProps {
@@ -35,11 +36,11 @@ export function AdminConfirmDialog({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, busy, onCancel]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[110] flex items-center justify-center bg-brand-navy/60 p-4 backdrop-blur-[1px]"
+      className="fixed inset-0 z-[110] !m-0 flex items-center justify-center bg-brand-navy/60 p-4 backdrop-blur-[1px]"
       role="dialog"
       aria-modal="true"
       aria-labelledby="admin-confirm-title"
@@ -103,6 +104,7 @@ export function AdminConfirmDialog({
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

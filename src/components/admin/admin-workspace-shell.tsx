@@ -147,7 +147,7 @@ export function AdminWorkspaceShell({
             width={76}
             height={42}
             unoptimized
-            className="h-8 w-auto bg-white px-1 py-0.5"
+            className="h-9 w-auto"
           />
           <div className="leading-tight">
             <p className="text-[13px] font-bold tracking-wide text-white">CONSOFT CMS</p>

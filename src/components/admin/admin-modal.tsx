@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 
 interface AdminModalProps {
@@ -36,11 +37,11 @@ export function AdminModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [open, busy, onClose]);
 
-  if (!open) return null;
+  if (!open || typeof document === "undefined") return null;
 
-  return (
+  return createPortal(
     <div
-      className="fixed inset-0 z-[105] flex items-center justify-center bg-brand-navy/55 p-3 backdrop-blur-[1px] sm:p-5"
+      className="fixed inset-0 z-[105] !m-0 flex items-center justify-center bg-brand-navy/55 p-3 backdrop-blur-[1px] sm:p-5"
       role="dialog"
       aria-modal="true"
       onClick={() => {
@@ -77,6 +78,7 @@ export function AdminModal({
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
