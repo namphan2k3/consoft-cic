@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 export function revalidateStorefrontPaths(paths: string[] = []): void {
   try {
     revalidatePath("/", "layout");
+    revalidatePath("/sitemap.xml");
     for (const p of paths) {
       if (p && p.startsWith("/")) {
         revalidatePath(p);

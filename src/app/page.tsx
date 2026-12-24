@@ -4,6 +4,8 @@ import { getSiteSettings } from "@/features/settings/service";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import { HomeView } from "@/components/pages/home-view";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   return buildPageMetadata({

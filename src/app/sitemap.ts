@@ -5,6 +5,8 @@ import { listPublishedProducts } from "@/features/products/service";
 import { getFooterIntroLinks, listNews } from "@/features/articles/service";
 import { listPublishedCustomPages } from "@/features/pages/service";
 
+export const dynamic = "force-dynamic";
+
 function safeLastModified(raw: string | null | undefined, fallback: Date): Date {
   if (!raw) return fallback;
   const parsed = new Date(raw);

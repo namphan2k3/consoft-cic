@@ -4,6 +4,8 @@ import { getStaticPageBySlug } from "@/features/pages/service";
 import { buildPageMetadata } from "@/lib/seo-metadata";
 import { ContactView } from "@/components/pages/contact-view";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   const contactPage = await getStaticPageBySlug("contact");
   return buildPageMetadata({

@@ -4,6 +4,9 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 
 ## [Unreleased]
 ### Fixed & Added
+- **Hardening build cho DevOps (`force-dynamic` & README Runbook):**
+  - Đặt `export const dynamic = "force-dynamic";` cho 7 route truy vấn DB (`/`, `/en`, `/lien-he`, `/en/contact`, `/san-pham`, `/en/products`, `/sitemap.xml`) và gọi thêm `revalidatePath("/sitemap.xml")` trong `src/lib/revalidate-storefront.ts` để `next build` / Docker build không cần DB sống và sitemap luôn cập nhật tức thì.
+  - Thêm mục **Triển khai Production (DevOps)** trong `README.md` trỏ tới `docs/12-huong-dan-devops-cutover-production.md` và cập nhật `docs/11-nhat-ky-update-production.md`.
 - **Bổ sung liên kết bấm được ở Footer & Văn phòng liên hệ:**
   - Chuyển `www.cic.com.vn` (`https://www.cic.com.vn`, mở tab mới) và `www.consoft.vn` (về trang chủ theo ngôn ngữ hiện tại), số điện thoại bàn HN/HCM (`tel:`), hotline động theo `/admin/settings` và `consoft.vn` ở chân trang thành thẻ liên kết bấm được trong `src/components/layout/site-footer.tsx` và `src/components/sections/contact-offices-section.tsx`.
 - **Đồng bộ tiêu đề tab trình duyệt (`<title>`) với web cũ:**

@@ -37,6 +37,13 @@
 
 ---
 
+## [2026-12-24] – Đồng bộ `force-dynamic` cho 7 route truy vấn DB & hướng dẫn DevOps
+- **Phạm vi (Build / SSR):**
+  - Thêm `export const dynamic = "force-dynamic";` cho 7 route truy vấn DB (`/`, `/en`, `/lien-he`, `/en/contact`, `/san-pham`, `/en/products`, `/sitemap.xml`) và bổ sung `revalidatePath("/sitemap.xml")` trong `src/lib/revalidate-storefront.ts`.
+  - Đảm bảo CI/Docker `next build` không phụ thuộc kết nối DB sống, đồng thời `/sitemap.xml` và trang chủ/liên hệ/danh mục luôn phản ánh dữ liệu mới nhất khi chạy nhiều replica.
+  - Gắn mục **Triển khai Production (DevOps)** trỏ trực tiếp tới `docs/12-huong-dan-devops-cutover-production.md` ngay trong `README.md`.
+- **Tác động Production DB:** Không thay đổi schema SQL.
+
 ## [2026-12-24] – Đồng bộ 4 tài khoản quản trị cũ (`0007`) & Tích hợp reCAPTCHA v2 + SMTP
 - **Phạm vi (DB & Auth):**
   - Thêm migration `supabase/migrations/0007_admin_users_legacy_login.sql` (bổ sung cột `username` `UNIQUE` case-insensitive khi khác null, bỏ constraint `email UNIQUE` cứng để giữ 2 tài khoản cũ dùng chung email).
