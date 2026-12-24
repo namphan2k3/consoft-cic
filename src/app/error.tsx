@@ -12,7 +12,7 @@ export default function GlobalError({
   return (
     <main
       id="main-content"
-      className="flex min-h-[70vh] items-center bg-surface-soft py-20"
+      className="flex min-h-screen items-center bg-surface-soft py-20"
     >
       <div className="wrap max-w-2xl border border-t-[3px] border-line border-t-brand-primary bg-white p-10">
         <p className="text-caption-tag uppercase tracking-[0.12em] text-brand-primary">
