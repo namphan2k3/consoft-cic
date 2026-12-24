@@ -1,0 +1,40 @@
+import { describe, expect, it } from "vitest";
+import {
+  transformPastedRichHtml,
+  wrapTablesForScroll,
+} from "@/lib/rich-text-paste";
+
+describe("rich-text-paste helpers", () => {
+  it("normalizes H1 to H2, strips buttons/SVGs/empty spans/scripts, and keeps heading IDs, tables, images, links, lists", () => {
+    const raw = `
+      <h1 id="main-title">Tiêu đề chính</h1>
+      <button type="button">Ẩn mục lục</button>
+      <svg><path d="M0 0"/></svg>
+      <script>alert(1)</script>
+      <h2 id="sec-1">Mục 1</h2>
+      <ul><li><span class="dot"></span><span>Nội dung 1</span></li></ul>
+      <table><thead><tr><th><p style="margin-left:!important">Cột A</p></th></tr></thead><tbody><tr><td>Dữ liệu</td></tr></tbody></table>
+      <figure><img src="https://example.com/a.jpg" alt="Ảnh" /><figcaption>Chú thích</figcaption></figure>
+      <a href="#sec-1">Đi tới mục 1</a>
+    `;
+
+    const clean = transformPastedRichHtml(raw);
+    expect(clean).toContain('<h2 id="main-title">Tiêu đề chính</h2>');
+    expect(clean).toContain('<h2 id="sec-1">Mục 1</h2>');
+    expect(clean).not.toContain("<button");
+    expect(clean).not.toContain("<svg");
+    expect(clean).not.toContain("<script");
+    expect(clean).not.toContain('class="dot"');
+    expect(clean).not.toContain("margin-left:!important");
+    expect(clean).toContain("<table>");
+    expect(clean).toContain('alt="Ảnh"');
+    expect(clean).toContain('<a href="#sec-1">Đi tới mục 1</a>');
+  });
+
+  it("wraps standalone tables in .cic-table-scroll without double-wrapping", () => {
+    const html = "<p>A</p><table><tr><td>1</td></tr></table><p>B</p><table><tr><td>2</td></tr></table>";
+    const wrapped = wrapTablesForScroll(html);
+    expect(wrapped.match(/class="cic-table-scroll"/g)?.length).toBe(2);
+    expect(wrapTablesForScroll(wrapped)).toBe(wrapped);
+  });
+});

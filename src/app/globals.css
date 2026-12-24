@@ -72,25 +72,81 @@ select:focus-visible {
   color: #ffffff;
 }
 
-/* Safe fluid styling for migrated legacy CKEditor HTML */
+/* Safe fluid editorial styling for migrated & TipTap-authored HTML */
 @layer components {
   .legacy-html-content {
     max-width: 100%;
     overflow-wrap: anywhere;
   }
 
+  .legacy-html-content h2 {
+    @apply mb-3 mt-7 scroll-mt-20 border-b border-line pb-1.5 text-[21px] font-bold leading-snug text-brand-navy;
+  }
+  .legacy-html-content h3 {
+    @apply mb-2.5 mt-5 scroll-mt-20 text-[17.5px] font-bold leading-snug text-brand-navy;
+  }
+  .legacy-html-content h4 {
+    @apply mb-2 mt-4 scroll-mt-20 text-[15.5px] font-bold leading-snug text-brand-navy;
+  }
+  .legacy-html-content p {
+    @apply my-3 leading-[1.75];
+  }
+  .legacy-html-content strong,
+  .legacy-html-content b {
+    @apply font-bold text-ink-primary;
+  }
+  .legacy-html-content ul {
+    @apply my-3 list-disc space-y-1.5 pl-6;
+  }
+  .legacy-html-content ol {
+    @apply my-3 list-decimal space-y-1.5 pl-6;
+  }
+  .legacy-html-content li > p {
+    @apply my-1;
+  }
+  .legacy-html-content blockquote {
+    @apply my-4 border-l-4 border-brand-primary bg-surface-soft px-4 py-3 italic text-ink-body;
+  }
+  .legacy-html-content hr {
+    @apply my-6 border-t border-line-input;
+  }
+  .legacy-html-content a {
+    @apply text-brand-primary underline decoration-brand-primary-border underline-offset-2 transition-colors hover:text-brand-primary-hover;
+  }
+  .legacy-html-content figure {
+    @apply my-5 text-center;
+  }
+  .legacy-html-content figcaption {
+    @apply mt-2 text-center text-[13px] italic text-ink-muted;
+  }
+
   .legacy-html-content img {
     display: block;
     max-width: 100% !important;
     height: auto !important;
-    margin-inline: auto;
+    margin: 0.75rem auto;
+  }
+
+  .cic-table-scroll {
+    @apply my-5 max-w-full overflow-x-auto;
   }
 
   .legacy-html-content table {
-    display: block;
+    display: table;
     width: 100% !important;
-    overflow-x: auto;
     border-collapse: collapse;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .legacy-html-content th {
+    @apply border border-line-input bg-surface-soft px-3 py-2 text-left align-top font-bold text-brand-navy;
+  }
+  .legacy-html-content td {
+    @apply border border-line-input px-3 py-2 text-left align-top;
+  }
+  .legacy-html-content th p,
+  .legacy-html-content td p {
+    @apply my-0.5 leading-snug;
   }
 
   .legacy-html-content iframe {
@@ -134,12 +190,19 @@ select:focus-visible {
   .cic-tiptap img {
     @apply my-3 max-w-full border border-line;
   }
+  .cic-tiptap .tableWrapper {
+    @apply my-3 max-w-full overflow-x-auto;
+  }
   .cic-tiptap table {
-    @apply my-3 w-full table-fixed border-collapse;
+    @apply my-3 w-full table-auto border-collapse;
   }
   .cic-tiptap th,
   .cic-tiptap td {
     @apply relative border border-line-input px-3 py-2 text-left text-[13.5px] align-top;
+  }
+  .cic-tiptap th p,
+  .cic-tiptap td p {
+    @apply my-0.5 leading-snug;
   }
   .cic-tiptap th {
     @apply bg-surface-soft font-bold text-brand-navy;

@@ -1,4 +1,5 @@
 import { sanitizeHtml } from "@/lib/sanitize-html";
+import { wrapTablesForScroll } from "@/lib/rich-text-paste";
 
 interface SafeHtmlProps {
   html: string;
@@ -6,7 +7,7 @@ interface SafeHtmlProps {
 }
 
 export function SafeHtml({ html, className = "" }: SafeHtmlProps) {
-  const clean = sanitizeHtml(html);
+  const clean = wrapTablesForScroll(sanitizeHtml(html));
   if (!clean) return null;
   return (
     <div

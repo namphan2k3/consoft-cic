@@ -152,3 +152,48 @@ Toàn bộ kiểm thử chạy trên `http://localhost:3030` (Supabase Cloud sch
 | **Script `npm run db:seed:legacy-users`** | Đọc trực tiếp bảng `users` (`status = 1`) từ `${LEGACY_DATA_ROOT}/db/consoft_db.sql` (không hardcode mật khẩu hay hash trong Git); ánh xạ quyền `tid=3/4 → super_admin`, `tid=2 → editor`; lưu hash cũ `legacy-md5$<hash>` và **không bao giờ ghi đè** các tài khoản đã nâng cấp sang `scrypt$`. | Supabase `consoft_web.admin_users` hiện đủ **5 tài khoản**: `admin@cic.com.vn` (`scrypt`) + 4 tài khoản cũ (`@vananh`, `@admin`, `@nguyenthanhtu`, `@tuandinh`). |
 | **Đăng nhập `username` / `email` & nâng cấp tự động** | `src/lib/admin-password.ts` + `src/features/admin-users/service.ts` + `POST /api/admin/auth/login` hỗ trợ cả `identifier` (email hoặc username) lẫn payload cũ `{ email, password }`; khi xác thực đúng mật khẩu MD5 cũ sẽ **tự động băm lại sang `scrypt$`** ngay trong DB (kể cả mật khẩu cũ ngắn `< 8` ký tự). | Unit test `phase4h-legacy-users-auth.test.ts` kiểm chứng MD5→scrypt upgrade, phân biệt email dùng chung và API login (**ĐẠT**). |
 | **Giao diện CMS** | `login-form.tsx` đổi sang ô **Email hoặc tên đăng nhập** (`type="text"`); `users-manager.tsx` hiển thị badge `@username`; `user-form-modal.tsx` thêm ô **Tên đăng nhập (không bắt buộc)**. | Live MCP `/admin/users` hiển thị đủ **5 tài khoản** kèm badge `@username` & vai trò tiếng Việt (**0** lỗi console). |
+
+---
+
+## 10. Kiểm Thử RichTextEditor Bài Dài Thực Tế & Rà Soát Thủ Công CRUD Toàn Bộ 11 Phân Hệ (24/12/2026)
+
+### 10.1. Cải tiến RichTextEditor & hiển thị Storefront đã triển khai
+- Tạo `src/lib/rich-text-paste.ts` (`transformPastedRichHtml` tự đổi `<h1>`→`<h2>`, lọc sạch `<button>`, `<svg>`, `<span>` trang trí rỗng, `<script>`, `<style>`, `<noscript>` và CSS lỗi `margin-left:!important`; `wrapTablesForScroll` bọc `<table>` trong `.cic-table-scroll`).
+- Cập nhật `src/components/admin/rich-text-editor.tsx`: thêm extension `HeadingAnchorId` giữ nguyên thuộc tính `id` trên thẻ tiêu đề (giúp mục lục `#sec-1..#sec-7` bấm nhảy đúng chỗ sau khi dán & lưu DB) và gắn `editorProps.transformPastedHTML`.
+- Cập nhật `src/components/ui/safe-html.tsx`: bọc bảng trong `.cic-table-scroll` để không vỡ khung trên màn hình hẹp.
+- Cập nhật `src/app/globals.css`: bổ sung đầy đủ kiểu typography biên tập trong `.legacy-html-content` (`h2/h3/h4`, `p`, `strong/b`, `ul/ol`, `blockquote`, `hr`, `a`, `figure/figcaption`, bảng `display: table` có viền/màu nền header/căn lề) và đổi `.cic-tiptap table` từ `table-fixed` sang `table-auto` kèm `.tableWrapper` cuộn ngang.
+
+### 10.2. Đối chiếu dán bài thực tế dài (`robotcongtrinh.vn` — `Ctrl+C` → `Ctrl+V` thủ công qua MCP)
+
+Nguồn: `https://robotcongtrinh.vn/tin-tuc-cong-nghe/robot-gat-phang-be-tong-bang-laser-giup-cai-thien-do-phang-san-den-muc-nao`
+
+| Thành phần | Trang gốc | TipTap sau `Ctrl+V` | Sau reload DB | Storefront `/tin-tuc/...` |
+| :--- | ---: | ---: | ---: | ---: |
+| Số từ | `2.681` | `2.679` *(đã lọc nút "Ẩn mục lục")* | `2.679` | `2.679` |
+| `<h2>` + anchor `id` | `7` (`sec-1`..`sec-7`) | `7` (`sec-1`..`sec-7`) | `7` (`sec-1`..`sec-7`) | `7` (`21px`, có viền dưới) |
+| `<h3>` | `1` | `1` | `1` | `1` |
+| Bảng (`<table>`) | `6` (`34` hàng, `19` `th`, `84` `td`) | `6` (`34` / `19` / `84`) | `6` (`34` / `19` / `84`) | `6` (`.cic-table-scroll`, nền header `#F8FAFC`) |
+| Danh sách (`<ul>` / `<li>`) | `2` / `4` | `2` / `4` | `2` / `4` | `2` / `4` (`list-style: disc`) |
+| Ảnh (`<img>`) | `4` | `4` (đủ `naturalWidth > 0`) | `4` | `4` (đủ `naturalWidth > 0`) |
+| Liên kết (`<a>`) | `8` | `8` | `8` | `8` |
+| Rác UI (`<button>`, `<svg>`) | có | **`0`** / **`0`** | **`0`** / **`0`** | **`0`** / **`0`** |
+
+*(Sau đó chỉnh sửa thủ công tiêu đề + chèn thêm `<h3>`, `<blockquote>`, `<ol>` qua `Mã HTML` → `Trực quan` → `Lưu & Đóng` → storefront `200` đủ thay đổi → xóa qua `<AdminConfirmDialog>` trả `404`.)*
+
+### 10.3. Ma trận kiểm thử thủ công Đăng / Sửa / Xóa toàn bộ 11 phân hệ (KHÔNG seed sẵn)
+
+| # | Phân hệ | Kết quả thao tác UI (MCP) | Trạng thái sau dọn |
+| :---: | :--- | :--- | :--- |
+| 1 | **Chuyên mục bài viết** (`/admin/articles` → tab Chuyên mục) | Tạo (`201`) → Sửa (`200`) → Xóa qua confirm (`200`) | `6` chuyên mục gốc |
+| 2 | **Danh mục phần mềm** (`/admin/categories` + `/new` + `/[id]`) | Tạo kèm TipTap `h2/ul/table` (`201`, storefront `200` + `.cic-table-scroll`) → Sửa → Xóa (`404`) | `67` danh mục |
+| 3 | **Sản phẩm & Tính năng SP** (`/admin/products` + `/features`) | Tạo SP kèm 2 TipTap (`201`, storefront `200`) → Sửa → Tạo/Xóa tính năng SP → Xóa SP (`404`) | `284` SP / `476` tính năng |
+| 4 | **Trang tĩnh** (`/admin/pages` + `/new` + `/[id]`) | Tạo kèm TipTap `h2/blockquote/table` (`201`, `/trang/...` `200`) → Sửa → Xóa (`404`) | `3` trang hệ thống |
+| 5 | **Banner & Slide** (`/admin/banners`) | Tạo → Sửa → Xóa qua modal & confirm | `19` banner |
+| 6 | **Khách hàng & Đối tác** (`/admin/partners`) | Tạo → Sửa → Xóa qua modal & confirm | `45` đơn vị |
+| 7 | **Nhân viên hỗ trợ** (`/admin/supports`) | Tạo → Sửa → Xóa qua modal & confirm | `7` nhân viên |
+| 8 | **SEO & Chuyển hướng** (`/admin/seo`) | Tạo (`/tin-tuc`) → Sửa (`/lien-he`) → Xóa qua confirm | `677` quy tắc |
+| 9 | **Yêu cầu khách hàng** (`/admin/leads`) | Tạo → Mở xem tự chuyển `processing` & Sửa → Xóa (`404`) | `2.509` yêu cầu |
+| 10 | **Tài khoản quản trị** (`/admin/users`) | Tạo `sales` → Sửa → Xóa qua confirm | `5` tài khoản gốc |
+| 11 | **Thư viện ảnh** (`/admin/media`) | Upload PNG `1×1` hợp lệ → Xóa qua confirm | `0` tệp QA sót |
+
+*(Dọn sạch **46** dòng `audit_logs` tạm của phiên QA, `0` bản ghi test sót trên cả 13 bảng.)*

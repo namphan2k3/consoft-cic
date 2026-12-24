@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useEditor, EditorContent } from "@tiptap/react";
+import { Extension, useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import LinkExt from "@tiptap/extension-link";
 import ImageExt from "@tiptap/extension-image";
@@ -19,12 +19,32 @@ import {
   isSafeImageUrl,
   isSafeLinkUrl,
 } from "@/lib/sanitize-html";
+import { transformPastedRichHtml } from "@/lib/rich-text-paste";
 import {
   RichTextInsertDialog,
   RichTextToolbar,
   type InsertDialogMode,
 } from "./rich-text-toolbar";
 import { AdminMediaLibraryModal } from "./admin-media-library-modal";
+
+/** Preserves anchor `id` attributes on pasted headings so TOC links (`#sec-1`) keep working. */
+const HeadingAnchorId = Extension.create({
+  name: "headingAnchorId",
+  addGlobalAttributes() {
+    return [
+      {
+        types: ["heading"],
+        attributes: {
+          id: {
+            default: null,
+            parseHTML: (el) => el.getAttribute("id") || null,
+            renderHTML: (attrs) => (attrs.id ? { id: String(attrs.id) } : {}),
+          },
+        },
+      },
+    ];
+  },
+});
 
 interface RichTextEditorProps {
   value: string;
@@ -77,6 +97,7 @@ export function RichTextEditor({
     immediatelyRender: false,
     extensions: [
       StarterKit.configure({ heading: { levels: [2, 3, 4] } }),
+      HeadingAnchorId,
       UnderlineExt,
       TextStyleExt,
       ColorExt,
@@ -91,6 +112,7 @@ export function RichTextEditor({
     ],
     content: value,
     editorProps: {
+      transformPastedHTML: transformPastedRichHtml,
       attributes: {
         class: "cic-tiptap focus:outline-none px-4 py-3 text-[14.5px] leading-relaxed",
         style: `min-height: ${minHeight}px`,
