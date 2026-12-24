@@ -1,3 +1,5 @@
+import { requireServerAdminRole } from "@/lib/admin-auth";
+import { AdminAccessDenied } from "@/components/admin/admin-access-denied";
 import { listAllCategoriesAdmin } from "@/features/categories/service";
 import { listAllProductsAdmin } from "@/features/products/service";
 import { CategoriesManager } from "@/components/admin/categories-manager";
@@ -9,6 +11,15 @@ export default async function AdminCategoriesPage({
 }: {
   searchParams?: { parentId?: string };
 }) {
+  const auth = await requireServerAdminRole("editor");
+  if (!auth.ok) {
+    return (
+      <AdminAccessDenied
+        requiredRole="editor"
+        featureLabel="Danh mục phần mềm"
+      />
+    );
+  }
   const [categories, products] = await Promise.all([
     listAllCategoriesAdmin(),
     listAllProductsAdmin(),

@@ -1,4 +1,5 @@
-import { getServerAdminSession } from "@/lib/admin-auth";
+import { requireServerAdminRole } from "@/lib/admin-auth";
+import { AdminAccessDenied } from "@/components/admin/admin-access-denied";
 import { getSafeSmtpSummary } from "@/lib/lead-mailer";
 import { isRecaptchaConfigured } from "@/lib/lead-notifications";
 import { getSiteSettings } from "@/features/settings/service";
@@ -7,15 +8,13 @@ import { SettingsEditorForm } from "@/components/admin/settings-editor-form";
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {
-  const session = getServerAdminSession();
-  if (!session || session.role !== "super_admin") {
+  const auth = await requireServerAdminRole("super_admin");
+  if (!auth.ok) {
     return (
-      <div className="border border-line bg-white p-8 text-center">
-        <h1 className="text-[18px] font-bold text-brand-navy">Không có quyền truy cập</h1>
-        <p className="mt-2 text-[13.5px] text-ink-muted">
-          Chỉ tài khoản <strong>Quản trị viên</strong> mới được phép thay đổi cài đặt chung của hệ thống.
-        </p>
-      </div>
+      <AdminAccessDenied
+        requiredRole="super_admin"
+        featureLabel="Cài đặt chung"
+      />
     );
   }
   const settings = await getSiteSettings();

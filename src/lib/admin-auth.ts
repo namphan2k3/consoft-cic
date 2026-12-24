@@ -2,6 +2,7 @@ import "server-only";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { env } from "@/lib/env";
+import { getAdminUserRepo } from "@/lib/repo-factory";
 import {
   ADMIN_SESSION_COOKIE,
   ADMIN_SESSION_TTL_SECONDS,
@@ -11,6 +12,7 @@ import {
   type AdminSessionPayload,
 } from "./admin-session";
 
+export { hasAdminRole };
 export type { AdminRole, AdminSessionPayload };
 
 function extractCookieFromHeader(cookieHeader: string | null, name: string): string | null {
@@ -28,11 +30,46 @@ function extractCookieFromHeader(cookieHeader: string | null, name: string): str
 }
 
 /**
+ * Re-validates an HMAC-verified session against the live admin_users record so
+ * account locks, deletions, and role updates take effect immediately.
+ */
+async function resolveLiveAdminSession(
+  raw: AdminSessionPayload | null,
+): Promise<AdminSessionPayload | null> {
+  if (!raw) return null;
+  const user = await getAdminUserRepo().findById(raw.sub);
+  if (!user || !user.isActive) return null;
+  return {
+    ...raw,
+    email: user.email,
+    fullName: user.fullName,
+    role: user.role,
+  };
+}
+
+/**
  * Server Component session reader. Never falls back to a default admin user.
  */
-export function getServerAdminSession(): AdminSessionPayload | null {
+export async function getServerAdminSession(): Promise<AdminSessionPayload | null> {
   const token = cookies().get(ADMIN_SESSION_COOKIE)?.value;
-  return verifyAdminSession(token, { secret: env.ADMIN_SESSION_SECRET });
+  const raw = verifyAdminSession(token, { secret: env.ADMIN_SESSION_SECRET });
+  return resolveLiveAdminSession(raw);
+}
+
+/**
+ * Mandatory Zero-Trust guard for restricted `/admin/**` Server Component pages.
+ */
+export async function requireServerAdminRole(
+  minRole: AdminRole,
+): Promise<
+  | { ok: true; session: AdminSessionPayload }
+  | { ok: false; session: AdminSessionPayload | null }
+> {
+  const session = await getServerAdminSession();
+  if (!session || !hasAdminRole(session.role, minRole)) {
+    return { ok: false, session };
+  }
+  return { ok: true, session };
 }
 
 export type AdminApiAuthResult =
@@ -50,14 +87,19 @@ export async function requireAdminApiAuth(
     request.headers.get("cookie"),
     ADMIN_SESSION_COOKIE,
   );
-  const session = verifyAdminSession(token, { secret: env.ADMIN_SESSION_SECRET });
+  const rawSession = verifyAdminSession(token, { secret: env.ADMIN_SESSION_SECRET });
+  const session = await resolveLiveAdminSession(rawSession);
   if (!session) {
+    const res = NextResponse.json(
+      { ok: false, error: "Chưa đăng nhập, phiên đã hết hạn hoặc tài khoản đã bị khóa." },
+      { status: 401 },
+    );
+    if (rawSession) {
+      clearAdminSessionCookie(res);
+    }
     return {
       ok: false,
-      response: NextResponse.json(
-        { ok: false, error: "Chưa đăng nhập hoặc phiên đã hết hạn." },
-        { status: 401 },
-      ),
+      response: res,
     };
   }
   if (!hasAdminRole(session.role, minRole)) {

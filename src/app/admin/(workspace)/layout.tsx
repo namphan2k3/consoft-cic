@@ -16,7 +16,7 @@ export default async function AdminWorkspaceLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const session = getServerAdminSession();
+  const session = await getServerAdminSession();
   if (!session) {
     redirect("/admin/login");
   }

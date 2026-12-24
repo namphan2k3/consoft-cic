@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminDashboardPage() {
   const m = await getDashboardMetrics();
-  const session = getServerAdminSession();
+  const session = await getServerAdminSession();
   const canManageContent = session?.role === "editor" || session?.role === "super_admin";
 
   const cards = [

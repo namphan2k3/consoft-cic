@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { Pencil, Plus, Shield, Trash2 } from "lucide-react";
+import { Info, Pencil, Plus, Shield, Trash2 } from "lucide-react";
 import type { PublicAdminUser } from "@/features/admin-users/schema";
 import { ROLE_LABELS, formatAdminDate } from "@/lib/admin-labels";
 import { AdminConfirmDialog } from "./admin-confirm-dialog";
 import { AdminPageHeader } from "./admin-page-header";
+import { RolePermissionsGuide } from "./role-permissions-guide";
 import { useAdminToast } from "./admin-toast";
 import { UserFormModal } from "./user-form-modal";
 
@@ -23,6 +24,7 @@ export function UsersManager({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<PublicAdminUser | null>(null);
   const [deleting, setDeleting] = useState(false);
+  const [showRoleGuide, setShowRoleGuide] = useState(true);
 
   const toggleActive = async (user: PublicAdminUser) => {
     const nextActive = !user.isActive;
@@ -73,19 +75,36 @@ export function UsersManager({
         title="Tài khoản quản trị"
         description={`Quản lý nhân viên đăng nhập và phân quyền theo 3 vai trò (${items.length} tài khoản).`}
         actions={
-          <button
-            type="button"
-            onClick={() => {
-              setEditing(null);
-              setModalOpen(true);
-            }}
-            className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]"
-          >
-            <Plus className="h-4 w-4" />
-            <span>Thêm tài khoản</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowRoleGuide((cur) => !cur)}
+              aria-expanded={showRoleGuide}
+              className={`inline-flex min-h-[40px] items-center gap-1.5 border px-3.5 py-2 text-[13px] font-semibold transition-colors ${
+                showRoleGuide
+                  ? "border-brand-primary bg-brand-primary-light text-brand-primary"
+                  : "border-line-input bg-white text-brand-navy hover:border-brand-primary hover:text-brand-primary"
+              }`}
+            >
+              <Info className="h-4 w-4" />
+              <span>Hướng dẫn phân quyền</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setEditing(null);
+                setModalOpen(true);
+              }}
+              className="btn-cic min-h-[40px] gap-1.5 px-4 py-2 text-[13px]"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Thêm tài khoản</span>
+            </button>
+          </div>
         }
       />
+
+      {showRoleGuide && <RolePermissionsGuide />}
 
       <div className="divide-y divide-line border border-line bg-white">
         {items.map((u) => {

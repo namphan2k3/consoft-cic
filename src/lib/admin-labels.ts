@@ -13,6 +13,106 @@ export const ROLE_LABELS: Record<AdminRoleValue, string> = {
   super_admin: "Quản trị viên",
 };
 
+export interface AdminRoleGuideItem {
+  label: string;
+  shortDesc: string;
+  allowedAreas: string[];
+  restrictedAreas: string[];
+}
+
+export const ADMIN_ROLE_GUIDE: Record<AdminRoleValue, AdminRoleGuideItem> = {
+  sales: {
+    label: "Kinh doanh",
+    shortDesc: "Phù hợp cho nhân viên tư vấn và chăm sóc khách hàng.",
+    allowedAreas: [
+      "Tổng quan & thống kê",
+      "Yêu cầu khách hàng (xem, xử lý, xuất Excel)",
+      "Tự đổi mật khẩu cá nhân",
+    ],
+    restrictedAreas: [
+      "Danh mục, Sản phẩm, Tin tức, Trang tĩnh",
+      "Banner, Đối tác, Nhân viên hỗ trợ",
+      "Thư viện ảnh, Chuyển hướng link cũ (SEO)",
+      "Cài đặt chung, Tài khoản quản trị & Lịch sử thao tác",
+    ],
+  },
+  editor: {
+    label: "Biên tập viên",
+    shortDesc: "Phù hợp cho nhân sự phụ trách nội dung website và tiếp thị.",
+    allowedAreas: [
+      "Toàn bộ quyền của Kinh doanh",
+      "Danh mục phần mềm, Sản phẩm & Tính năng",
+      "Tin tức, Chuyên mục & Trang tĩnh",
+      "Banner & Slide, Khách hàng & Đối tác, Nhân viên hỗ trợ",
+      "Thư viện ảnh & Chuyển hướng link cũ (SEO)",
+    ],
+    restrictedAreas: [
+      "Cài đặt chung & Kiểm tra gửi email",
+      "Quản lý tài khoản & phân quyền",
+      "Lịch sử thao tác hệ thống",
+    ],
+  },
+  super_admin: {
+    label: "Quản trị viên",
+    shortDesc: "Toàn quyền quản lý nội dung, cấu hình website và tài khoản nhân sự.",
+    allowedAreas: [
+      "Toàn bộ quyền của Biên tập viên",
+      "Cài đặt chung & Kiểm tra gửi email",
+      "Thêm, sửa, khóa, xóa tài khoản quản trị",
+      "Xem và xuất lịch sử thao tác hệ thống",
+    ],
+    restrictedAreas: [],
+  },
+};
+
+export const ADMIN_ROLE_MATRIX_ROWS: Array<{
+  area: string;
+  sales: boolean;
+  editor: boolean;
+  super_admin: boolean;
+}> = [
+  { area: "Tổng quan & thống kê", sales: true, editor: true, super_admin: true },
+  {
+    area: "Yêu cầu khách hàng (xem, xử lý, xuất Excel)",
+    sales: true,
+    editor: true,
+    super_admin: true,
+  },
+  { area: "Đổi mật khẩu cá nhân", sales: true, editor: true, super_admin: true },
+  { area: "Danh mục phần mềm", sales: false, editor: true, super_admin: true },
+  { area: "Sản phẩm & Tính năng", sales: false, editor: true, super_admin: true },
+  { area: "Tin tức & Chuyên mục", sales: false, editor: true, super_admin: true },
+  { area: "Trang tĩnh", sales: false, editor: true, super_admin: true },
+  { area: "Banner & Slide", sales: false, editor: true, super_admin: true },
+  { area: "Khách hàng & Đối tác", sales: false, editor: true, super_admin: true },
+  { area: "Nhân viên hỗ trợ", sales: false, editor: true, super_admin: true },
+  { area: "Thư viện ảnh & Tải tệp", sales: false, editor: true, super_admin: true },
+  {
+    area: "Chuyển hướng link cũ (SEO)",
+    sales: false,
+    editor: true,
+    super_admin: true,
+  },
+  {
+    area: "Cài đặt chung & Kiểm tra gửi email",
+    sales: false,
+    editor: false,
+    super_admin: true,
+  },
+  {
+    area: "Quản lý tài khoản & Phân quyền",
+    sales: false,
+    editor: false,
+    super_admin: true,
+  },
+  {
+    area: "Lịch sử thao tác hệ thống",
+    sales: false,
+    editor: false,
+    super_admin: true,
+  },
+];
+
 export const CONTENT_STATUS_LABELS: Record<ContentStatusValue, string> = {
   published: "Đang hiển thị",
   draft: "Đang ẩn",

@@ -3,7 +3,12 @@
 Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn Keep a Changelog.
 
 ## [Unreleased]
-- Chuẩn bị triển khai Wave 4C (Tin tức, Chuyên mục, Trang tĩnh, Banner, Khách hàng & Hỗ trợ) và Wave 4D (Thư viện ảnh, SEO, Cài đặt, Tài khoản & Lịch sử thao tác).
+### Fixed & Added
+- **Siết chặt phân quyền CMS & Hướng dẫn vai trò (`/admin/users`):**
+  - Bổ sung đối chiếu phiên trực tiếp với DB (`resolveLiveAdminSession`) trong `src/lib/admin-auth.ts`: khóa/xóa tài khoản hoặc đổi vai trò có hiệu lực ngay lập tức trên cookie đang hoạt động (trả `401` kèm xóa cookie chết).
+  - Bổ sung `requireServerAdminRole()` + `<AdminAccessDenied />` trên toàn bộ **18 trang `editor`** và đồng bộ **3 trang `super_admin`** trước khi truy vấn dữ liệu; thêm test tự động trong `tests/unit/governance.test.ts`.
+  - Bổ sung khung **Phạm vi quyền của từng vai trò** (3 thẻ + bảng chi tiết 15 dòng) trên `/admin/users` và xem trước quyền động `RoleSelectionPreview` trong `UserFormModal` (100% tiếng Việt dễ hiểu).
+  - Thêm `tests/unit/phase4i-rbac-hardening.test.ts` và ghi nhận kiểm thử MCP tại `docs/cms/07-doi-chieu-cms-cu-va-kiem-thu-toan-dien.md` (mục 10.5).
 
 ## [0.6.0] - 2026-12-23
 ### Added

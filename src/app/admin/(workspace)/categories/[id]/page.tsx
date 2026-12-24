@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { requireServerAdminRole } from "@/lib/admin-auth";
+import { AdminAccessDenied } from "@/components/admin/admin-access-denied";
 import {
   getCategoryByIdAdmin,
   listAllCategoriesAdmin,
@@ -12,6 +14,15 @@ export default async function EditAdminCategoryPage({
 }: {
   params: { id: string };
 }) {
+  const auth = await requireServerAdminRole("editor");
+  if (!auth.ok) {
+    return (
+      <AdminAccessDenied
+        requiredRole="editor"
+        featureLabel="Chỉnh sửa danh mục phần mềm"
+      />
+    );
+  }
   const [category, categories] = await Promise.all([
     getCategoryByIdAdmin(params.id),
     listAllCategoriesAdmin(),

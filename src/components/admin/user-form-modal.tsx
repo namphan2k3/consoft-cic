@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import type { PublicAdminUser } from "@/features/admin-users/schema";
 import type { AdminRoleValue } from "@/lib/admin-labels";
 import { AdminModal } from "./admin-modal";
+import { RoleSelectionPreview } from "./role-permissions-guide";
 
 interface UserFormModalProps {
   open: boolean;
@@ -184,6 +185,8 @@ export function UserFormModal({
             <span>Đang hoạt động</span>
           </label>
         </div>
+
+        <RoleSelectionPreview role={role} />
 
         <div>
           <label className="mb-1 block text-[12.5px] font-bold text-brand-navy">

@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-export default function AdminLoginPage() {
-  const session = getServerAdminSession();
+export default async function AdminLoginPage() {
+  const session = await getServerAdminSession();
   if (session) {
     redirect("/admin");
   }

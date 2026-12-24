@@ -218,3 +218,18 @@ Nguồn: `https://robotcongtrinh.vn/tin-tuc-cong-nghe/robot-gat-phang-be-tong-ba
      - **Thư viện ảnh (`/admin/media`):** xóa toàn bộ ảnh QA qua hộp thoại xác nhận (`media_assets = 0`, `0` tệp QA sót trên ổ đĩa).
    - **Dọn dữ liệu:** `0` bản ghi QA sót trên `articles`, `products`, `partners`, `media_assets`; đã xóa `18` dòng `audit_logs` tạm. Giữ nguyên `admin_users = 5` và sản phẩm `'test'` (`prod-05cb410d-1d2f-4203-baf8-b1ab6cf4bb8b`) do người dùng tạo sẵn.
    - **Kiểm tra tự động (`npm run ci:gate`):** Secret Scan **378 file, 0 secrets**, `tsc --noEmit` **0 lỗi**, `next lint --max-warnings=0` **0 cảnh báo/lỗi**, Vitest **14/14 file, 66/66 test PASS** (`tests/unit/rich-text-paste.test.ts` đã mở rộng kiểm tra lọc inline CSS).
+
+### 10.5. Siết chặt phân quyền SSR, thu hồi phiên trực tiếp & Hướng dẫn phân quyền (24/12/2026)
+
+- **Vá 2 lỗ hổng phân quyền phát hiện khi rà soát:**
+  1. Bổ sung `requireServerAdminRole()` + `<AdminAccessDenied />` trước khi truy vấn DB trên toàn bộ **18 trang `editor`** và đồng bộ **3 trang `super_admin`** (tránh tài khoản `Kinh doanh` gõ thẳng URL xem dữ liệu nội dung).
+  2. Bổ sung `resolveLiveAdminSession()` trong `src/lib/admin-auth.ts` để đối chiếu trực tiếp `isActive` và `role` từ `consoft_web.admin_users`, giúp khóa/xóa/đổi vai trò có hiệu lực tức thì trên cookie đang hoạt động (tự xóa cookie khi trả `401`).
+- **Hướng dẫn phân quyền ngay trên giao diện CMS (`/admin/users` & `UserFormModal`):**
+  - Thêm khung **Phạm vi quyền của từng vai trò** (3 cột `Kinh doanh`, `Biên tập viên`, `Quản trị viên` + nút bật/tắt bảng chi tiết 15 dòng chức năng, 100% tiếng Việt dễ hiểu) và xem trước quyền động `RoleSelectionPreview` khi tạo/sửa tài khoản.
+- **Kết quả kiểm thử thực tế qua Chrome DevTools MCP (`http://localhost:3030`, Tab 1):**
+  - **Vai trò `Quản trị viên` (`admin@cic.com.vn`):** `/admin/users` hiển thị đầy đủ 3 thẻ vai trò + bảng 15 dòng không tràn ngang (`scrollWidth: 1267 === clientWidth: 1267`); mở modal `Thêm tài khoản` đổi giữa `Quản trị viên` và `Kinh doanh` cập nhật ngay nội dung xem trước; tạo tài khoản QA tạm `qa-rbac-live@cic.com.vn` (`Kinh doanh`).
+  - **Vai trò `Kinh doanh` (`qa-rbac-live@cic.com.vn`):** sidebar chỉ còn **2** mục (`Tổng quan`, `Yêu cầu khách hàng`); truy cập thẳng `/admin/articles`, `/admin/products`, `/admin/media`, `/admin/seo`, `/admin/users`, `/admin/settings` đều hiển thị **`Không có quyền truy cập`** (không lộ dữ liệu bảng); `/admin/leads` mở bình thường (`200`); API `/api/admin/articles`, `/api/admin/products`, `/api/admin/users` trả **`403`**, `/api/admin/leads` trả **`200`**.
+  - **Đổi quyền trực tiếp không cần đăng nhập lại (`sales` → `editor`):** tải lại `/admin/articles` với cookie cũ lập tức hiện **11** mục sidebar, nhãn header **`Biên tập viên`** và danh sách bài viết; `/admin/users` và `/admin/settings` vẫn chặn **`Không có quyền truy cập`**, `/api/admin/users` trả **`403`**.
+  - **Khóa tài khoản trực tiếp không cần đăng nhập lại (`is_active = false`):** gọi `/api/admin/auth/me` lập tức trả **`401`** (`"Chưa đăng nhập, phiên đã hết hạn hoặc tài khoản đã bị khóa."`); tải lại `/admin/articles` tự chuyển thẳng về `/admin/login`.
+- **Dọn dữ liệu:** xóa `qa-rbac-live@cic.com.vn` qua hộp thoại xác nhận tại `/admin/users` (còn đúng **5** tài khoản gốc đang hoạt động), xóa các dòng `audit_logs` tạm của phiên QA, giữ nguyên sản phẩm `'test'` (`prod-05cb410d-1d2f-4203-baf8-b1ab6cf4bb8b`).
+- **Kiểm tra tự động (`npm run ci:gate`):** Secret Scan **378 file, 0 secrets**, `tsc --noEmit` **0 lỗi**, `next lint --max-warnings=0` **0 cảnh báo/lỗi**, Vitest **15/15 file, 70/70 test PASS** (đã bổ sung `tests/unit/phase4i-rbac-hardening.test.ts` và rule kiểm tra SSR guard trong `tests/unit/governance.test.ts`).

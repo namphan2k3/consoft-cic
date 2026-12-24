@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { requireServerAdminRole } from "@/lib/admin-auth";
+import { AdminAccessDenied } from "@/components/admin/admin-access-denied";
 import {
   getArticleByIdAdmin,
   listAllArticleCategoriesAdmin,
@@ -12,6 +14,15 @@ export default async function EditAdminArticlePage({
 }: {
   params: { id: string };
 }) {
+  const auth = await requireServerAdminRole("editor");
+  if (!auth.ok) {
+    return (
+      <AdminAccessDenied
+        requiredRole="editor"
+        featureLabel="Chỉnh sửa bài viết"
+      />
+    );
+  }
   const [article, categories] = await Promise.all([
     getArticleByIdAdmin(params.id),
     listAllArticleCategoriesAdmin(),

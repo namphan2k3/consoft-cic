@@ -147,6 +147,28 @@ describe("Consoft Web (CIC) Governance, Architecture & Design Tokens Gate", () =
       }
       expect(violations).toEqual([]);
     });
+
+    it("enforces requireServerAdminRole on every restricted /admin/(workspace) SSR page", () => {
+      const workspaceDir = path.join(SRC_DIR, "app/admin/(workspace)");
+      const pageFiles = collectSourceFiles(workspaceDir, [".tsx"]).filter((f) =>
+        f.endsWith("page.tsx"),
+      );
+      const salesAccessiblePages = new Set([
+        "src/app/admin/(workspace)/page.tsx",
+        "src/app/admin/(workspace)/leads/page.tsx",
+      ]);
+      const violations: string[] = [];
+
+      for (const file of pageFiles) {
+        const rel = path.relative(ROOT_DIR, file).replace(/\\/g, "/");
+        if (salesAccessiblePages.has(rel)) continue;
+        const content = fs.readFileSync(file, "utf-8");
+        if (!content.includes("requireServerAdminRole(")) {
+          violations.push(`${rel}: missing mandatory requireServerAdminRole() SSR guard`);
+        }
+      }
+      expect(violations).toEqual([]);
+    });
   });
 
   describe("3. Core Shared Utilities & Production Env Guard", () => {
