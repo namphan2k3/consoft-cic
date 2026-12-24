@@ -2,8 +2,49 @@
 
 > **Bắt buộc ghi bổ sung** mỗi khi thay đổi Database (`supabase/migrations/**`), Auth/RBAC, Biến môi trường (`.env.example`), Storage (`consoft-media`), ETL Production hoặc script Deploy (`scripts/**`).
 > Toàn bộ SQL Production bắt buộc cô lập trong schema **`consoft_web`**.
+>
+> **⚠️ LƯU Ý QUAN TRỌNG – DB HIỆN TẠI CHỈ LÀ DB DEMO/STAGING:**
+> Cơ sở dữ liệu Supabase `consoft_web` đang kết nối hiện tại **chỉ là môi trường Demo** để kiểm thử và nghiệm thu giao diện/CMS. Trước khi Go-Live chính thức lên `consoft.vn`, bắt buộc thực hiện lại quy trình **seed đầy đủ dữ liệu** sang DB Production theo checklist bên dưới.
 
 ---
+
+## Checklist Seed Đủ Data Lên Production (Cutover)
+1. **Đồng bộ bản dump mới nhất từ web cũ (nếu có phát sinh dữ liệu mới):**
+   - Xuất lại `consoft_db.sql` mới nhất từ server cũ vào `${LEGACY_DATA_ROOT}/db/consoft_db.sql`.
+   - Chạy `python scripts/etl-legacy-to-mock.py` để tái tạo toàn bộ `src/mocks/data/*.json` (bao gồm cả video `watch` của 14 sản phẩm và lọc spam `contacts`).
+2. **Cấu hình biến môi trường Production (chỉ đặt trên host/secret manager, tuyệt đối không commit Git):**
+   - `DATA_SOURCE=db`, `SUPABASE_DB_SCHEMA=consoft_web`, `SUPABASE_STORAGE_BUCKET=consoft-media`, `NEXT_PUBLIC_SITE_URL=https://consoft.vn`.
+   - `DATABASE_URL` / `SUPABASE_URL` / `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` trỏ về **DB Production chính thức**.
+   - `ADMIN_SESSION_SECRET` mới ngẫu nhiên `>= 32` ký tự.
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `SMTP_FROM_NAME`, `LEAD_NOTIFICATION_EMAIL`.
+   - `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY`.
+3. **Chạy migration & seed đầy đủ dữ liệu lên Production theo đúng thứ tự:**
+   ```bash
+   npm run db:migrate
+   npm run db:seed:legacy
+   npm run db:seed:legacy-users
+   npm run media:sync
+   npm run db:verify:parity
+   ```
+   *(Chạy thêm `npm run admin:create-user` nếu cần tạo tài khoản kỹ thuật ngoài 4 tài khoản quản trị cũ `@vananh`, `@admin`, `@nguyenthanhtu`, `@tuandinh`. Lưu ý `db:seed:legacy-users` không ghi đè các tài khoản đã nâng cấp sang `scrypt$`.)*
+4. **Kiểm tra sau seed trên domain thật `https://consoft.vn`:**
+   - Vào `/admin/settings` → bấm **Kiểm tra kết nối SMTP** xác nhận kết nối thành công.
+   - Mở `/lien-he` và tab **Dùng thử / Báo giá** xác nhận Google reCAPTCHA v2 hiển thị ô tick bình thường (không còn cảnh báo tên miền như trên `localhost`).
+   - Đăng nhập thử các tài khoản quản trị cũ để hệ thống tự động nâng cấp mật khẩu `legacy-md5$` → `scrypt$`.
+   - Kiểm tra 12/12 bảng đạt parity 100%, và gỡ tài khoản demo tạm (nếu không dùng trên Production).
+
+---
+
+## [2026-12-24] – Đồng bộ 4 tài khoản quản trị cũ (`0007`) & Tích hợp reCAPTCHA v2 + SMTP
+- **Phạm vi (DB & Auth):**
+  - Thêm migration `supabase/migrations/0007_admin_users_legacy_login.sql` (bổ sung cột `username` `UNIQUE` case-insensitive khi khác null, bỏ constraint `email UNIQUE` cứng để giữ 2 tài khoản cũ dùng chung email).
+  - Thêm script `scripts/db-seed-legacy-users.mjs` (`npm run db:seed:legacy-users`) đọc trực tiếp bảng `users` (`status = 1`) từ `${LEGACY_DATA_ROOT}/db/consoft_db.sql` (không hardcode hash/mật khẩu trong Git).
+  - Hỗ trợ đăng nhập bằng `username` hoặc `email` tại `/admin/login` và tự động nâng cấp mật khẩu `legacy-md5$` → `scrypt$` ngay lần đăng nhập đúng đầu tiên.
+- **Phạm vi (Email SMTP & Chống Spam):**
+  - Tích hợp **Google reCAPTCHA v2** (`src/components/ui/recaptcha-widget.tsx`, `verifyRecaptchaToken()` trong `src/lib/lead-notifications.ts`, mở allowlist CSP trong `next.config.mjs`).
+  - Tích hợp **Nodemailer SMTP** (`src/lib/lead-mailer.ts`) gửi song song 2 thư (báo quản trị viên + tự động xác nhận VI/EN cho khách), thêm trường `leadNotificationEmail` vào `site_settings`, và thêm nút **Kiểm tra kết nối SMTP** qua `POST /api/admin/settings/test-email`.
+  - Bổ sung các biến `SMTP_SECURE`, `SMTP_FROM_NAME`, `LEAD_NOTIFICATION_EMAIL`, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` vào `.env.example` (giá trị thật chỉ nằm trong `.env.local` / env server).
+- **Tác động Production DB:** Đã áp dụng `0007` và seed 4 tài khoản cũ lên **DB Demo** hiện tại. Khi Go-Live cần chạy lại đủ bộ lệnh trong **Checklist Seed Đủ Data Lên Production** ở đầu tài liệu.
 
 ## [2026-12-23] – Phase 4 Wave 4D: Thư viện ảnh, SEO/Chuyển hướng, Cài đặt, Tài khoản & Lịch sử thao tác
 - **Phạm vi:**
