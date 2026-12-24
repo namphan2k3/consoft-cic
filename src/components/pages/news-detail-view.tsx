@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Calendar } from "lucide-react";
+import {
+  buildArticleJsonLd,
+  buildBreadcrumbJsonLd,
+} from "@/lib/seo-metadata";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { getArticleBySlug, getRelatedNews } from "@/features/articles/service";
@@ -26,6 +30,7 @@ export async function NewsDetailView({
   const related = await getRelatedNews(article.id, 3);
   const t = getUiText(locale);
   const newsBase = locale === "en" ? "/en/news" : "/tin-tuc";
+  const articlePath = `${newsBase}/${article.slug}`;
   const title =
     locale === "en" && article.enData.title ? article.enData.title : article.title;
   const sapo =
@@ -34,9 +39,30 @@ export async function NewsDetailView({
     locale === "en" && article.enData.contentHtml
       ? article.enData.contentHtml
       : article.contentHtml;
+  const jsonLd = [
+    buildArticleJsonLd({
+      title,
+      description:
+        locale === "en"
+          ? article.enData.seo.description || sapo
+          : article.seo.description || sapo,
+      imageUrl: article.imageUrl,
+      path: articlePath,
+      publishedAt: article.publishedAt,
+    }),
+    buildBreadcrumbJsonLd([
+      { name: locale === "en" ? "Home" : "Trang chủ", path: locale === "en" ? "/en" : "/" },
+      { name: t.news, path: newsBase },
+      { name: title, path: articlePath },
+    ]),
+  ];
 
   return (
     <StorefrontShell locale={locale}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={t.news} />
       <article className="wrap py-12">
         <div className="mx-auto max-w-[780px]">

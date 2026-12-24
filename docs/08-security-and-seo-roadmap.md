@@ -12,7 +12,12 @@
   - `requireAdminApiAuth(request, permission)` bắt buộc trên 100% `/api/admin/**` (trừ login) và `/api/upload`.
 
 ## 2. Phân Tầng SEO 3 Cấp
-- **Cấp 1 (URL chi tiết riêng):** `products`, `articles`, `pages` → có `seoTitle`, `seoDescription`, `seoKeywords`, Canonical, `hreflang` (`vi` / `en`), JSON-LD (`Product`, `Article`, `BreadcrumbList`).
-- **Cấp 2 (Danh mục):** `categories`, `article_categories` → có `<AdminSeoBox />` phục vụ trang chuyên mục.
+- **Cấp 1 (URL chi tiết riêng):** `products`, `articles`, `pages` → có `seoTitle`, `seoDescription`, `seoKeywords` (xuất thẻ `keywords`), Canonical, `hreflang` (`vi` / `en`), **Open Graph (`og:title`, `og:description`, `og:image`) + Twitter Card**, và JSON-LD (`Organization` / `WebSite` ở trang chủ, `SoftwareApplication` + `BreadcrumbList` ở sản phẩm, `Article` + `BreadcrumbList` ở tin tức) qua helper dùng chung `src/lib/seo-metadata.ts`.
+- **Cấp 2 (Danh mục):** `categories`, `article_categories` → có `<AdminSeoBox />` phục vụ trang chuyên mục kèm Open Graph/Twitter Card & `keywords`.
 - **Cấp 3 (Bản ghi con / khối dùng chung):** `product_tabs`, `banners`, `partners`, `supports` → không có SEO box thừa; đóng góp qua Semantic HTML.
+- **Sitemap & Robots đầy đủ (`src/app/sitemap.ts`, `src/app/robots.ts`):** xuất đầy đủ URL song ngữ VI/EN cho sản phẩm, danh mục, tin tức (kèm `lastmod` từ `publishedAt`), bài Giới thiệu và trang tĩnh tùy biến.
 - **Bảo toàn SEO 2017–2026:** Toàn bộ URL `.html` cũ được ánh xạ 301 Redirect sang đường dẫn sạch mới (`docs/01-sitemap.md`).
+
+## 3. Chính Sách Nhúng `<iframe>` An Toàn (Chỉ 3 Nguồn)
+- Chỉ cho phép nhúng từ **YouTube** (`youtube-nocookie.com/embed/...`), **Google Maps** (`google.com/maps/embed`, `maps.google.com/maps?...output=embed`) và **Facebook** (`facebook.com/plugins/(video|post|page).php`).
+- Thực thi đồng bộ ở cả 3 tầng: dialog **Nhúng** trong `RichTextEditor` (`parseSafeEmbedInput`), sanitizer server-side (`sanitizeHtml`) và CSP `frame-src` tại `next.config.mjs`. Mọi nguồn khác (Vimeo, TikTok, domain lạ, `javascript:`) bị chặn hoàn toàn.

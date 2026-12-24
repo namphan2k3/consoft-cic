@@ -2,15 +2,24 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { listPublishedCategories } from "@/features/categories/service";
 import { listPublishedProducts } from "@/features/products/service";
-import { listNews } from "@/features/articles/service";
+import { getFooterIntroLinks, listNews } from "@/features/articles/service";
+import { listPublishedCustomPages } from "@/features/pages/service";
+
+function safeLastModified(raw: string | null | undefined, fallback: Date): Date {
+  if (!raw) return fallback;
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? fallback : parsed;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = siteConfig.url;
   const now = new Date();
-  const [cats, prods, news] = await Promise.all([
+  const [cats, prods, news, introLinks, customPages] = await Promise.all([
     listPublishedCategories(),
     listPublishedProducts(),
-    listNews(1, 500),
+    listNews(1, 2000),
+    getFooterIntroLinks(),
+    listPublishedCustomPages(),
   ]);
 
   const entries: MetadataRoute.Sitemap = [
@@ -34,12 +43,48 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       priority: 0.85,
     });
+    entries.push({
+      url: `${base}/en/products/${p.categorySlug}/${p.slug}`,
+      lastModified: now,
+      priority: 0.75,
+    });
   }
   for (const a of news.items) {
+    const mod = safeLastModified(a.publishedAt, now);
     entries.push({
       url: `${base}/tin-tuc/${a.slug}`,
+      lastModified: mod,
+      priority: 0.65,
+    });
+    entries.push({
+      url: `${base}/en/news/${a.slug}`,
+      lastModified: mod,
+      priority: 0.55,
+    });
+  }
+  for (const intro of introLinks) {
+    const slug = intro.href.replace(/^\/gioi-thieu\//, "");
+    entries.push({
+      url: `${base}/gioi-thieu/${slug}`,
       lastModified: now,
       priority: 0.65,
+    });
+    entries.push({
+      url: `${base}/en/about/${slug}`,
+      lastModified: now,
+      priority: 0.55,
+    });
+  }
+  for (const pg of customPages) {
+    entries.push({
+      url: `${base}/trang/${pg.slug}`,
+      lastModified: now,
+      priority: 0.6,
+    });
+    entries.push({
+      url: `${base}/en/pages/${pg.slug}`,
+      lastModified: now,
+      priority: 0.5,
     });
   }
 

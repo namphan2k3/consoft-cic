@@ -1,6 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  buildBreadcrumbJsonLd,
+  buildProductJsonLd,
+} from "@/lib/seo-metadata";
 import type { Locale } from "@/lib/types";
 import { getProductDetailWithFeatures } from "@/features/products/service";
 import { getInnerBanner } from "@/features/banners/service";
@@ -25,14 +29,24 @@ export async function ProductDetailView({
   const name =
     locale === "en" && product.enData.name ? product.enData.name : product.name;
   const productsBase = locale === "en" ? "/en/products" : "/san-pham";
+  const productPath = `${productsBase}/${product.categorySlug}/${product.slug}`;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name,
-    applicationCategory: "EngineeringSoftware",
-    description: product.seo.description || product.shortFeature,
-  };
+  const jsonLd = [
+    buildProductJsonLd({
+      name,
+      description:
+        locale === "en"
+          ? product.enData.seo.description || product.enData.shortFeature || product.shortFeature
+          : product.seo.description || product.shortFeature,
+      imageUrl: product.bannerUrl || product.imageUrl,
+      path: productPath,
+    }),
+    buildBreadcrumbJsonLd([
+      { name: locale === "en" ? "Home" : "Trang chủ", path: locale === "en" ? "/en" : "/" },
+      { name: locale === "en" ? "Products" : "Sản phẩm", path: productsBase },
+      { name, path: productPath },
+    ]),
+  ];
 
   return (
     <StorefrontShell locale={locale}>

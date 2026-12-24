@@ -19,7 +19,10 @@ const STRIPPED_STYLE_PROPS = new Set([
   "border",
 ]);
 
-function filterInlineStyle(rawStyle: string): string {
+function filterInlineStyle(rawStyle: string, tagName: string): string {
+  const lowerTag = tagName.toLowerCase();
+  const isMark = lowerTag === "mark";
+  const isList = lowerTag === "ol" || lowerTag === "ul";
   const kept: string[] = [];
   for (const decl of rawStyle.split(";")) {
     const colon = decl.indexOf(":");
@@ -27,8 +30,16 @@ function filterInlineStyle(rawStyle: string): string {
     const prop = decl.slice(0, colon).trim().toLowerCase();
     const val = decl.slice(colon + 1).trim();
     if (!prop || !val) continue;
-    if (STRIPPED_STYLE_PROPS.has(prop)) continue;
     if (val === "!important") continue;
+    if (isMark && prop === "background-color") {
+      kept.push(`${prop}: ${val}`);
+      continue;
+    }
+    if (isList && prop === "list-style-type") {
+      kept.push(`${prop}: ${val}`);
+      continue;
+    }
+    if (STRIPPED_STYLE_PROPS.has(prop)) continue;
     kept.push(`${prop}: ${val}`);
   }
   return kept.join("; ");
@@ -56,11 +67,22 @@ export function transformPastedRichHtml(html: string): string {
   // Preserve pasted <h1> as <h2> so title hierarchy isn't flattened to <p>
   s = s.replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>");
 
-  // Strip foreign inline typography/spacing/background styles while keeping text-align & color
-  s = s.replace(/\sstyle\s*=\s*(["'])([\s\S]*?)\1/gi, (_m, quote: string, body: string) => {
-    const cleaned = filterInlineStyle(body);
-    return cleaned ? ` style=${quote}${cleaned}${quote}` : "";
-  });
+  // Strip foreign inline typography/spacing/background styles while keeping text-align, color,
+  // <mark> background-color, and <ol>/<ul> list-style-type.
+  s = s.replace(
+    /<([a-z][a-z0-9]*)\b([^>]*?)>/gi,
+    (fullMatch, tagName: string, attrs: string) => {
+      if (!/\sstyle\s*=/i.test(attrs)) return fullMatch;
+      const nextAttrs = attrs.replace(
+        /\sstyle\s*=\s*(["'])([\s\S]*?)\1/gi,
+        (_m, quote: string, body: string) => {
+          const cleaned = filterInlineStyle(body, tagName);
+          return cleaned ? ` style=${quote}${cleaned}${quote}` : "";
+        },
+      );
+      return `<${tagName}${nextAttrs}>`;
+    },
+  );
 
   return s.trim();
 }

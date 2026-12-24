@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Extension, useEditor, EditorContent } from "@tiptap/react";
+import { useEditor, EditorContent } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import LinkExt from "@tiptap/extension-link";
 import ImageExt from "@tiptap/extension-image";
@@ -13,38 +13,24 @@ import TableExt from "@tiptap/extension-table";
 import TableRowExt from "@tiptap/extension-table-row";
 import TableHeaderExt from "@tiptap/extension-table-header";
 import TableCellExt from "@tiptap/extension-table-cell";
-import YoutubeExt from "@tiptap/extension-youtube";
 import {
-  extractYouTubeVideoId,
   isSafeImageUrl,
   isSafeLinkUrl,
+  parseSafeEmbedInput,
+  type EmbedAspect,
 } from "@/lib/sanitize-html";
-import { transformPastedRichHtml } from "@/lib/rich-text-paste";
 import {
-  RichTextInsertDialog,
-  RichTextToolbar,
-  type InsertDialogMode,
-} from "./rich-text-toolbar";
+  EmbedIframeNode,
+  HeadingAnchorId,
+  HighlightMark,
+  ListStyleAttributes,
+  SubscriptMark,
+  SuperscriptMark,
+} from "@/lib/rich-text-extensions";
+import { transformPastedRichHtml } from "@/lib/rich-text-paste";
+import { RichTextToolbar } from "./rich-text-toolbar";
+import { RichTextInsertDialog, type InsertDialogMode } from "./rich-text-dialogs";
 import { AdminMediaLibraryModal } from "./admin-media-library-modal";
-
-/** Preserves anchor `id` attributes on pasted headings so TOC links (`#sec-1`) keep working. */
-const HeadingAnchorId = Extension.create({
-  name: "headingAnchorId",
-  addGlobalAttributes() {
-    return [
-      {
-        types: ["heading"],
-        attributes: {
-          id: {
-            default: null,
-            parseHTML: (el) => el.getAttribute("id") || null,
-            renderHTML: (attrs) => (attrs.id ? { id: String(attrs.id) } : {}),
-          },
-        },
-      },
-    ];
-  },
-});
 
 interface RichTextEditorProps {
   value: string;
@@ -71,9 +57,9 @@ function countWordsAndChars(html: string): { words: number; chars: number } {
 }
 
 /**
- * Shared TipTap v2 Rich Text Editor supporting multiple independent instances,
- * VI/EN tab syncing (including HTML Source mode), contextual table controls,
- * validated inline dialogs, fullscreen editing, and word/character count.
+ * Shared TipTap v2 Rich Text Editor supporting multi-format marks (bold/italic/underline/strike/
+ * color/highlight/sup/sub/link), list styles & nested indentation, strict 3-provider iframe embeds
+ * (YouTube, Google Maps, Facebook), contextual table controls, VI/EN tab syncing & HTML source mode.
  */
 export function RichTextEditor({
   value,
@@ -88,6 +74,7 @@ export function RichTextEditor({
   const [dialogMode, setDialogMode] = useState<InsertDialogMode>(null);
   const [dialogUrl, setDialogUrl] = useState("");
   const [dialogAlt, setDialogAlt] = useState("");
+  const [embedAspect, setEmbedAspect] = useState<EmbedAspect>("16x9");
   const [dialogError, setDialogError] = useState("");
   const [uploading, setUploading] = useState(false);
   const [libraryOpen, setLibraryOpen] = useState(false);
@@ -101,6 +88,10 @@ export function RichTextEditor({
       UnderlineExt,
       TextStyleExt,
       ColorExt,
+      HighlightMark,
+      SuperscriptMark,
+      SubscriptMark,
+      ListStyleAttributes,
       TextAlignExt.configure({ types: ["heading", "paragraph"] }),
       LinkExt.configure({ openOnClick: false, autolink: true }),
       ImageExt.configure({ inline: false, allowBase64: false }),
@@ -108,7 +99,7 @@ export function RichTextEditor({
       TableRowExt,
       TableHeaderExt,
       TableCellExt,
-      YoutubeExt.configure({ width: 640, height: 360, nocookie: true }),
+      EmbedIframeNode,
     ],
     content: value,
     editorProps: {
@@ -128,8 +119,6 @@ export function RichTextEditor({
     },
   });
 
-  // Always sync external value changes (e.g., switching VI <-> EN or opening a new record),
-  // even while the user is in HTML source mode.
   useEffect(() => {
     const incoming = value || "";
     if (incoming === lastEmittedRef.current) return;
@@ -140,7 +129,6 @@ export function RichTextEditor({
     }
   }, [value, editor]);
 
-  // Allow Escape to exit fullscreen mode
   useEffect(() => {
     if (!fullscreen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -172,6 +160,7 @@ export function RichTextEditor({
     setDialogError("");
     setDialogUrl(mode === "link" ? editor?.getAttributes("link").href ?? "" : "");
     setDialogAlt("");
+    setEmbedAspect("16x9");
     setDialogMode(mode);
   };
 
@@ -200,7 +189,7 @@ export function RichTextEditor({
     if (!editor || !dialogMode) return;
     const url = dialogUrl.trim();
     if (!url) {
-      setDialogError("Vui lòng nhập đường dẫn.");
+      setDialogError("Vui lòng nhập đường dẫn hoặc mã nhúng.");
       return;
     }
 
@@ -216,12 +205,21 @@ export function RichTextEditor({
         return;
       }
       editor.chain().focus().setImage({ src: url, alt: dialogAlt.trim() }).run();
-    } else if (dialogMode === "youtube") {
-      if (!extractYouTubeVideoId(url)) {
-        setDialogError("Vui lòng dán đúng đường dẫn video YouTube (youtube.com hoặc youtu.be).");
+    } else if (dialogMode === "embed") {
+      const parsed = parseSafeEmbedInput(url);
+      if (!parsed.ok) {
+        setDialogError(parsed.error);
         return;
       }
-      editor.chain().focus().setYoutubeVideo({ src: url }).run();
+      editor
+        .chain()
+        .focus()
+        .insertEmbedIframe({
+          src: parsed.embed.src,
+          provider: parsed.embed.provider,
+          aspect: embedAspect,
+        })
+        .run();
     }
 
     setDialogMode(null);
@@ -254,6 +252,7 @@ export function RichTextEditor({
         mode={dialogMode}
         url={dialogUrl}
         alt={dialogAlt}
+        embedAspect={embedAspect}
         error={dialogError}
         uploading={uploading}
         onUrlChange={(v) => {
@@ -261,6 +260,7 @@ export function RichTextEditor({
           if (dialogError) setDialogError("");
         }}
         onAltChange={setDialogAlt}
+        onAspectChange={setEmbedAspect}
         onUploadImage={(file) => void handleUploadImage(file)}
         onOpenLibrary={() => setLibraryOpen(true)}
         onApply={applyInsertDialog}

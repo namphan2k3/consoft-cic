@@ -34,6 +34,13 @@ export async function getStaticPageBySlug(slug: string): Promise<StaticPage | nu
   return page;
 }
 
+export async function listPublishedCustomPages(): Promise<StaticPage[]> {
+  const all = await getPageRepo().findAll();
+  return all
+    .filter((p) => p.status === "published" && !PROTECTED_PAGE_SLUGS.has(p.slug))
+    .sort((a, b) => a.slug.localeCompare(b.slug, "vi"));
+}
+
 export async function listAllPagesAdmin(): Promise<StaticPage[]> {
   const all = await getPageRepo().findAll();
   return [...all].sort((a, b) => a.slug.localeCompare(b.slug, "vi"));

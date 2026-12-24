@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef, useState } from "react";
 import type { Editor } from "@tiptap/react";
 import {
   AlignCenter,
@@ -8,11 +9,12 @@ import {
   AlignRight,
   Bold,
   Code2,
-  FolderOpen,
   Heading2,
   Heading3,
   Heading4,
   Image as ImageIcon,
+  IndentDecrease,
+  IndentIncrease,
   Italic,
   Link2,
   List,
@@ -25,17 +27,21 @@ import {
   Redo2,
   RemoveFormatting,
   Strikethrough,
+  Subscript,
+  Superscript,
   Table as TableIcon,
   Trash2,
   Underline,
   Undo2,
   Unlink,
-  Upload,
-  Youtube,
+  Video,
   type LucideIcon,
 } from "lucide-react";
-
-export type InsertDialogMode = "link" | "image" | "youtube" | null;
+import type {
+  BulletListStyle,
+  OrderedListStyle,
+} from "@/lib/rich-text-extensions";
+import { RichTextColorPickers } from "./rich-text-color-pickers";
 
 export function ToolBtn({
   active,
@@ -98,7 +104,7 @@ interface RichTextToolbarProps {
   fullscreen: boolean;
   onToggleSource: () => void;
   onToggleFullscreen: () => void;
-  onOpenDialog: (mode: InsertDialogMode) => void;
+  onOpenDialog: (mode: "link" | "image" | "embed") => void;
 }
 
 export function RichTextToolbar({
@@ -109,11 +115,70 @@ export function RichTextToolbar({
   onToggleFullscreen,
   onOpenDialog,
 }: RichTextToolbarProps) {
+  const [openMenu, setOpenMenu] = useState<"color" | "highlight" | null>(null);
+  const menuWrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!openMenu) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (
+        menuWrapRef.current &&
+        !menuWrapRef.current.contains(e.target as Node)
+      ) {
+        setOpenMenu(null);
+      }
+    };
+    document.addEventListener("mousedown", onDocClick);
+    return () => document.removeEventListener("mousedown", onDocClick);
+  }, [openMenu]);
+
   const inTable = Boolean(editor?.isActive("table")) && !sourceMode;
+  const inBulletList = Boolean(editor?.isActive("bulletList")) && !sourceMode;
+  const inOrderedList = Boolean(editor?.isActive("orderedList")) && !sourceMode;
+  const currentBulletStyle = String(
+    editor?.getAttributes("bulletList").listStyle ?? "disc",
+  ) as BulletListStyle;
+  const currentOrderedStyle = String(
+    editor?.getAttributes("orderedList").listStyle ?? "decimal",
+  ) as OrderedListStyle;
+  const currentOrderedStart = Number(
+    editor?.getAttributes("orderedList").start ?? 1,
+  );
+
+  const applyBulletStyle = (style: BulletListStyle) => {
+    if (!editor) return;
+    if (!editor.isActive("bulletList")) {
+      editor
+        .chain()
+        .focus()
+        .toggleBulletList()
+        .updateAttributes("bulletList", { listStyle: style })
+        .run();
+    } else {
+      editor.chain().focus().updateAttributes("bulletList", { listStyle: style }).run();
+    }
+  };
+
+  const applyOrderedStyle = (style: OrderedListStyle) => {
+    if (!editor) return;
+    if (!editor.isActive("orderedList")) {
+      editor
+        .chain()
+        .focus()
+        .toggleOrderedList()
+        .updateAttributes("orderedList", { listStyle: style })
+        .run();
+    } else {
+      editor.chain().focus().updateAttributes("orderedList", { listStyle: style }).run();
+    }
+  };
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-0.5 border-b border-line bg-surface-soft px-2 py-1.5">
+      <div
+        ref={menuWrapRef}
+        className="flex flex-wrap items-center gap-0.5 border-b border-line bg-surface-soft px-2 py-1.5"
+      >
         <ToolBtn title="Hoàn tác" Icon={Undo2} disabled={!editor?.can().undo() || sourceMode} onClick={() => editor?.chain().focus().undo().run()} />
         <ToolBtn title="Làm lại" Icon={Redo2} disabled={!editor?.can().redo() || sourceMode} onClick={() => editor?.chain().focus().redo().run()} />
         <span className="mx-1 h-5 w-px bg-line" />
@@ -126,23 +191,93 @@ export function RichTextToolbar({
         <ToolBtn title="In nghiêng" Icon={Italic} disabled={sourceMode} active={editor?.isActive("italic")} onClick={() => editor?.chain().focus().toggleItalic().run()} />
         <ToolBtn title="Gạch chân" Icon={Underline} disabled={sourceMode} active={editor?.isActive("underline")} onClick={() => editor?.chain().focus().toggleUnderline().run()} />
         <ToolBtn title="Gạch ngang" Icon={Strikethrough} disabled={sourceMode} active={editor?.isActive("strike")} onClick={() => editor?.chain().focus().toggleStrike().run()} />
-        <input
-          type="color"
-          aria-label="Màu chữ"
-          title="Chọn màu chữ"
-          disabled={sourceMode}
-          onChange={(e) => editor?.chain().focus().setColor(e.target.value).run()}
-          className="mx-0.5 h-6 w-6 cursor-pointer border border-line bg-white p-0.5 disabled:opacity-40"
+        <ToolBtn title="Chỉ số trên (x²)" Icon={Superscript} disabled={sourceMode} active={editor?.isActive("superscript")} onClick={() => editor?.chain().focus().toggleSuperscript().run()} />
+        <ToolBtn title="Chỉ số dưới (x₂)" Icon={Subscript} disabled={sourceMode} active={editor?.isActive("subscript")} onClick={() => editor?.chain().focus().toggleSubscript().run()} />
+
+        <RichTextColorPickers
+          editor={editor}
+          sourceMode={sourceMode}
+          openMenu={openMenu}
+          onToggleMenu={(m) => setOpenMenu((cur) => (cur === m ? null : m))}
+          onCloseMenu={() => setOpenMenu(null)}
         />
-        <ToolBtn title="Xóa định dạng" Icon={RemoveFormatting} disabled={sourceMode} onClick={() => editor?.chain().focus().unsetColor().unsetAllMarks().clearNodes().run()} />
+
+        <ToolBtn
+          title="Xóa định dạng chữ"
+          Icon={RemoveFormatting}
+          disabled={sourceMode}
+          onClick={() => editor?.chain().focus().unsetAllMarks().unsetColor().unsetHighlight().run()}
+        />
         <span className="mx-1 h-5 w-px bg-line" />
         <ToolBtn title="Căn trái" Icon={AlignLeft} disabled={sourceMode} active={editor?.isActive({ textAlign: "left" })} onClick={() => editor?.chain().focus().setTextAlign("left").run()} />
         <ToolBtn title="Căn giữa" Icon={AlignCenter} disabled={sourceMode} active={editor?.isActive({ textAlign: "center" })} onClick={() => editor?.chain().focus().setTextAlign("center").run()} />
         <ToolBtn title="Căn phải" Icon={AlignRight} disabled={sourceMode} active={editor?.isActive({ textAlign: "right" })} onClick={() => editor?.chain().focus().setTextAlign("right").run()} />
         <ToolBtn title="Căn đều" Icon={AlignJustify} disabled={sourceMode} active={editor?.isActive({ textAlign: "justify" })} onClick={() => editor?.chain().focus().setTextAlign("justify").run()} />
         <span className="mx-1 h-5 w-px bg-line" />
-        <ToolBtn title="Danh sách chấm" Icon={List} disabled={sourceMode} active={editor?.isActive("bulletList")} onClick={() => editor?.chain().focus().toggleBulletList().run()} />
-        <ToolBtn title="Danh sách số" Icon={ListOrdered} disabled={sourceMode} active={editor?.isActive("orderedList")} onClick={() => editor?.chain().focus().toggleOrderedList().run()} />
+
+        {/* Bullet List + Style */}
+        <ToolBtn title="Danh sách chấm" Icon={List} disabled={sourceMode} active={inBulletList} onClick={() => editor?.chain().focus().toggleBulletList().run()} />
+        <select
+          disabled={sourceMode}
+          aria-label="Kiểu danh sách chấm"
+          title="Chọn kiểu dấu đầu dòng"
+          value={currentBulletStyle}
+          onChange={(e) => applyBulletStyle(e.target.value as BulletListStyle)}
+          className="h-7 appearance-auto border border-line-input bg-white px-1 text-[11.5px] font-semibold text-brand-navy disabled:opacity-35"
+        >
+          <option value="disc">• Chấm</option>
+          <option value="circle">◦ Vòng</option>
+          <option value="square">▪ Vuông</option>
+        </select>
+
+        {/* Ordered List + Style + Start */}
+        <ToolBtn title="Danh sách số" Icon={ListOrdered} disabled={sourceMode} active={inOrderedList} onClick={() => editor?.chain().focus().toggleOrderedList().run()} />
+        <select
+          disabled={sourceMode}
+          aria-label="Kiểu danh sách số"
+          title="Chọn kiểu đánh số"
+          value={currentOrderedStyle}
+          onChange={(e) => applyOrderedStyle(e.target.value as OrderedListStyle)}
+          className="h-7 appearance-auto border border-line-input bg-white px-1 text-[11.5px] font-semibold text-brand-navy disabled:opacity-35"
+        >
+          <option value="decimal">1, 2, 3</option>
+          <option value="lower-alpha">a, b, c</option>
+          <option value="upper-alpha">A, B, C</option>
+          <option value="lower-roman">i, ii, iii</option>
+          <option value="upper-roman">I, II, III</option>
+        </select>
+        {inOrderedList && (
+          <label className="ml-0.5 inline-flex items-center gap-1 text-[11px] font-semibold text-ink-muted" title="Số bắt đầu">
+            <span>Từ:</span>
+            <input
+              type="number"
+              min={1}
+              max={999}
+              aria-label="Số bắt đầu danh sách"
+              value={Number.isFinite(currentOrderedStart) && currentOrderedStart >= 1 ? currentOrderedStart : 1}
+              onChange={(e) => {
+                const start = Math.max(1, Number.parseInt(e.target.value || "1", 10) || 1);
+                editor?.chain().focus().updateAttributes("orderedList", { start }).run();
+              }}
+              className="h-7 w-12 border border-line-input bg-white px-1 text-center text-[11.5px] font-semibold text-brand-navy"
+            />
+          </label>
+        )}
+
+        <ToolBtn
+          title="Tăng thụt lề (cấp con)"
+          Icon={IndentIncrease}
+          disabled={sourceMode || !editor?.can().sinkListItem("listItem")}
+          onClick={() => editor?.chain().focus().sinkListItem("listItem").run()}
+        />
+        <ToolBtn
+          title="Giảm thụt lề (cấp cha)"
+          Icon={IndentDecrease}
+          disabled={sourceMode || !editor?.can().liftListItem("listItem")}
+          onClick={() => editor?.chain().focus().liftListItem("listItem").run()}
+        />
+
+        <span className="mx-1 h-5 w-px bg-line" />
         <ToolBtn title="Trích dẫn" Icon={Quote} disabled={sourceMode} active={editor?.isActive("blockquote")} onClick={() => editor?.chain().focus().toggleBlockquote().run()} />
         <ToolBtn title="Đường kẻ ngang" Icon={Minus} disabled={sourceMode} onClick={() => editor?.chain().focus().setHorizontalRule().run()} />
         <span className="mx-1 h-5 w-px bg-line" />
@@ -151,7 +286,17 @@ export function RichTextToolbar({
           <ToolBtn title="Gỡ liên kết" Icon={Unlink} onClick={() => editor.chain().focus().unsetLink().run()} />
         )}
         <ToolBtn title="Chèn ảnh" Icon={ImageIcon} disabled={sourceMode} onClick={() => onOpenDialog("image")} />
-        <ToolBtn title="Chèn video YouTube" Icon={Youtube} disabled={sourceMode} onClick={() => onOpenDialog("youtube")} />
+        <button
+          type="button"
+          disabled={sourceMode}
+          title="Nhúng YouTube / Google Maps / Facebook"
+          aria-label="Nhúng YouTube / Google Maps / Facebook"
+          onClick={() => onOpenDialog("embed")}
+          className="inline-flex h-8 items-center gap-1 border border-transparent px-2 text-[11.5px] font-bold text-brand-navy hover:border-line hover:bg-surface-editorial disabled:opacity-35"
+        >
+          <Video className="h-4 w-4 text-brand-primary" strokeWidth={1.9} />
+          <span className="hidden sm:inline">Nhúng</span>
+        </button>
         <ToolBtn
           title="Chèn bảng 3x3"
           Icon={TableIcon}
@@ -200,133 +345,5 @@ export function RichTextToolbar({
         </div>
       )}
     </>
-  );
-}
-
-interface RichTextInsertDialogProps {
-  mode: InsertDialogMode;
-  url: string;
-  alt: string;
-  error: string;
-  uploading: boolean;
-  onUrlChange: (v: string) => void;
-  onAltChange: (v: string) => void;
-  onUploadImage: (file: File) => void;
-  onOpenLibrary?: () => void;
-  onApply: () => void;
-  onRemoveLink?: () => void;
-  onCancel: () => void;
-}
-
-export function RichTextInsertDialog({
-  mode,
-  url,
-  alt,
-  error,
-  uploading,
-  onUrlChange,
-  onAltChange,
-  onUploadImage,
-  onOpenLibrary,
-  onApply,
-  onRemoveLink,
-  onCancel,
-}: RichTextInsertDialogProps) {
-  if (!mode) return null;
-  const placeholder =
-    mode === "youtube"
-      ? "Dán link YouTube (https://www.youtube.com/watch?v=...)"
-      : mode === "image"
-        ? "Dán đường dẫn ảnh (/uploads/... hoặc https://...)"
-        : "Dán đường dẫn liên kết (https://..., mailto:..., /...)";
-
-  return (
-    <div className="space-y-1.5 border-b border-line bg-brand-primary-light px-3 py-2">
-      <div className="flex flex-wrap items-center gap-2">
-        <input
-          type="text"
-          value={url}
-          onChange={(e) => onUrlChange(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              onApply();
-            }
-            if (e.key === "Escape") {
-              e.preventDefault();
-              onCancel();
-            }
-          }}
-          placeholder={placeholder}
-          aria-label={placeholder}
-          className="h-8 min-w-[220px] flex-1 border border-line-input bg-white px-2.5 text-[13px] focus:border-brand-primary focus:outline-none"
-        />
-        {mode === "image" && (
-          <>
-            <input
-              type="text"
-              value={alt}
-              onChange={(e) => onAltChange(e.target.value)}
-              placeholder="Chú thích ảnh"
-              aria-label="Chú thích ảnh"
-              className="h-8 w-44 border border-line-input bg-white px-2.5 text-[13px] focus:border-brand-primary focus:outline-none"
-            />
-            <label className="inline-flex h-8 cursor-pointer items-center gap-1 border border-line-input bg-white px-2.5 text-[12px] font-semibold text-brand-navy hover:border-brand-primary">
-              <Upload className="h-3.5 w-3.5" />
-              <span>{uploading ? "Đang tải..." : "Tải lên"}</span>
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                disabled={uploading}
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (file) onUploadImage(file);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-            {onOpenLibrary && (
-              <button
-                type="button"
-                onClick={onOpenLibrary}
-                className="inline-flex h-8 items-center gap-1 border border-line-input bg-white px-2.5 text-[12px] font-semibold text-brand-navy hover:border-brand-primary"
-              >
-                <FolderOpen className="h-3.5 w-3.5" />
-                <span>Thư viện</span>
-              </button>
-            )}
-          </>
-        )}
-        <button
-          type="button"
-          onClick={onApply}
-          className="h-8 bg-brand-primary px-3 text-[12.5px] font-bold text-white hover:bg-brand-primary-hover"
-        >
-          Áp dụng
-        </button>
-        {mode === "link" && onRemoveLink && (
-          <button
-            type="button"
-            onClick={onRemoveLink}
-            className="h-8 border border-red-200 bg-white px-2.5 text-[12.5px] font-semibold text-red-600 hover:bg-red-50"
-          >
-            Gỡ liên kết
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={onCancel}
-          className="h-8 border border-line-input bg-white px-3 text-[12.5px] font-semibold text-brand-navy hover:bg-surface-soft"
-        >
-          Hủy
-        </button>
-      </div>
-      {error && (
-        <p role="alert" className="text-[12px] font-semibold text-red-600">
-          {error}
-        </p>
-      )}
-    </div>
   );
 }

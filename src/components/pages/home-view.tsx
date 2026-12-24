@@ -1,4 +1,5 @@
 import { siteConfig } from "@/config/site";
+import { buildOrganizationJsonLd } from "@/lib/seo-metadata";
 import type { Locale } from "@/lib/types";
 import { getHeroSlides } from "@/features/banners/service";
 import { getFeaturedHomeProducts } from "@/features/products/service";
@@ -11,9 +12,14 @@ export async function HomeView({ locale }: { locale: Locale }) {
     getHeroSlides(),
     getFeaturedHomeProducts(6),
   ]);
+  const jsonLd = buildOrganizationJsonLd();
 
   return (
     <StorefrontShell locale={locale}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <h1 className="sr-only">
         {locale === "en" ? siteConfig.companyNameEn : siteConfig.companyName}
       </h1>

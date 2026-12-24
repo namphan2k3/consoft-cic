@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getProductDetailWithFeatures } from "@/features/products/service";
+import { buildPageMetadata } from "@/lib/seo-metadata";
 import { ProductDetailView } from "@/components/pages/product-detail-view";
 
 export async function generateMetadata({
@@ -10,17 +11,16 @@ export async function generateMetadata({
   const detail = await getProductDetailWithFeatures(params.slug);
   if (!detail) return { title: "Sản phẩm" };
   const p = detail.product;
-  return {
+  return buildPageMetadata({
     title: p.seo.title || p.name,
     description: p.seo.description || p.shortFeature,
-    alternates: {
-      canonical: `/san-pham/${p.categorySlug}/${p.slug}`,
-      languages: {
-        vi: `/san-pham/${p.categorySlug}/${p.slug}`,
-        en: `/en/products/${p.categorySlug}/${p.slug}`,
-      },
-    },
-  };
+    keywords: p.seo.keywords,
+    imageUrl: p.bannerUrl || p.imageUrl,
+    canonical: `/san-pham/${p.categorySlug}/${p.slug}`,
+    viPath: `/san-pham/${p.categorySlug}/${p.slug}`,
+    enPath: `/en/products/${p.categorySlug}/${p.slug}`,
+    locale: "vi",
+  });
 }
 
 export default function ProductDetailPage({

@@ -128,13 +128,75 @@ select:focus-visible {
   }
   .legacy-html-content strong,
   .legacy-html-content b {
-    @apply font-bold text-ink-primary;
+    font-weight: 700;
+  }
+  .legacy-html-content [style*="color"] strong,
+  .legacy-html-content [style*="color"] b,
+  .legacy-html-content strong [style*="color"],
+  .legacy-html-content b [style*="color"] {
+    color: inherit;
+  }
+  .legacy-html-content mark {
+    border-radius: 2px;
+    padding: 0 2px;
+    color: inherit;
+  }
+  .legacy-html-content sup,
+  .legacy-html-content sub {
+    position: relative;
+    vertical-align: baseline;
+    font-size: 11.5px !important;
+    line-height: 0 !important;
+  }
+  .legacy-html-content sup {
+    top: -0.45em;
+  }
+  .legacy-html-content sub {
+    bottom: -0.2em;
   }
   .legacy-html-content ul {
-    @apply my-3 list-disc space-y-1.5 pl-6;
+    @apply my-3 space-y-1.5 pl-6;
+    list-style-type: disc;
+  }
+  .legacy-html-content ul ul {
+    list-style-type: circle;
+  }
+  .legacy-html-content ul ul ul {
+    list-style-type: square;
+  }
+  .legacy-html-content ul[data-list-style="disc"] {
+    list-style-type: disc;
+  }
+  .legacy-html-content ul[data-list-style="circle"] {
+    list-style-type: circle;
+  }
+  .legacy-html-content ul[data-list-style="square"] {
+    list-style-type: square;
   }
   .legacy-html-content ol {
-    @apply my-3 list-decimal space-y-1.5 pl-6;
+    @apply my-3 space-y-1.5 pl-6;
+    list-style-type: decimal;
+  }
+  .legacy-html-content ol ol {
+    list-style-type: lower-alpha;
+  }
+  .legacy-html-content ol ol ol {
+    list-style-type: lower-roman;
+  }
+  .legacy-html-content ol[data-list-style="decimal"] {
+    list-style-type: decimal;
+  }
+  .legacy-html-content ol[data-list-style="lower-alpha"] {
+    list-style-type: lower-alpha;
+  }
+  .legacy-html-content ol[data-list-style="upper-alpha"] {
+    list-style-type: upper-alpha;
+  }
+  .legacy-html-content ol[data-list-style="lower-roman"] {
+    list-style-type: lower-roman;
+  }
+  .legacy-html-content ol[data-list-style="upper-roman"] {
+    list-style-type: upper-roman;
   }
   .legacy-html-content li {
     text-align: justify;
@@ -219,8 +281,17 @@ select:focus-visible {
     max-width: 100%;
     height: auto !important;
     aspect-ratio: 16 / 9;
+    margin-block: 1rem;
     margin-inline: auto;
     border: 0;
+  }
+  .legacy-html-content iframe[data-aspect="4x3"] {
+    aspect-ratio: 4 / 3;
+    min-height: 360px;
+  }
+  .legacy-html-content iframe[data-aspect="tall"] {
+    aspect-ratio: auto;
+    height: 480px !important;
   }
 
   /* TipTap CMS editor typography & table styling (matches storefront 1:1) */
@@ -243,11 +314,67 @@ select:focus-visible {
   .cic-tiptap p {
     @apply my-2.5 text-justify text-[16px] leading-[1.75];
   }
+  .cic-tiptap mark {
+    border-radius: 2px;
+    padding: 0 2px;
+    color: inherit;
+  }
+  .cic-tiptap sup,
+  .cic-tiptap sub {
+    position: relative;
+    vertical-align: baseline;
+    font-size: 11.5px;
+    line-height: 0;
+  }
+  .cic-tiptap sup {
+    top: -0.45em;
+  }
+  .cic-tiptap sub {
+    bottom: -0.2em;
+  }
   .cic-tiptap ul {
-    @apply my-2.5 list-disc space-y-1 pl-6;
+    @apply my-2.5 space-y-1 pl-6;
+    list-style-type: disc;
+  }
+  .cic-tiptap ul ul {
+    list-style-type: circle;
+  }
+  .cic-tiptap ul ul ul {
+    list-style-type: square;
+  }
+  .cic-tiptap ul[data-list-style="disc"] {
+    list-style-type: disc;
+  }
+  .cic-tiptap ul[data-list-style="circle"] {
+    list-style-type: circle;
+  }
+  .cic-tiptap ul[data-list-style="square"] {
+    list-style-type: square;
   }
   .cic-tiptap ol {
-    @apply my-2.5 list-decimal space-y-1 pl-6;
+    @apply my-2.5 space-y-1 pl-6;
+    list-style-type: decimal;
+  }
+  .cic-tiptap ol ol {
+    list-style-type: lower-alpha;
+  }
+  .cic-tiptap ol ol ol {
+    list-style-type: lower-roman;
+  }
+  .cic-tiptap ol[data-list-style="decimal"] {
+    list-style-type: decimal;
+  }
+  .cic-tiptap ol[data-list-style="lower-alpha"] {
+    list-style-type: lower-alpha;
+  }
+  .cic-tiptap ol[data-list-style="upper-alpha"] {
+    list-style-type: upper-alpha;
+  }
+  .cic-tiptap ol[data-list-style="lower-roman"] {
+    list-style-type: lower-roman;
+  }
+  .cic-tiptap ol[data-list-style="upper-roman"] {
+    list-style-type: upper-roman;
   }
   .cic-tiptap li {
     @apply text-justify text-[16px] leading-[1.75];
@@ -287,6 +414,14 @@ select:focus-visible {
   }
   .cic-tiptap iframe {
     @apply my-3 aspect-video h-auto w-full max-w-2xl border-0;
+  }
+  .cic-tiptap iframe[data-aspect="4x3"] {
+    aspect-ratio: 4 / 3;
+    min-height: 320px;
+  }
+  .cic-tiptap iframe[data-aspect="tall"] {
+    aspect-ratio: auto;
+    height: 480px;
   }
 
   /* Subtle dark thin scrollbar for navy CMS sidebar */

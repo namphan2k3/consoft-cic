@@ -39,6 +39,21 @@ describe("rich-text-paste helpers", () => {
     expect(clean).toContain('<a href="#sec-1">Đi tới mục 1</a>');
   });
 
+  it("preserves <mark> highlight background and list-style-type on lists while stripping messy paragraph backgrounds", () => {
+    const raw = `
+      <p style="background-color: yellow"><mark style="background-color: #FEF08A; font-size: 20px">Nổi bật</mark></p>
+      <ol style="list-style-type: lower-roman; margin-left: 12px"><li>Mục i</li></ol>
+      <ul style="list-style-type: square"><li>Ý vuông</li></ul>
+    `;
+    const clean = transformPastedRichHtml(raw);
+    expect(clean).toContain('<p><mark style="background-color: #FEF08A">Nổi bật</mark></p>');
+    expect(clean).not.toContain("background-color: yellow");
+    expect(clean).not.toContain("font-size");
+    expect(clean).toContain('<ol style="list-style-type: lower-roman">');
+    expect(clean).not.toContain("margin-left");
+    expect(clean).toContain('<ul style="list-style-type: square">');
+  });
+
   it("wraps standalone tables in .cic-table-scroll without double-wrapping", () => {
     const html = "<p>A</p><table><tr><td>1</td></tr></table><p>B</p><table><tr><td>2</td></tr></table>";
     const wrapped = wrapTablesForScroll(html);

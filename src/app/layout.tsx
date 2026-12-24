@@ -30,6 +30,21 @@ export const metadata: Metadata = {
   icons: {
     icon: siteConfig.logos.favicon,
   },
+  openGraph: {
+    type: "website",
+    siteName: siteConfig.name,
+    locale: "vi_VN",
+    title: `${siteConfig.companyName} | ${siteConfig.shortName}`,
+    description: siteConfig.description,
+    url: siteConfig.url,
+    images: [{ url: `${siteConfig.url}${siteConfig.logos.primary}`, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${siteConfig.companyName} | ${siteConfig.shortName}`,
+    description: siteConfig.description,
+    images: [`${siteConfig.url}${siteConfig.logos.primary}`],
+  },
 };
 
 export const viewport: Viewport = {

@@ -4,6 +4,10 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 
 ## [Unreleased]
 ### Fixed & Added
+- **Hoàn thiện SEO & nâng cấp `RichTextEditor`:**
+  - Bổ sung `src/lib/seo-metadata.ts` (Open Graph, Twitter Card, `keywords`, JSON-LD `Organization`/`WebSite`/`SoftwareApplication`/`Article`/`BreadcrumbList`), cập nhật toàn bộ trang VI/EN và mở rộng `sitemap.ts` (1.352 URL đủ bản tiếng Anh, Giới thiệu, trang tĩnh tùy biến kèm `lastmod`).
+  - Nâng cấp `RichTextEditor`: nút **Nhúng** hợp nhất chấp nhận link hoặc mã `<iframe>` từ đúng **3 nguồn (YouTube, Google Maps, Facebook)** kèm chọn tỷ lệ (`16:9`, `4:3`, `480px`), hỗ trợ **màu chữ (bảng màu nhanh), tô sáng nền chữ (`<mark>`), chỉ số trên/dưới (`x²`/`x₂`), sửa lỗi `<strong>` đè màu**, **đầy đủ kiểu danh sách** (`•/◦/▪`, `1/a/A/i/I` + số bắt đầu + tăng/giảm thụt lề).
+  - Đồng bộ chính sách CSP `frame-src` (`next.config.mjs`), sanitizer (`sanitize-html.ts`), tài liệu `docs/08` và mục `10.6` trong `docs/cms/07`.
 - **Siết chặt phân quyền CMS & Hướng dẫn vai trò (`/admin/users`):**
   - Bổ sung đối chiếu phiên trực tiếp với DB (`resolveLiveAdminSession`) trong `src/lib/admin-auth.ts`: khóa/xóa tài khoản hoặc đổi vai trò có hiệu lực ngay lập tức trên cookie đang hoạt động (trả `401` kèm xóa cookie chết).
   - Bổ sung `requireServerAdminRole()` + `<AdminAccessDenied />` trên toàn bộ **18 trang `editor`** và đồng bộ **3 trang `super_admin`** trước khi truy vấn dữ liệu; thêm test tự động trong `tests/unit/governance.test.ts`.
