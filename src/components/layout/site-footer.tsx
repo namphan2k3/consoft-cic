@@ -21,6 +21,11 @@ interface SiteFooterProps {
   rootCategories: Category[];
 }
 
+function toTelHref(phone: string): string {
+  const digits = phone.replace(/[^\d+]/g, "");
+  return digits ? `tel:${digits}` : "";
+}
+
 export function SiteFooter({
   locale,
   settings,
@@ -28,9 +33,36 @@ export function SiteFooter({
   rootCategories,
 }: SiteFooterProps) {
   const t = getUiText(locale);
+  const homeHref = locale === "en" ? "/en" : "/";
   const productsBase = locale === "en" ? "/en/products" : "/san-pham";
   const hn = settings.hnOffice;
   const hcm = settings.hcmOffice;
+  const hnHotline = hn.hotline || siteConfig.contact.hotline;
+  const hnEmail = hn.email || siteConfig.contact.email;
+  const hnTelHref = toTelHref(hn.telephone);
+  const hnHotlineHref = toTelHref(hnHotline) || siteConfig.contact.hotlineHref;
+  const hcmTelHref = toTelHref(hcm.telephone);
+  const websiteLinks = (
+    <span className="inline-flex flex-wrap items-center gap-x-1.5">
+      <a
+        href={siteConfig.social.parentSite}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="transition-colors hover:text-brand-primary-border hover:underline"
+      >
+        www.cic.com.vn
+      </a>
+      <span aria-hidden="true" className="text-white/40">
+        |
+      </span>
+      <Link
+        href={homeHref}
+        className="transition-colors hover:text-brand-primary-border hover:underline"
+      >
+        www.consoft.vn
+      </Link>
+    </span>
+  );
 
   return (
     <footer className="border-t-[3px] border-brand-primary bg-brand-navy text-white/90">
@@ -105,27 +137,37 @@ export function SiteFooter({
               <p className="flex items-start gap-2">
                 <Phone className="mt-1 h-4 w-4 shrink-0 text-brand-primary-border" />
                 <span>
-                  {hn.telephone} - Hotline:{" "}
+                  {hnTelHref ? (
+                    <a
+                      href={hnTelHref}
+                      className="transition-colors hover:text-brand-primary-border hover:underline"
+                    >
+                      {hn.telephone}
+                    </a>
+                  ) : (
+                    hn.telephone
+                  )}{" "}
+                  - Hotline:{" "}
                   <a
-                    href={siteConfig.contact.hotlineHref}
-                    className="font-bold text-brand-primary-border hover:text-white"
+                    href={hnHotlineHref}
+                    className="font-bold text-brand-primary-border transition-colors hover:text-white hover:underline"
                   >
-                    {hn.hotline || siteConfig.contact.hotline}
+                    {hnHotline}
                   </a>
                 </span>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-brand-primary-border" />
                 <a
-                  href={`mailto:${hn.email || siteConfig.contact.email}`}
-                  className="hover:text-brand-primary-border"
+                  href={`mailto:${hnEmail}`}
+                  className="transition-colors hover:text-brand-primary-border hover:underline"
                 >
-                  {hn.email || siteConfig.contact.email}
+                  {hnEmail}
                 </a>
               </p>
               <p className="flex items-center gap-2">
                 <Globe className="h-4 w-4 shrink-0 text-brand-primary-border" />
-                <span>www.cic.com.vn | www.consoft.vn</span>
+                {websiteLinks}
               </p>
             </div>
           </div>
@@ -143,7 +185,16 @@ export function SiteFooter({
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="h-4 w-4 shrink-0 text-brand-primary-border" />
-                <span>{hcm.telephone}</span>
+                {hcmTelHref ? (
+                  <a
+                    href={hcmTelHref}
+                    className="transition-colors hover:text-brand-primary-border hover:underline"
+                  >
+                    {hcm.telephone}
+                  </a>
+                ) : (
+                  <span>{hcm.telephone}</span>
+                )}
               </p>
               <p className="flex items-center gap-2">
                 <Printer className="h-4 w-4 shrink-0 text-brand-primary-border" />
@@ -153,21 +204,24 @@ export function SiteFooter({
                 <Mail className="h-4 w-4 shrink-0 text-brand-primary-border" />
                 <a
                   href={`mailto:${hcm.email}`}
-                  className="hover:text-brand-primary-border"
+                  className="transition-colors hover:text-brand-primary-border hover:underline"
                 >
                   {hcm.email}
                 </a>
               </p>
               <p className="flex items-center gap-2">
                 <Globe className="h-4 w-4 shrink-0 text-brand-primary-border" />
-                <span>www.cic.com.vn | www.consoft.vn</span>
+                {websiteLinks}
               </p>
             </div>
           </div>
         </div>
       </div>
       <div className="border-t border-white/10 bg-brand-footer py-4 text-center text-[13px] text-white/70">
-        © {new Date().getFullYear()} {siteConfig.companyName} · {siteConfig.shortName}
+        © {new Date().getFullYear()} {siteConfig.companyName} ·{" "}
+        <Link href={homeHref} className="transition-colors hover:text-white hover:underline">
+          {siteConfig.shortName}
+        </Link>
       </div>
     </footer>
   );

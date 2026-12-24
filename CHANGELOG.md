@@ -4,6 +4,8 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 
 ## [Unreleased]
 ### Fixed & Added
+- **Bổ sung liên kết bấm được ở Footer & Văn phòng liên hệ:**
+  - Chuyển `www.cic.com.vn` (`https://www.cic.com.vn`, mở tab mới) và `www.consoft.vn` (về trang chủ theo ngôn ngữ hiện tại), số điện thoại bàn HN/HCM (`tel:`), hotline động theo `/admin/settings` và `consoft.vn` ở chân trang thành thẻ liên kết bấm được trong `src/components/layout/site-footer.tsx` và `src/components/sections/contact-offices-section.tsx`.
 - **Đồng bộ tiêu đề tab trình duyệt (`<title>`) với web cũ:**
   - Chuyển trang chủ (`/` & `/en`) sang `generateMetadata()` đọc động `seoTitle` / `seoTitleEn` từ **Cài đặt chung** (`/admin/settings`) với `absoluteTitle: true` (bỏ đuôi thừa `| CIC Consoft`).
   - Chuyển trang Liên hệ (`/lien-he` & `/en/contact`) sang `generateMetadata()` đọc động `seo.title` từ trang tĩnh `contact`.

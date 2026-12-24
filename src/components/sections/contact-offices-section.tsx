@@ -10,6 +10,11 @@ interface ContactOfficesSectionProps {
   settings: SiteSettings;
 }
 
+function toTelHref(phone: string): string {
+  const digits = phone.replace(/[^\d+]/g, "");
+  return digits ? `tel:${digits}` : "";
+}
+
 export function ContactOfficesSection({
   locale,
   settings,
@@ -17,6 +22,10 @@ export function ContactOfficesSection({
   const t = getUiText(locale);
   const hn = settings.hnOffice;
   const hcm = settings.hcmOffice;
+  const hnHotline = hn.hotline || siteConfig.contact.hotline;
+  const hnTelHref = toTelHref(hn.telephone);
+  const hnHotlineHref = toTelHref(hnHotline) || siteConfig.contact.hotlineHref;
+  const hcmTelHref = toTelHref(hcm.telephone);
 
   return (
     <section className="mt-14 border-t border-line pt-12">
@@ -40,9 +49,16 @@ export function ContactOfficesSection({
           <p className="mt-1.5 flex items-center gap-2 text-[14px] text-ink-body">
             <Phone className="h-4 w-4 shrink-0 text-brand-primary" />
             <span>
-              {hn.telephone} · Hotline:{" "}
-              <a href={siteConfig.contact.hotlineHref} className="font-bold text-brand-primary hover:underline">
-                {hn.hotline || siteConfig.contact.hotline}
+              {hnTelHref ? (
+                <a href={hnTelHref} className="hover:text-brand-primary hover:underline">
+                  {hn.telephone}
+                </a>
+              ) : (
+                hn.telephone
+              )}{" "}
+              · Hotline:{" "}
+              <a href={hnHotlineHref} className="font-bold text-brand-primary hover:underline">
+                {hnHotline}
               </a>
             </span>
           </p>
@@ -82,7 +98,13 @@ export function ContactOfficesSection({
           <p className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ink-body">
             <span className="inline-flex items-center gap-2">
               <Phone className="h-4 w-4 shrink-0 text-brand-navy" />
-              <span>{hcm.telephone}</span>
+              {hcmTelHref ? (
+                <a href={hcmTelHref} className="hover:text-brand-primary hover:underline">
+                  {hcm.telephone}
+                </a>
+              ) : (
+                <span>{hcm.telephone}</span>
+              )}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <Printer className="h-4 w-4 shrink-0 text-brand-navy" />
