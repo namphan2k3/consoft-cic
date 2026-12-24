@@ -9,6 +9,8 @@
 ---
 
 ## Checklist Seed Đủ Data Lên Production (Cutover)
+> **Tài liệu Runbook chi tiết đầy đủ cho DevOps (biến môi trường, số liệu media `3.758` tệp / `779,76 MB`, `22` bộ cài lớn, `4` tệp thiếu sẵn, kiểm tra hậu kiểm & rollback):** xem [12-huong-dan-devops-cutover-production.md](12-huong-dan-devops-cutover-production.md).
+
 1. **Đồng bộ bản dump mới nhất từ web cũ (nếu có phát sinh dữ liệu mới):**
    - Xuất lại `consoft_db.sql` mới nhất từ server cũ vào `${LEGACY_DATA_ROOT}/db/consoft_db.sql`.
    - Chạy `python scripts/etl-legacy-to-mock.py` để tái tạo toàn bộ `src/mocks/data/*.json` (bao gồm cả video `watch` của 14 sản phẩm và lọc spam `contacts`).
@@ -44,6 +46,10 @@
   - Tích hợp **Google reCAPTCHA v2** (`src/components/ui/recaptcha-widget.tsx`, `verifyRecaptchaToken()` trong `src/lib/lead-notifications.ts`, mở allowlist CSP trong `next.config.mjs`).
   - Tích hợp **Nodemailer SMTP** (`src/lib/lead-mailer.ts`) gửi song song 2 thư (báo quản trị viên + tự động xác nhận VI/EN cho khách), thêm trường `leadNotificationEmail` vào `site_settings`, và thêm nút **Kiểm tra kết nối SMTP** qua `POST /api/admin/settings/test-email`.
   - Bổ sung các biến `SMTP_SECURE`, `SMTP_FROM_NAME`, `LEAD_NOTIFICATION_EMAIL`, `NEXT_PUBLIC_RECAPTCHA_SITE_KEY`, `RECAPTCHA_SECRET_KEY` vào `.env.example` (giá trị thật chỉ nằm trong `.env.local` / env server).
+- **Gia cố script cho DevOps Cutover:**
+  - Cập nhật `scripts/etl-legacy-to-mock.py` xuất tự động `leadNotificationEmail` từ `configs.general` khi chạy lại ETL từ dump SQL mới.
+  - Cập nhật `scripts/media-audit-and-sync.mjs` tự bật SSL khi kết nối remote PostgreSQL/Supabase Cloud trong lúc chạy `npm run media:sync`.
+  - Tạo Runbook đầy đủ tại `docs/12-huong-dan-devops-cutover-production.md`.
 - **Tác động Production DB:** Đã áp dụng `0007` và seed 4 tài khoản cũ lên **DB Demo** hiện tại. Khi Go-Live cần chạy lại đủ bộ lệnh trong **Checklist Seed Đủ Data Lên Production** ở đầu tài liệu.
 
 ## [2026-12-23] – Phase 4 Wave 4D: Thư viện ảnh, SEO/Chuyển hướng, Cài đặt, Tài khoản & Lịch sử thao tác

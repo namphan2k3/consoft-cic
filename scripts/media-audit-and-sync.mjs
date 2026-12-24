@@ -146,8 +146,13 @@ async function main() {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
-  const pgClient = process.env.DATABASE_URL?.trim()
-    ? new pg.Client({ connectionString: process.env.DATABASE_URL.trim() })
+  const dbUrl = process.env.DATABASE_URL?.trim();
+  const isLocal = dbUrl ? /@(?:127\.0\.0\.1|localhost)(?::|\/|$)/i.test(dbUrl) : true;
+  const pgClient = dbUrl
+    ? new pg.Client({
+        connectionString: dbUrl,
+        ssl: isLocal ? undefined : { rejectUnauthorized: false },
+      })
     : null;
   if (pgClient) await pgClient.connect();
 

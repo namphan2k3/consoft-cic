@@ -697,6 +697,7 @@ def main() -> int:
         "hotlineSecondary": "088 691 6666",
         "telephone": "+84 243974 6798",
         "email": "cic.dcs@cic.com.vn",
+        "leadNotificationEmail": to_str(general_cfg.get("email")),
         "facebookUrl": to_str(general_cfg.get("facebook")),
         "youtubeUrl": to_str(general_cfg.get("youtube")),
         "zaloUrl": "https://zalo.me/0859999698",
