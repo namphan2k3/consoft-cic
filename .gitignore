@@ -23,3 +23,5 @@ legacy/
 .worktrees/
 .superpowers/
 public/uploads/cms/
+__pycache__/
+*.pyc
