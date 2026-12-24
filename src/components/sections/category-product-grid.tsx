@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { getUiText } from "@/lib/i18n";
+import { computeStaggerDelay } from "@/lib/motion";
 import { normalizeVietnameseSearch, type Locale } from "@/lib/types";
 import type { Product } from "@/features/products/schema";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 interface CategoryProductGridProps {
   locale: Locale;
@@ -59,7 +61,7 @@ export function CategoryProductGrid({
         </div>
       ) : (
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((p) => {
+          {filtered.map((p, idx) => {
             const name = locale === "en" && p.enData.name ? p.enData.name : p.name;
             const shortDesc =
               locale === "en" && p.enData.shortFeature
@@ -67,10 +69,15 @@ export function CategoryProductGrid({
                 : p.shortFeature;
             const href = `${productsBase}/${p.categorySlug}/${p.slug}`;
             return (
-              <article
+              <ScrollReveal
                 key={p.id}
-                className="group flex flex-col border border-t-[3px] border-line border-t-transparent bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
+                delayMs={computeStaggerDelay(idx, 3, 45)}
+                disabled={Boolean(query.trim())}
+                className="h-full"
               >
+                <article
+                  className="group flex h-full flex-col border border-t-[3px] border-line border-t-transparent bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
+                >
                 <Link
                   href={href}
                   className="relative flex h-[175px] w-full items-center justify-center overflow-hidden bg-white"
@@ -99,7 +106,8 @@ export function CategoryProductGrid({
                     </span>
                   )}
                 </h3>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

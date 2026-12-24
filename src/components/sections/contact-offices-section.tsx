@@ -3,6 +3,7 @@ import { siteConfig } from "@/config/site";
 import { getUiText } from "@/lib/i18n";
 import type { Locale } from "@/lib/types";
 import type { SiteSettings } from "@/features/settings/schema";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 interface ContactOfficesSectionProps {
   locale: Locale;
@@ -23,7 +24,8 @@ export function ContactOfficesSection({
         {t.contactPage.offices}
       </h2>
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="flex flex-col border border-t-[3px] border-line border-t-brand-primary bg-surface-soft p-6">
+        <ScrollReveal delayMs={0} className="h-full">
+          <div className="flex h-full flex-col border border-t-[3px] border-line border-t-brand-primary bg-surface-soft p-6">
           <h3 className="flex items-center gap-2 text-[18px] font-bold text-brand-navy">
             <Building2 className="h-5 w-5 shrink-0 text-brand-primary" />
             <span>{t.contactPage.hnOffice}</span>
@@ -62,8 +64,10 @@ export function ContactOfficesSection({
             />
           </div>
         </div>
+        </ScrollReveal>
 
-        <div className="flex flex-col border border-t-[3px] border-line border-t-brand-navy bg-surface-soft p-6">
+        <ScrollReveal delayMs={70} className="h-full">
+          <div className="flex h-full flex-col border border-t-[3px] border-line border-t-brand-navy bg-surface-soft p-6">
           <h3 className="flex items-center gap-2 text-[18px] font-bold text-brand-navy">
             <Building2 className="h-5 w-5 shrink-0 text-brand-navy" />
             <span>{t.contactPage.hcmOffice}</span>
@@ -103,6 +107,7 @@ export function ContactOfficesSection({
             />
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

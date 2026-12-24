@@ -36,7 +36,7 @@ export async function ContactView({ locale }: { locale: Locale }) {
             <SafeHtml html={introHtml} />
           </div>
         )}
-        <div className="mx-auto mt-8 max-w-4xl border border-t-[3px] border-line border-t-brand-primary bg-surface-soft p-6 sm:p-8">
+        <div className="animate-page-enter mx-auto mt-8 max-w-4xl border border-t-[3px] border-line border-t-brand-primary bg-surface-soft p-6 sm:p-8">
           <div className="mb-6 text-center">
             <p className="text-[16px] font-bold uppercase text-brand-primary">
               {t.contactPage.sendMessage}

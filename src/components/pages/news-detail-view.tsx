@@ -6,6 +6,7 @@ import {
   buildArticleJsonLd,
   buildBreadcrumbJsonLd,
 } from "@/lib/seo-metadata";
+import { computeStaggerDelay } from "@/lib/motion";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { getArticleBySlug, getRelatedNews } from "@/features/articles/service";
@@ -13,6 +14,7 @@ import { getInnerBanner } from "@/features/banners/service";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { PageBanner } from "@/components/ui/page-banner";
 import { SafeHtml } from "@/components/ui/safe-html";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export async function NewsDetailView({
   locale,
@@ -65,7 +67,7 @@ export async function NewsDetailView({
       />
       <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={t.news} />
       <article className="wrap py-12">
-        <div className="mx-auto max-w-[780px]">
+        <div className="animate-page-enter mx-auto max-w-[780px]">
           <Link href={newsBase} className="text-link-cic group inline-flex items-center gap-1.5">
             <ArrowLeft className="h-4 w-4 transition-transform duration-150 group-hover:-translate-x-1" />
             <span>{t.news}</span>
@@ -97,30 +99,35 @@ export async function NewsDetailView({
               {locale === "en" ? "Related Articles" : "Bài viết liên quan"}
             </h2>
             <div className="grid gap-6 sm:grid-cols-3">
-              {related.map((item) => {
+              {related.map((item, idx) => {
                 const rTitle =
                   locale === "en" && item.enData.title ? item.enData.title : item.title;
                 return (
-                  <Link
+                  <ScrollReveal
                     key={item.id}
-                    href={`${newsBase}/${item.slug}`}
-                    className="group border border-t-[3px] border-line border-t-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
+                    delayMs={computeStaggerDelay(idx, 3, 55)}
+                    className="h-full"
                   >
-                    <div className="relative h-[160px] bg-surface-soft">
-                      {item.imageUrl && (
-                        <Image
-                          src={item.imageUrl}
-                          alt={rTitle}
-                          fill
-                          unoptimized
-                          className="object-cover"
-                        />
-                      )}
-                    </div>
-                    <p className="p-4 text-[14px] font-bold text-brand-navy">
-                      {rTitle}
-                    </p>
-                  </Link>
+                    <Link
+                      href={`${newsBase}/${item.slug}`}
+                      className="group flex h-full flex-col border border-t-[3px] border-line border-t-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
+                    >
+                      <div className="relative h-[160px] bg-surface-soft">
+                        {item.imageUrl && (
+                          <Image
+                            src={item.imageUrl}
+                            alt={rTitle}
+                            fill
+                            unoptimized
+                            className="object-cover"
+                          />
+                        )}
+                      </div>
+                      <p className="p-4 text-[14px] font-bold text-brand-navy">
+                        {rTitle}
+                      </p>
+                    </Link>
+                  </ScrollReveal>
                 );
               })}
             </div>

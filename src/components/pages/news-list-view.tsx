@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Newspaper } from "lucide-react";
+import { computeStaggerDelay } from "@/lib/motion";
 import type { Locale } from "@/lib/types";
 import { getUiText } from "@/lib/i18n";
 import { listNews } from "@/features/articles/service";
@@ -8,6 +9,7 @@ import { getInnerBanner } from "@/features/banners/service";
 import { StorefrontShell } from "@/components/layout/storefront-shell";
 import { PageBanner } from "@/components/ui/page-banner";
 import { PaginationBar } from "@/components/ui/pagination-bar";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
 export async function NewsListView({
   locale,
@@ -37,17 +39,21 @@ export async function NewsListView({
         </div>
 
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {news.items.map((item) => {
+          {news.items.map((item, idx) => {
             const title =
               locale === "en" && item.enData.title ? item.enData.title : item.title;
             const sapo =
               locale === "en" && item.enData.sapo ? item.enData.sapo : item.sapo;
             const href = `${newsBase}/${item.slug}`;
             return (
-              <article
+              <ScrollReveal
                 key={item.id}
-                className="group flex flex-col border border-t-[3px] border-line border-t-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
+                delayMs={computeStaggerDelay(idx, 3, 45)}
+                className="h-full"
               >
+                <article
+                  className="group flex h-full flex-col border border-t-[3px] border-line border-t-transparent bg-white transition-all duration-200 hover:-translate-y-1 hover:border-t-brand-primary hover:shadow-card"
+                >
                 <Link
                   href={href}
                   className="relative flex h-[200px] w-full items-center justify-center overflow-hidden bg-surface-soft"
@@ -80,7 +86,8 @@ export async function NewsListView({
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-1" />
                   </Link>
                 </div>
-              </article>
+                </article>
+              </ScrollReveal>
             );
           })}
         </div>

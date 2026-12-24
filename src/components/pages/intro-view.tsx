@@ -30,7 +30,7 @@ export async function IntroView({
     <StorefrontShell locale={locale}>
       <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={title} />
       <article className="wrap py-12">
-        <div className="mx-auto max-w-[820px]">
+        <div className="animate-page-enter mx-auto max-w-[820px]">
           <h1 className="mb-6 border-l-4 border-brand-primary pl-3 text-[28px] font-bold text-brand-navy">
             {title}
           </h1>

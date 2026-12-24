@@ -4,6 +4,10 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 
 ## [Unreleased]
 ### Fixed & Added
+- **Hiệu ứng xuất hiện nhẹ cho website công khai (`ScrollReveal`, `.animate-page-enter`):**
+  - Thêm `src/lib/motion.ts` (`computeStaggerDelay`), `src/components/ui/scroll-reveal.tsx` (`IntersectionObserver`, `once: true`, mặc định SSR `opacity: 1` an toàn LCP/SEO, tôn trọng `prefers-reduced-motion`) và keyframes GPU trong `src/app/globals.css`.
+  - Áp dụng cho lưới Sản phẩm nổi bật, Hub Danh mục, Danh mục sản phẩm (tắt khi đang tìm kiếm trực tiếp), Sản phẩm/Bài viết liên quan, Danh sách Tin tức, Chi tiết Tin tức, Giới thiệu, Trang tĩnh và Liên hệ (giữ nguyên Hero, `PageBanner` và không áp dụng trong `/admin/**`).
+  - Thêm `tests/unit/scroll-reveal.test.ts` và cập nhật `docs/features/11-he-thong-hieu-ung-va-chuyen-dong-ui.md`.
 - **Hoàn thiện SEO & nâng cấp `RichTextEditor`:**
   - Bổ sung `src/lib/seo-metadata.ts` (Open Graph, Twitter Card, `keywords`, JSON-LD `Organization`/`WebSite`/`SoftwareApplication`/`Article`/`BreadcrumbList`), cập nhật toàn bộ trang VI/EN và mở rộng `sitemap.ts` (1.352 URL đủ bản tiếng Anh, Giới thiệu, trang tĩnh tùy biến kèm `lastmod`).
   - Nâng cấp `RichTextEditor`: nút **Nhúng** hợp nhất chấp nhận link hoặc mã `<iframe>` từ đúng **3 nguồn (YouTube, Google Maps, Facebook)** kèm chọn tỷ lệ (`16:9`, `4:3`, `480px`), hỗ trợ **màu chữ (bảng màu nhanh), tô sáng nền chữ (`<mark>`), chỉ số trên/dưới (`x²`/`x₂`), sửa lỗi `<strong>` đè màu**, **đầy đủ kiểu danh sách** (`•/◦/▪`, `1/a/A/i/I` + số bắt đầu + tăng/giảm thụt lề).

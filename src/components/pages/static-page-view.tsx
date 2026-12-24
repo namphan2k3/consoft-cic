@@ -24,7 +24,7 @@ export async function StaticPageView({
     <StorefrontShell locale={locale}>
       <PageBanner imageUrl={innerBanner?.imageUrl ?? ""} title={title} />
       <article className="wrap py-12">
-        <div className="mx-auto max-w-4xl border border-line bg-white p-6 sm:p-10">
+        <div className="animate-page-enter mx-auto max-w-4xl border border-line bg-white p-6 sm:p-10">
           <h1 className="mb-6 border-l-4 border-brand-primary pl-3 text-[28px] font-bold text-brand-navy">
             {title}
           </h1>
