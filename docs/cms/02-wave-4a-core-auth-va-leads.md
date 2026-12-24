@@ -4,6 +4,7 @@
 - **Mở rộng `DbAdapter` (`src/lib/db-client.ts`):** bổ sung `updateOne()`, `deleteOne()`, `count()` cho cả `pg` và `supabase` adapter (chặn tuyệt đối `update`/`delete` thiếu `WHERE`).
 - **Xác thực Zero-Trust & RBAC (`src/lib/admin-password.ts`, `src/lib/admin-session.ts`, `src/lib/admin-auth.ts`):**
   - Mật khẩu hash bằng Node native `crypto.scrypt` (`N=16384, r=8, p=1`, salt 16 byte ngẫu nhiên, so sánh `timingSafeEqual`).
+  - Hỗ trợ **đồng bộ tài khoản quản trị cũ giữ nguyên mật khẩu**: đăng nhập bằng **Email hoặc Tên đăng nhập (`username`)**, lưu hash cũ dạng `legacy-md5$<md5>` (nạp qua `npm run db:seed:legacy-users` đọc trực tiếp từ SQL dump, không hardcode trong Git), đối chiếu `timingSafeEqual` và **tự động nâng cấp sang `scrypt$`** ngay lần đăng nhập đúng đầu tiên (migration `0007_admin_users_legacy_login.sql` cho phép cột `username` unique và email trùng nhau giữa các tài khoản cũ).
   - Session cookie `consoft_admin_session` (`HttpOnly`, `SameSite=Lax`, `Secure` trên production) ký **HMAC-SHA256** qua `ADMIN_SESSION_SECRET` (`>= 32` ký tự, TTL 8 giờ).
   - RBAC 3 cấp: `sales < editor < super_admin`.
   - Mọi Route Handler `/api/admin/**` (trừ `/auth/login`) đều gọi `requireAdminApiAuth(request, minRole)`.

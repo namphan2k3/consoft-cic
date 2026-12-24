@@ -2,11 +2,11 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail, ArrowRight } from "lucide-react";
+import { Lock, User, ArrowRight } from "lucide-react";
 
 export function AdminLoginForm() {
   const router = useRouter();
-  const [email, setEmail] = useState("");
+  const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -19,7 +19,7 @@ export function AdminLoginForm() {
       const res = await fetch("/api/admin/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ identifier, password }),
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
       if (!res.ok || !data.ok) {
@@ -47,19 +47,19 @@ export function AdminLoginForm() {
       )}
 
       <div>
-        <label htmlFor="admin-email" className="mb-1.5 block text-[13px] font-bold text-brand-navy">
-          Email quản trị
+        <label htmlFor="admin-identifier" className="mb-1.5 block text-[13px] font-bold text-brand-navy">
+          Email hoặc tên đăng nhập
         </label>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
+          <User className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
           <input
-            id="admin-email"
-            type="email"
+            id="admin-identifier"
+            type="text"
             required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@cic.com.vn"
+            autoComplete="username"
+            value={identifier}
+            onChange={(e) => setIdentifier(e.target.value)}
+            placeholder="Tên đăng nhập hoặc email quản trị"
             className="h-11 w-full border border-line-input bg-white pl-10 pr-3 text-[14px] text-ink-primary placeholder:text-ink-subtle focus:border-brand-primary focus:outline-none"
           />
         </div>

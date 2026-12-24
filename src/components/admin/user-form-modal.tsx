@@ -26,6 +26,7 @@ export function UserFormModal({
 }: UserFormModalProps) {
   const isEdit = Boolean(editing);
   const isSelf = Boolean(editing && editing.id === currentUserId);
+  const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [fullName, setFullName] = useState("");
   const [role, setRole] = useState<AdminRoleValue>("editor");
@@ -37,11 +38,13 @@ export function UserFormModal({
     if (!open) return;
     setPassword("");
     if (editing) {
+      setUsername(editing.username ?? "");
       setEmail(editing.email);
       setFullName(editing.fullName);
       setRole(editing.role);
       setIsActive(editing.isActive);
     } else {
+      setUsername("");
       setEmail("");
       setFullName("");
       setRole("editor");
@@ -55,12 +58,13 @@ export function UserFormModal({
     try {
       const payload = isEdit
         ? {
+            username: username.trim(),
             fullName,
             role,
             isActive,
             ...(password.trim() ? { password: password.trim() } : {}),
           }
-        : { email, fullName, role, isActive, password };
+        : { username: username.trim(), email, fullName, role, isActive, password };
       const url = editing ? `/api/admin/users/${editing.id}` : "/api/admin/users";
       const res = await fetch(url, {
         method: editing ? "PATCH" : "POST",
@@ -111,6 +115,19 @@ export function UserFormModal({
       }
     >
       <form id={FORM_ID} onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+        <div>
+          <label className="mb-1 block text-[12.5px] font-bold text-brand-navy">
+            Tên đăng nhập (không bắt buộc)
+          </label>
+          <input
+            type="text"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            placeholder="VD: nguyenvana"
+            className="h-9 w-full border border-line-input bg-white px-3 text-[13.5px]"
+          />
+        </div>
+
         <div>
           <label className="mb-1 block text-[12.5px] font-bold text-brand-navy">
             Email đăng nhập *

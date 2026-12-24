@@ -1,16 +1,22 @@
 import "server-only";
 import { z } from "zod";
-import { hashAdminPassword, verifyAdminPassword } from "@/lib/admin-password";
+import {
+  hashAdminPassword,
+  isLegacyPasswordHash,
+  verifyAdminPassword,
+} from "@/lib/admin-password";
 import { getAdminUserRepo } from "@/lib/repo-factory";
 import {
   adminRoleSchema,
   publicAdminUserSchema,
   upsertAdminUserInputSchema,
+  usernameInputSchema,
   type AdminUser,
   type PublicAdminUser,
 } from "./schema";
 
 const updateAdminUserPatchSchema = z.object({
+  username: usernameInputSchema.optional(),
   fullName: z.string().trim().min(2, "Vui lòng nhập họ tên.").max(120).optional(),
   role: adminRoleSchema.optional(),
   isActive: z.boolean().optional(),
@@ -64,6 +70,7 @@ export async function changeOwnAdminPassword(
 function toPublic(u: AdminUser): PublicAdminUser {
   return publicAdminUserSchema.parse({
     id: u.id,
+    username: u.username ?? null,
     email: u.email,
     fullName: u.fullName,
     role: u.role,
@@ -74,17 +81,47 @@ function toPublic(u: AdminUser): PublicAdminUser {
   });
 }
 
+function normalizeUsername(raw?: string | null): string | null {
+  const clean = (raw ?? "").trim().toLowerCase();
+  return clean ? clean : null;
+}
+
+/**
+ * Authenticates an admin user by username OR email.
+ * If matched against a migrated `legacy-md5$` hash, transparently upgrades it to `scrypt$`.
+ */
 export async function authenticateAdminUser(
-  email: string,
+  identifier: string,
   plainPassword: string,
 ): Promise<PublicAdminUser | null> {
+  const clean = identifier.trim().toLowerCase();
+  if (!clean || !plainPassword) return null;
+
   const repo = getAdminUserRepo();
-  const user = await repo.findByEmail(email);
-  if (!user || !user.isActive) return null;
-  const ok = await verifyAdminPassword(plainPassword, user.passwordHash);
-  if (!ok) return null;
-  await repo.update(user.id, { lastLoginAt: new Date().toISOString() });
-  return toPublic(user);
+  const byUsername = await repo.findByUsername(clean);
+  const candidates: AdminUser[] = byUsername
+    ? [byUsername]
+    : clean.includes("@")
+      ? await repo.findAllByEmail(clean)
+      : [];
+
+  for (const user of candidates) {
+    if (!user.isActive) continue;
+    const ok = await verifyAdminPassword(plainPassword, user.passwordHash);
+    if (!ok) continue;
+
+    const patch: Parameters<typeof repo.update>[1] = {
+      lastLoginAt: new Date().toISOString(),
+    };
+    if (isLegacyPasswordHash(user.passwordHash)) {
+      patch.passwordHash = await hashAdminPassword(plainPassword, {
+        allowLegacyShort: true,
+      });
+    }
+    await repo.update(user.id, patch);
+    return toPublic(user);
+  }
+  return null;
 }
 
 export async function listPublicAdminUsers(): Promise<PublicAdminUser[]> {
@@ -98,6 +135,7 @@ export async function getPublicAdminUserById(id: string): Promise<PublicAdminUse
 }
 
 export async function createAdminUserAccount(input: {
+  username?: string | null;
   email: string;
   fullName: string;
   role: "sales" | "editor" | "super_admin";
@@ -106,6 +144,7 @@ export async function createAdminUserAccount(input: {
 }): Promise<PublicAdminUser> {
   const passwordHash = await hashAdminPassword(input.password);
   const created = await getAdminUserRepo().create({
+    username: normalizeUsername(input.username),
     email: input.email.toLowerCase().trim(),
     fullName: input.fullName,
     role: input.role,
@@ -129,12 +168,22 @@ export async function createAdminUserAdmin(
   if (!parsed.data.password) {
     return { ok: false, error: "Vui lòng nhập mật khẩu (tối thiểu 8 ký tự).", status: 400 };
   }
+  const repo = getAdminUserRepo();
   const email = parsed.data.email.toLowerCase().trim();
-  const existing = await getAdminUserRepo().findByEmail(email);
+  const username = normalizeUsername(parsed.data.username);
+
+  if (username) {
+    const existingUsername = await repo.findByUsername(username);
+    if (existingUsername) {
+      return { ok: false, error: `Tên đăng nhập "${username}" đã được sử dụng.`, status: 409 };
+    }
+  }
+  const existing = await repo.findByEmail(email);
   if (existing) {
     return { ok: false, error: `Email "${email}" đã được sử dụng.`, status: 409 };
   }
   const created = await createAdminUserAccount({
+    username,
     email,
     fullName: parsed.data.fullName,
     role: parsed.data.role,
@@ -148,7 +197,7 @@ export async function updateAdminUserAdmin(
   id: string,
   rawPatch: unknown,
   actorId: string,
-): Promise<{ ok: true; item: PublicAdminUser } | { ok: false; error: string; status: 400 | 404 }> {
+): Promise<{ ok: true; item: PublicAdminUser } | { ok: false; error: string; status: 400 | 404 | 409 }> {
   const parsed = updateAdminUserPatchSchema.safeParse(rawPatch);
   if (!parsed.success) {
     return {
@@ -190,6 +239,16 @@ export async function updateAdminUserAdmin(
   }
 
   const patch: Parameters<typeof repo.update>[1] = {};
+  if (data.username !== undefined) {
+    const nextUsername = normalizeUsername(data.username);
+    if (nextUsername && nextUsername !== (current.username ?? "").toLowerCase()) {
+      const conflict = await repo.findByUsername(nextUsername);
+      if (conflict && conflict.id !== id) {
+        return { ok: false, error: `Tên đăng nhập "${nextUsername}" đã được sử dụng.`, status: 409 };
+      }
+    }
+    patch.username = nextUsername;
+  }
   if (data.fullName !== undefined) patch.fullName = data.fullName;
   if (data.role !== undefined) patch.role = data.role;
   if (data.isActive !== undefined) patch.isActive = data.isActive;

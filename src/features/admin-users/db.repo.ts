@@ -12,6 +12,7 @@ function toIso(val: unknown): string {
 export function toAdminUser(row: Record<string, unknown>): AdminUser {
   return adminUserSchema.parse({
     id: String(row.id ?? ""),
+    username: row.username ? String(row.username) : null,
     email: String(row.email ?? ""),
     fullName: String(row.full_name ?? ""),
     passwordHash: String(row.password_hash ?? ""),
@@ -40,9 +41,23 @@ export const dbAdminUserRepo: AdminUserRepository = {
     });
     return row ? toAdminUser(row) : null;
   },
+  async findAllByEmail(email) {
+    const rows = await getDbAdapter().selectAll("admin_users", {
+      where: { email: email.toLowerCase().trim() },
+      orderBy: [{ column: "created_at", ascending: true }],
+    });
+    return rows.map(toAdminUser);
+  },
+  async findByUsername(username) {
+    const clean = username.toLowerCase().trim();
+    if (!clean) return null;
+    const row = await getDbAdapter().selectOne("admin_users", { username: clean });
+    return row ? toAdminUser(row) : null;
+  },
   async create(input) {
     const inserted = await getDbAdapter().insertOne("admin_users", {
       id: `adm-${crypto.randomUUID()}`,
+      username: input.username ? input.username.toLowerCase().trim() : null,
       email: input.email.toLowerCase().trim(),
       full_name: input.fullName,
       password_hash: input.passwordHash,
@@ -53,6 +68,9 @@ export const dbAdminUserRepo: AdminUserRepository = {
   },
   async update(id, patch) {
     const values: Record<string, unknown> = {};
+    if (patch.username !== undefined) {
+      values.username = patch.username ? patch.username.toLowerCase().trim() : null;
+    }
     if (patch.email !== undefined) values.email = patch.email.toLowerCase().trim();
     if (patch.fullName !== undefined) values.full_name = patch.fullName;
     if (patch.passwordHash !== undefined) values.password_hash = patch.passwordHash;

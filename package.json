@@ -13,6 +13,7 @@
     "security:secrets": "node scripts/secret-scan.mjs",
     "db:migrate": "node scripts/db-migrate.mjs",
     "db:seed:legacy": "node scripts/db-seed-legacy.mjs",
+    "db:seed:legacy-users": "node scripts/db-seed-legacy-users.mjs",
     "db:verify:parity": "node scripts/db-verify-parity.mjs",
     "media:audit": "node scripts/media-audit-and-sync.mjs",
     "media:sync": "node scripts/media-audit-and-sync.mjs --upload",

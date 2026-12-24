@@ -98,6 +98,11 @@ export function UsersManager({
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-bold text-brand-navy">{u.fullName}</span>
+                  {u.username && (
+                    <span className="border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-700">
+                      @{u.username}
+                    </span>
+                  )}
                   {isSelf && (
                     <span className="border border-brand-primary-border bg-brand-primary-light px-2 py-0.5 text-[11px] font-semibold text-brand-primary">
                       Tài khoản của bạn

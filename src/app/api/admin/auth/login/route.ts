@@ -8,7 +8,8 @@ import { env } from "@/lib/env";
 import { checkRateLimit, extractClientIp } from "@/lib/rate-limit";
 
 const loginSchema = z.object({
-  email: z.string().trim().email("Email không hợp lệ."),
+  identifier: z.string().trim().max(150).optional(),
+  email: z.string().trim().max(150).optional(),
   password: z.string().min(1, "Vui lòng nhập mật khẩu."),
 });
 
@@ -37,10 +38,18 @@ export async function POST(request: Request) {
     );
   }
 
-  const user = await authenticateAdminUser(parsed.data.email, parsed.data.password);
+  const loginId = (parsed.data.identifier || parsed.data.email || "").trim();
+  if (!loginId) {
+    return NextResponse.json(
+      { ok: false, error: "Vui lòng nhập email hoặc tên đăng nhập." },
+      { status: 400 },
+    );
+  }
+
+  const user = await authenticateAdminUser(loginId, parsed.data.password);
   if (!user) {
     return NextResponse.json(
-      { ok: false, error: "Email hoặc mật khẩu không đúng." },
+      { ok: false, error: "Tài khoản hoặc mật khẩu không đúng." },
       { status: 401 },
     );
   }

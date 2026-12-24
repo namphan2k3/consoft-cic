@@ -141,3 +141,14 @@ Toàn bộ kiểm thử chạy trên `http://localhost:3030` (Supabase Cloud sch
 | **Bảo mật bí mật** | Toàn bộ mật khẩu ứng dụng Gmail và `RECAPTCHA_SECRET_KEY` chỉ nằm trong `.env.local` (gitignored); `.env.example` chỉ chứa biến rỗng. | `npm run security:secrets` **0 secrets**, `ci:gate` **11/11 files / 56/56 tests PASSED**, `db:verify:parity` **12/12 PASSED**. |
 
 > **Lưu ý tên miền reCAPTCHA khi chạy máy cục bộ:** Khóa trang web (`NEXT_PUBLIC_RECAPTCHA_SITE_KEY`) lấy từ web cũ đang được đăng ký cho tên miền production `consoft.vn`, nên trên `http://localhost:3030` Google hiển thị thông báo *"Máy chủ nội bộ không có trong danh sách các tên miền được hỗ trợ cho khóa trang web này."* Khi triển khai lên `consoft.vn`, ô xác nhận sẽ hoạt động bình thường ngay lập tức (hoặc thêm `localhost` trong Google reCAPTCHA Admin Console nếu cần tick test ở local).
+
+---
+
+## 9. Đồng Bộ 4 Tài Khoản Quản Trị Cũ Giữ Nguyên Mật Khẩu (Cập Nhật 24/12/2026)
+
+| Hạng mục | Thay đổi đã triển khai | Kết quả kiểm chứng |
+| :--- | :--- | :--- |
+| **Migration `0007_admin_users_legacy_login.sql`** | Bổ sung cột `username` (`UNIQUE` không phân biệt hoa/thường khi khác null) và bỏ ràng buộc `email UNIQUE` cứng để giữ nguyên 2 tài khoản cũ dùng chung email (`admin` & `tuandinh`). | Chạy `npm run db:migrate` sạch (**7/7** migrations). |
+| **Script `npm run db:seed:legacy-users`** | Đọc trực tiếp bảng `users` (`status = 1`) từ `${LEGACY_DATA_ROOT}/db/consoft_db.sql` (không hardcode mật khẩu hay hash trong Git); ánh xạ quyền `tid=3/4 → super_admin`, `tid=2 → editor`; lưu hash cũ `legacy-md5$<hash>` và **không bao giờ ghi đè** các tài khoản đã nâng cấp sang `scrypt$`. | Supabase `consoft_web.admin_users` hiện đủ **5 tài khoản**: `admin@cic.com.vn` (`scrypt`) + 4 tài khoản cũ (`@vananh`, `@admin`, `@nguyenthanhtu`, `@tuandinh`). |
+| **Đăng nhập `username` / `email` & nâng cấp tự động** | `src/lib/admin-password.ts` + `src/features/admin-users/service.ts` + `POST /api/admin/auth/login` hỗ trợ cả `identifier` (email hoặc username) lẫn payload cũ `{ email, password }`; khi xác thực đúng mật khẩu MD5 cũ sẽ **tự động băm lại sang `scrypt$`** ngay trong DB (kể cả mật khẩu cũ ngắn `< 8` ký tự). | Unit test `phase4h-legacy-users-auth.test.ts` kiểm chứng MD5→scrypt upgrade, phân biệt email dùng chung và API login (**ĐẠT**). |
+| **Giao diện CMS** | `login-form.tsx` đổi sang ô **Email hoặc tên đăng nhập** (`type="text"`); `users-manager.tsx` hiển thị badge `@username`; `user-form-modal.tsx` thêm ô **Tên đăng nhập (không bắt buộc)**. | Live MCP `/admin/users` hiển thị đủ **5 tài khoản** kèm badge `@username` & vai trò tiếng Việt (**0** lỗi console). |

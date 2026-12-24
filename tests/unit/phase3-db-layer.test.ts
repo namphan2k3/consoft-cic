@@ -134,7 +134,7 @@ describe("Phase 3 – Isolated `consoft_web` Migrations, DB Repos & Security", (
     resetRateLimitStoreForTest();
   });
 
-  it("ships 6 isolated SQL migrations with RLS enabled on all 16 tables", () => {
+  it("ships 7 isolated SQL migrations with RLS enabled on all 16 tables", () => {
     const files = fs
       .readdirSync(MIGRATIONS_DIR)
       .filter((f) => /^\d{4}_.+\.sql$/i.test(f))
@@ -146,6 +146,7 @@ describe("Phase 3 – Isolated `consoft_web` Migrations, DB Repos & Security", (
       "0004_marketing_leads_and_settings.sql",
       "0005_media_admin_and_audit.sql",
       "0006_rls_and_grants.sql",
+      "0007_admin_users_legacy_login.sql",
     ]);
 
     const combined = files
