@@ -37,6 +37,13 @@
 
 ---
 
+## [2026-12-29] – Đưa 3.758 tệp media (`public/uploads/`) lên Git & bổ sung luồng clone `pg_dump`
+- **Phạm vi (Media / DevOps Scripts / Docs):**
+  - Sao chép đúng **3.758 tệp ảnh & PDF đang được tham chiếu (`779,76 MB`, tối đa `8,45 MB/tệp`)** từ kho di sản vào `public/uploads/` trên Git để DevOps chỉ cần `git clone` là hiển thị đủ 100% ảnh/PDF mà không cần `LEGACY_DATA_ROOT` (vẫn bỏ `22` bộ cài `.exe/.zip/.rar` nặng do giới hạn `100 MB/tệp` của GitHub).
+  - Gia cố `scripts/secret-scan.mjs` (`maxBuffer: 16 MB`, bổ sung `.bmp` vào danh sách nhị phân bỏ qua) và cho `scripts/media-audit-and-sync.mjs` tự fallback sang `public/uploads/` khi không có `LEGACY_DATA_ROOT`.
+  - Bổ sung **Phương án A (clone thẳng schema `consoft_web` bằng `pg_dump` từ `DATABASE_URL` Demo)** vào `docs/12-huong-dan-devops-cutover-production.md` và cập nhật `README.md`.
+- **Tác động Production DB:** Không thay đổi schema SQL.
+
 ## [2026-12-24] – Đồng bộ `force-dynamic` cho 7 route truy vấn DB & hướng dẫn DevOps
 - **Phạm vi (Build / SSR):**
   - Thêm `export const dynamic = "force-dynamic";` cho 7 route truy vấn DB (`/`, `/en`, `/lien-he`, `/en/contact`, `/san-pham`, `/en/products`, `/sitemap.xml`) và bổ sung `revalidatePath("/sitemap.xml")` trong `src/lib/revalidate-storefront.ts`.

@@ -86,7 +86,9 @@ function collectUploadRefs(value, outSet, stats) {
 async function main() {
   loadEnvLocal();
   const legacyRoot = process.env.LEGACY_DATA_ROOT || "D:/Workspace/consoft";
-  const uploadsDir = path.resolve(legacyRoot, "httpdocs", "uploads");
+  const legacyUploadsDir = path.resolve(legacyRoot, "httpdocs", "uploads");
+  const bundledUploadsDir = path.resolve(ROOT, "public", "uploads");
+  const uploadsDir = fs.existsSync(legacyUploadsDir) ? legacyUploadsDir : bundledUploadsDir;
   const bucket = process.env.SUPABASE_STORAGE_BUCKET || "consoft-media";
   const schema = process.env.SUPABASE_DB_SCHEMA || "consoft_web";
 

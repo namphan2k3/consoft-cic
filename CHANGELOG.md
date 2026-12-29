@@ -4,6 +4,9 @@ Mọi thay đổi quan trọng của dự án được ghi nhận theo chuẩn K
 
 ## [Unreleased]
 ### Fixed & Added
+- **Đóng gói sẵn toàn bộ `3.758` tệp ảnh/PDF (`public/uploads/`) lên Git cho DevOps:**
+  - Sao chép đủ **3.758 tệp media đang tham chiếu (`779,76 MB`, tối đa `8,45 MB/tệp`)** vào `public/uploads/` (giữ nguyên loại trừ `22` bộ cài `.exe/.zip/.rar` nặng và `public/uploads/cms/`), giúp máy DevOps hiển thị đầy đủ ảnh/PDF ngay sau `git clone`.
+  - Cập nhật `scripts/secret-scan.mjs` (`maxBuffer: 16 MB`, `.bmp`), `scripts/media-audit-and-sync.mjs` (fallback sang `public/uploads/`), `README.md`, `docs/11-nhat-ky-update-production.md` và bổ sung **Phương án A (`pg_dump --schema=consoft_web`)** trong `docs/12-huong-dan-devops-cutover-production.md`.
 - **Hardening build cho DevOps (`force-dynamic` & README Runbook):**
   - Đặt `export const dynamic = "force-dynamic";` cho 7 route truy vấn DB (`/`, `/en`, `/lien-he`, `/en/contact`, `/san-pham`, `/en/products`, `/sitemap.xml`) và gọi thêm `revalidatePath("/sitemap.xml")` trong `src/lib/revalidate-storefront.ts` để `next build` / Docker build không cần DB sống và sitemap luôn cập nhật tức thì.
   - Thêm mục **Triển khai Production (DevOps)** trong `README.md` trỏ tới `docs/12-huong-dan-devops-cutover-production.md` và cập nhật `docs/11-nhat-ky-update-production.md`.

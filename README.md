@@ -20,7 +20,8 @@ Nền tảng Website B2B & Dynamic CMS thế hệ mới cho **CÔNG TY CỔ PH�
 - **Runbook cắt chuyển & seed dữ liệu đầy đủ:** [`docs/12-huong-dan-devops-cutover-production.md`](./docs/12-huong-dan-devops-cutover-production.md)
 - **Nhật ký thay đổi Production (`consoft_web`):** [`docs/11-nhat-ky-update-production.md`](./docs/11-nhat-ky-update-production.md)
 - Lưu ý quan trọng:
-  - DB Supabase `consoft_web` hiện tại **chỉ là DB Demo/Staging** — khi Go-Live cần trỏ tới **DB Production riêng**, chạy đủ 4 lệnh (`npm run db:migrate`, `npm run db:seed:legacy`, `npm run db:seed:legacy-users`, `npm run db:verify:parity`), sau đó chạy `npm run media:sync` và cấu hình SMTP + Google reCAPTCHA v2 cho domain `consoft.vn`.
+  - DB Supabase `consoft_web` hiện tại **chỉ là DB Demo/Staging**. DevOps có thể clone **100% 12 bảng nội dung + cả 5 tài khoản quản trị (`admin_users`)** từ `DATABASE_URL` Demo sang DB Production bằng `pg_dump --schema=consoft_web --no-owner --no-privileges` (không cần `consoft_db.sql` hay `LEGACY_DATA_ROOT`), hoặc chạy seed mới từ đầu theo Runbook.
+  - Toàn bộ **3.758 tệp ảnh & PDF đang sử dụng (`779,76 MB`)** đã được đưa sẵn vào `public/uploads/` trên Git (bỏ `22` bộ cài `.exe/.zip/.rar` nặng do giới hạn `100 MB/tệp` của GitHub). `npm run media:sync` là tùy chọn nếu muốn đẩy sang Supabase Storage CDN (`consoft-media`).
   - Các route dùng dữ liệu DB và `/sitemap.xml` đều đặt `dynamic = "force-dynamic"` nên `next build` / Docker build không cần kết nối DB sống.
   - Trên máy CI có `>= 4 GB RAM`, có thể bỏ `workerThreads: false, cpus: 1` trong `next.config.mjs` để tăng tốc `next build`.
 

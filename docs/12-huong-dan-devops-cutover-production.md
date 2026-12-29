@@ -75,6 +75,20 @@ Nếu từ ngày `2026-12-21` đến lúc Cutover có thêm sản phẩm, bài v
 
 ## 4. Chạy Migration & Seed Đầy Đủ Database Production
 
+### Phương án A (Nhanh nhất — chỉ cần Repo Git + `.env` Demo)
+Do DB Demo hiện tại đã có **đủ 12/12 bảng nội dung** lẫn **cả 5 tài khoản quản trị (`admin_users`)** và kho **3.758 ảnh/PDF (`public/uploads/`)** đã nằm sẵn trên Git, DevOps chỉ cần clone thẳng schema `consoft_web` sang DB Production (không cần file `consoft_db.sql` hay `LEGACY_DATA_ROOT`):
+
+```bash
+# Clone 100% schema consoft_web (12 bảng dữ liệu + 5 tài khoản admin_users giữ nguyên mật khẩu)
+pg_dump --schema=consoft_web --no-owner --no-privileges "$DEMO_DATABASE_URL" | psql "$PROD_DATABASE_URL"
+
+# Đối soát số lượng bản ghi 12/12 bảng
+DATABASE_URL="$PROD_DATABASE_URL" npm run db:verify:parity
+```
+
+*(Lưu ý: với `DATA_SOURCE_MEDIA=mock`, Next.js phục vụ trực tiếp toàn bộ `3.758` tệp từ `public/uploads/` đi kèm trong repo. Nếu muốn chuyển ảnh/PDF sang Supabase Storage CDN `consoft-media`, chạy tùy chọn `npm run media:sync` — script tự đọc từ `public/uploads/` khi không có `LEGACY_DATA_ROOT` — rồi mới bật `DATA_SOURCE_MEDIA=db`.)*
+
+### Phương án B (Seed mới từ đầu từ `consoft_db.sql`)
 Thực hiện tuần tự đúng **4 lệnh** sau trên môi trường đã trỏ `DATABASE_URL` tới **DB Production**:
 
 ```bash

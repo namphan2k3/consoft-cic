@@ -64,6 +64,7 @@ const BINARY_OR_SKIPPED_EXTENSIONS = new Set([
   ".woff2",
   ".ttf",
   ".eot",
+  ".bmp",
   ".lock",
 ]);
 
@@ -75,6 +76,7 @@ export function runSecretScan(rootDir = ROOT_DIR) {
     const raw = execSync("git ls-files", {
       cwd: rootDir,
       encoding: "utf-8",
+      maxBuffer: 16 * 1024 * 1024,
       stdio: ["ignore", "pipe", "ignore"],
     });
     trackedFiles = raw
